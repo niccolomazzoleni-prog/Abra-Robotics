@@ -26,7 +26,7 @@ VIDEO = "videos/software/abra-fleet-control.mp4"
 POSTER = "images/software/abra-fleet-control-poster.jpg"
 HERO_IMG = "images/official/unitree-a2-buio.webp"
 UPLOAD = "2026-12-02T12:00:00+01:00"
-DURATION = "PT2M17S"
+DURATION = "PT2M27S"
 HREFLANG = {"no": "nb"}
 NAME = "Abra Fleet Control"
 
