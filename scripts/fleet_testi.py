@@ -686,3 +686,11 @@ VID = {
 }
 for _c, (_h, _p) in VID.items():
     T[_c]["video_h2"], T[_c]["video_p"] = _h, _p
+
+# Video in inglese per tutte le lingue (Gio 02/12/2026: la voce italiana non convinceva)
+VID_NOTE = {"it": "Il video è in inglese.", "en": "", "de": "Das Video ist auf Englisch.", "fr": "La vidéo est en anglais.",
+            "es": "El vídeo está en inglés.", "nl": "De video is in het Engels.", "pl": "Film jest w języku angielskim.",
+            "cs": "Video je v angličtině.", "sv": "Videon är på engelska.", "da": "Videoen er på engelsk.",
+            "no": "Videoen er på engelsk.", "fi": "Video on englanniksi."}
+for _c, _n in VID_NOTE.items():
+    T[_c]["vid_note"] = _n

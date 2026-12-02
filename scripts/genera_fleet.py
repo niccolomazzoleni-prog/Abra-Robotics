@@ -26,7 +26,7 @@ VIDEO = "videos/software/abra-fleet-control.mp4"
 POSTER = "images/software/abra-fleet-control-poster.jpg"
 HERO_IMG = "images/official/unitree-a2-buio.webp"
 UPLOAD = "2026-12-02T12:00:00+01:00"
-DURATION = "PT2M3S"
+DURATION = "PT2M23S"
 HREFLANG = {"no": "nb"}
 NAME = "Abra Fleet Control"
 
@@ -148,7 +148,7 @@ def stairs_html(code: str) -> str:
     rows = "".join(f"<tr><td>{esc(n)}</td><td>{esc(t[k])}</td><td>{cm} cm</td><td>{esc(t['res'])}</td></tr>" for n, k, cm in STAIRS)
     return (f'<p>{esc(t["stairs_lead"])}</p>{steps}<h3>{esc(t["table_h3"])}</h3>'
             f'<div class="fc-wrap"><table class="fc-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p>{esc(t["stairs_cw"])}</p><p>{esc(t["wheels"])}</p><p class="fc-note">{esc(t["sim_note"])}</p>')
+            f'<p>{esc(t["wheels"])}</p><p class="fc-note">{esc(t["sim_note"])}</p>')
 
 
 def prices_html(code: str) -> str:
@@ -169,7 +169,7 @@ def json_ld(code: str, crumbs: list[tuple[str, str]]) -> list[dict]:
                        "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{PRICES['fleet_y']:.2f}", "priceCurrency": "EUR",
                                               "unitCode": "ANN", "valueAddedTaxIncluded": False}}}
     video = {"@context": "https://schema.org", "@type": "VideoObject", "name": t["video_name"], "description": t["video_p"],
-             "thumbnailUrl": [f"{SITE}/{POSTER}"], "uploadDate": UPLOAD, "duration": DURATION, "contentUrl": f"{SITE}/{VIDEO}", "inLanguage": "it"}
+             "thumbnailUrl": [f"{SITE}/{POSTER}"], "uploadDate": UPLOAD, "duration": DURATION, "contentUrl": f"{SITE}/{VIDEO}", "inLanguage": "en"}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs + [(NAME, own)], 1)]}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
