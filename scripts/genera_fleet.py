@@ -146,7 +146,7 @@ def stairs_html(code: str) -> str:
     steps = '<ol class="fc-steps">' + "".join(f"<li><strong>{esc(a)}</strong>{esc(b)}</li>" for a, b in t["steps"]) + "</ol>"
     head = "".join(f"<th>{esc(c)}</th>" for c in t["cols"])
     rows = "".join(f"<tr><td>{esc(n)}</td><td>{esc(t[k])}</td><td>{cm} cm</td><td>{esc(t['res'])}</td></tr>" for n, k, cm in STAIRS)
-    return (f'<p>{esc(t["stairs_lead"])}</p>{steps}<h3>{esc(t["table_h3"])}</h3>'
+    return (f'<p>{esc(t["stairs_lead"])}</p>{steps}<h3>{esc(t["table_h3"])}</h3><p>{esc(t["stairs_opt"])}</p>'
             f'<div class="fc-wrap"><table class="fc-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
             f'<p>{esc(t["wheels"])}</p><p class="fc-note">{esc(t["sim_note"])}</p>')
 
@@ -234,7 +234,7 @@ def it_page() -> str:
   </div></div>
 </header>
 <main>
-{sec(t['video_h2'], video_html(code), True, 'video')}{sec(t['what_h2'], cards(t['what']), False, 'funzioni')}{sec(t['stairs_h2'], stairs_html(code), True, 'scale')}{sec(p['price_h2'], prices_html(code), False, 'prezzi')}{sec(t['where_h2'], cards(t['where']), True)}{sec(t['models_h2'], '<p class="lead">' + esc(t['models']) + '</p>')}{sec(t['start_h2'], '<p class="lead">' + esc(t['start']) + '</p><div class="related reveal">' + related + '</div>', True)}{sec(NORM[code][0], norm_html(code), False, 'normativa')}<section class="page-sec"><div class="wrap"><h2 class="h2 reveal">Domande frequenti</h2><div class="faq-list page-faq reveal">{faq}</div></div></section>
+{sec(t['video_h2'], video_html(code), True, 'video')}{sec(t['stairs_h2'], stairs_html(code), False, 'digital-twin')}{sec(t['what_h2'], cards(t['what']), True, 'funzioni')}{sec(p['price_h2'], prices_html(code), False, 'prezzi')}{sec(t['where_h2'], cards(t['where']), True)}{sec(t['models_h2'], '<p class="lead">' + esc(t['models']) + '</p>')}{sec(t['start_h2'], '<p class="lead">' + esc(t['start']) + '</p><div class="related reveal">' + related + '</div>', True)}{sec(NORM[code][0], norm_html(code), False, 'normativa')}<section class="page-sec"><div class="wrap"><h2 class="h2 reveal">Domande frequenti</h2><div class="faq-list page-faq reveal">{faq}</div></div></section>
 <section class="page-sec"><div class="wrap"><div class="cta-band reveal force-dark">
 <div><h2>{esc(t['cta_h2'])}</h2><p>{esc(t['cta_p'])}</p></div>
 {btns}
@@ -274,7 +274,7 @@ def lang_page(code: str) -> str:
 {btns}
 </div>
 </section>
-{section(t['video_h2'], video_html(code), 'video')}{section(t['what_h2'], cards(t['what']), 'features')}{section(t['stairs_h2'], stairs_html(code), 'stairs')}{section(p['price_h2'], prices_html(code), 'pricing')}{section(t['where_h2'], cards(t['where']))}{section(t['models_h2'], '<p>' + esc(t['models']) + '</p>')}{section(t['start_h2'], '<p>' + esc(t['start']) + '</p>')}{section(NORM[code][0], norm_html(code), 'safety')}<section class="section section-cta" id="quote"><div class="container" style="text-align:center">
+{section(t['video_h2'], video_html(code), 'video')}{section(t['stairs_h2'], stairs_html(code), 'digital-twin')}{section(t['what_h2'], cards(t['what']), 'features')}{section(p['price_h2'], prices_html(code), 'pricing')}{section(t['where_h2'], cards(t['where']))}{section(t['models_h2'], '<p>' + esc(t['models']) + '</p>')}{section(t['start_h2'], '<p>' + esc(t['start']) + '</p>')}{section(NORM[code][0], norm_html(code), 'safety')}<section class="section section-cta" id="quote"><div class="container" style="text-align:center">
 <h2>{esc(t['cta_h2'])}</h2>
 <p>{esc(t['cta_p'])}</p>
 {btns.replace('flex-wrap:wrap', 'flex-wrap:wrap;justify-content:center')}
