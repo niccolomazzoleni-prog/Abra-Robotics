@@ -46,8 +46,9 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <link href="../favicon.ico" rel="icon" sizes="any"/>
 <link href="../images/favicon-32x32.png" rel="icon" type="image/png" sizes="32x32"/>
 <link href="../images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Michroma&amp;display=swap" rel="stylesheet"/>
 <link href="../style.css" rel="stylesheet"/>
 <style>
     /* ── Componente robot-card (estratto da manifattura-logistica) ── */
@@ -472,22 +473,165 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unitree robots", "item": "https://abrarobotics.com/nl/"}, {"@type": "ListItem", "position": 2, "name": "Abra Fleet Control", "item": "https://abrarobotics.com/nl/fleet-control.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kan ik de robot in mijn eigen omgeving zien voordat ik hem koop?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, in simulatie. Op basis van plattegronden, foto's en maten bouwen we uw locatie na als digital twin en laten we u de robot zien die uw missies uitvoert. De eindvalidatie gebeurt daarna op de echte robot, in uw omgeving."}}, {"@type": "Question", "name": "Wat is Abra Fleet Control?", "acceptedAnswer": {"@type": "Answer", "text": "De software van Abra Robotics om een of meer Unitree viervoeters vanuit één console te beheren: kaart, missies, autonome navigatie, privacy van gezichten en koppeling met de systemen van het gebouw of de fabriek."}}, {"@type": "Question", "name": "Kan de robot de trappen in mijn gebouw op?", "acceptedAnswer": {"@type": "Answer", "text": "Dat hangt af van optrede, aantrede en robotmodel. We meten uw trappen op, bouwen ze na in de digital twin en trainen de besturing voor uw robot: voordat we langskomen, laten we u het resultaat van de simulatie zien."}}, {"@type": "Question", "name": "Hoe betrouwbaar is de simulatie?", "acceptedAnswer": {"@type": "Answer", "text": "De simulatie toont vroeg de grenzen van de robot, zoals last, evenwicht en beweging. Ze vervangt de echte test niet: elk project gaat verder met validatie op de robot en bij de klant."}}, {"@type": "Question", "name": "Moet er een koppeling worden ontwikkeld?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Fleet Control praat met de robot via DDS en ROS 2 en met automatische deuren, toegangscontrole en bedrijfssoftware via het netwerk (API, MQTT, Modbus). De robot praat niet rechtstreeks met de installaties."}}, {"@type": "Question", "name": "Hoe gaat hij om met gesloten deuren en glazen wanden?", "acceptedAnswer": {"@type": "Answer", "text": "Bij het in kaart brengen: glazen wanden worden muren en verboden zones, en op kritieke punten plaatsen we ArUco-markers die de robot met zijn camera leest. De robot opent geen deuren: hij gaat door open of automatische deuren, of begeleidt de bezoeker tot aan de deur en stopt."}}, {"@type": "Question", "name": "Welke robots beheert hij?", "acceptedAnswer": {"@type": "Answer", "text": "De Unitree viervoeters Go2, AS2, A2 en B2, ook met wielen. Robots van verschillende modellen kunnen op dezelfde kaart werken."}}, {"@type": "Question", "name": "Wat kost Abra Fleet Control?", "acceptedAnswer": {"@type": "Answer", "text": "Abra Fleet Control vanaf € 150 per maand per robot (€ 1.800 per jaar per robot: console, missies, kaarten, robotstatus, alarmen en updates). Training op uw trappen: vanaf € 2.400. Prijzen excl. btw. Robots, installatie ter plaatse en training staan in de schriftelijke offerte."}}, {"@type": "Question", "name": "Voldoet de software aan de Machineverordening 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Fleet Control is applicatiesoftware op de robot van de klant, geen gecertificeerd veiligheidscomponent. De conformiteit betreft de complete oplossing: elke installatie begint met de risicobeoordeling en als CE-markering volgens Verordening (EU) 2023/1230 nodig is, geeft TÜV Rheinland die af als aparte post in de offerte."}}]}</script>
 <style id="fleet-css">
-.fc-langs{font-size:.85rem;margin:0 0 14px;opacity:.85}.fc-langs a{color:inherit}.fc-langs a[aria-current]{font-weight:700;text-decoration:none}
-.fc-chip{display:inline-block;margin:14px 0 4px;padding:8px 16px;border:1px solid #f2c200;border-radius:999px;font-size:.95rem;font-weight:600}
-.fc-video{max-width:960px;margin:18px 0}.fc-video video{width:100%;height:auto;border-radius:14px;background:#000;display:block}
-.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
-.fc-card,.fc-steps li,.fc-price{border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:18px 20px}
-.fc-card h3{margin:0 0 8px;font-size:1.05rem}.fc-card p{margin:0;line-height:1.55}
-.fc-steps{counter-reset:fc;list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.fc-steps li{counter-increment:fc;line-height:1.55}
-.fc-steps li::before{content:counter(fc);display:flex;width:28px;height:28px;border-radius:50%;background:#f2c200;color:#111;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
-.fc-steps strong{display:block;margin-bottom:6px}
-.fc-wrap{overflow-x:auto}.fc-table{width:100%;border-collapse:collapse;margin-top:8px}
-.fc-table th,.fc-table td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.3)}.fc-table td:last-child{font-weight:600}
-.fc-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
-.fc-price-t{display:block;font-size:.9rem;opacity:.75}.fc-price strong{display:block;font-size:1.5rem;margin:6px 0 8px}.fc-price p{margin:0;line-height:1.5}
-.fc-note{font-size:.85rem;opacity:.75;margin-top:10px}
-.fc-sec h3{margin-top:26px}
+html:root{--font:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--font);--mono:var(--font)}
+body{font-family:var(--font)}
+.fc{--ink:#141a22;--muted:#5a6472;--line:#d9dee5;--navy:#0f1b2d;--dark:#090a0d;--gold:#f2c200;--grey:#f3f5f7;--soft:#b9c0ca;--hair:#262a31;
+font-family:'Barlow',-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);-webkit-font-smoothing:antialiased}
+.fc *,.fc *::before,.fc *::after{box-sizing:border-box}
+.fc .fc-wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.fc .fc-label{font-family:'Michroma',sans-serif;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;line-height:1.7}
+.fc p{margin:0 0 14px}
+.fc :is(p,li,td){font-weight:400}
+/* style.css forza text-transform:none !important dentro main/section: :not(#_) da' la specificita' per vincere */
+.fc .fc-label:not(#_),.fc .fc-btn:not(#_),.fc .fc-table th:not(#_){text-transform:uppercase!important}
+/* hero */
+.fc-hero{position:relative;background:#090a0d url(../images/official/unitree-a2-buio.webp) no-repeat calc(50% + 430px) 50%/auto 100%;color:#fff}
+.fc-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+background:linear-gradient(0deg,#090a0d 0,rgba(9,10,13,0) 160px),linear-gradient(90deg,#090a0d calc(50% + 40px),rgba(9,10,13,.55) calc(50% + 230px),rgba(9,10,13,0) calc(50% + 420px))}
+header.fc-hero.fc-ithero{height:auto;min-height:0;max-height:none;display:block;margin:0;border-radius:0;padding:92px 0 0;overflow:hidden}
+:root[data-theme="light"] header.fc-hero.fc-ithero{height:auto;margin:0;border-radius:0}
+header.fc-hero.fc-ithero::after{display:none}
+section.fc-hero.fc-langhero{padding-top:113px}
+.fc.fc-hero-in{position:relative;z-index:2;width:100%;color:#fff;padding:28px 0 96px}
+.fc .fc-top{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:0 0 18px;border-bottom:1px solid var(--hair);font-size:13.5px;color:#8a929e}
+.fc .fc-crumbs{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.fc .fc-crumbs a{color:#8a929e;text-decoration:none}.fc .fc-crumbs a:hover{color:#fff}
+.fc .fc-crumbs span{opacity:.45}.fc .fc-crumbs b{color:#d5dae1;font-weight:500}
+.fc .fc-langs{display:flex;flex-wrap:wrap;gap:4px 16px;min-width:0}
+.fc .fc-langs a{color:#8a929e;text-decoration:none;padding:2px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.fc .fc-langs a:hover{color:#fff}.fc .fc-langs a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
+.fc .fc-kicker{color:var(--gold);margin:84px 0 22px}
+.fc-hero .fc .fc-h1,.fc .fc-h1{font-family:'Barlow',sans-serif;font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-.012em;margin:0 0 24px;max-width:700px;color:#fff;text-wrap:balance}
+.fc-hero .fc .fc-lead,.fc .fc-lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:600px;margin:0 0 30px}
+.fc-hero .fc .fc-chip,.fc .fc-chip{display:inline-block;margin:0 0 34px;padding:11px 18px 11px 16px;border-left:3px solid var(--gold);background:rgba(255,255,255,.05);font-size:16px;font-weight:500;line-height:1.4;color:#fff;max-width:600px}
+.fc .fc-btns{display:flex;flex-wrap:wrap;gap:12px}
+.fc .fc-btn{display:inline-flex;align-items:center;gap:12px;font-family:'Barlow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.09em;text-transform:uppercase;line-height:1.2;text-decoration:none;padding:15px 24px;border:1px solid transparent;border-radius:2px;transition:background .15s,border-color .15s,color .15s}
+.fc .fc-btn::after{content:"\2192";letter-spacing:0;font-weight:500}
+.fc .fc-btn-gold{background:var(--gold);color:#090a0d}.fc .fc-btn-gold:hover{background:#ffd52e;color:#090a0d}
+.fc .fc-btn-line{border-color:#4a5160;color:#fff;background:transparent}.fc .fc-btn-line:hover{border-color:#fff;color:#fff}
+/* bande */
+.fc .fc-band{padding:104px 0;background:#fff;color:var(--ink)}
+.fc .fc-grey{background:var(--grey)}
+.fc .fc-dark{background:var(--dark);color:#fff}
+.fc .fc-band.fc-first{padding-top:8px}
+.fc .fc-num{display:flex;align-items:center;gap:18px;color:var(--muted);margin:0 0 22px}
+.fc .fc-num::after{content:"";flex:1;height:1px;background:var(--line)}
+.fc .fc-dark .fc-num{color:#8a929e}.fc .fc-dark .fc-num::after{background:var(--hair)}
+.fc .fc-head{max-width:820px;margin:0 0 48px}
+.fc .fc-h2{font-family:'Barlow',sans-serif;font-weight:600;font-size:clamp(30px,3.2vw,44px);line-height:1.08;letter-spacing:-.008em;margin:0;color:inherit;text-wrap:balance}
+.fc .fc-dark .fc-h2{color:#fff}
+.fc .fc-intro{font-size:19px;line-height:1.55;color:#3a4350;margin:20px 0 0}
+.fc .fc-dark .fc-intro{color:var(--soft)}
+.fc .fc-text{font-size:17.5px;color:#3a4350;max-width:640px}
+.fc .fc-small{font-size:14px;line-height:1.55;color:var(--muted);margin:14px 0 0}
+.fc .fc-dark .fc-small{color:#8a929e}
+/* video */
+.fc .fc-video{border:1px solid var(--hair);background:#000;margin:0 0 22px}
+.fc .fc-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.fc .fc-vcap{max-width:860px}.fc .fc-vcap p{font-size:16px;color:var(--soft);margin:0}
+.fc .fc-vcap .fc-small{font-size:14px;color:#8a929e;margin-top:10px}
+/* digital twin: passi e scale */
+.fc .fc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.fc .fc-steps li{position:relative;border-top:1px solid var(--line);padding:24px 0 0;margin:0}
+.fc .fc-steps li::before{content:"";position:absolute;top:-2px;left:0;width:56px;height:3px;background:var(--gold)}
+.fc .fc-steps .fc-label{display:block;color:var(--muted);margin:0 0 16px}
+.fc .fc-steps strong{display:block;font-size:20px;font-weight:600;line-height:1.25;margin:0 0 10px}
+.fc .fc-steps p{font-size:15.5px;line-height:1.6;color:#3a4350;margin:0}
+.fc .fc-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin:88px 0 0;padding:44px 0 0;border-top:2px solid var(--navy)}
+.fc .fc-h3{font-family:'Barlow',sans-serif;font-weight:600;font-size:27px;line-height:1.15;margin:0 0 16px;color:inherit}
+.fc .fc-split p{font-size:16.5px;color:#3a4350}
+.fc .fc-split .fc-small{font-size:14px;color:var(--muted)}
+.fc .fc-tablewrap{overflow-x:auto}
+.fc .fc-table{width:100%;border-collapse:collapse;font-size:15.5px;margin:0}
+.fc .fc-table th{font-family:'Michroma',sans-serif;font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 14px 0;border-bottom:2px solid var(--navy);white-space:nowrap;background:none}
+.fc .fc-table td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink);background:none}
+.fc .fc-table td:first-child{font-weight:600;white-space:nowrap}
+.fc .fc-table td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc .fc-table td:last-child{font-weight:500}
+.fc .fc-table td:last-child::before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);margin:0 10px 0 0;vertical-align:1px}
+/* funzioni: griglia a filo */
+.fc .fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fc .fc-cell{background:#fff;padding:34px 32px 38px;margin:0}
+.fc .fc-cell::before{content:"";display:block;width:10px;height:10px;background:var(--gold);margin:0 0 26px}
+.fc .fc-cell h3{font-family:'Barlow',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.fc .fc-cell p{font-size:15.5px;line-height:1.6;color:#3a4350;margin:0}
+/* prezzi */
+.fc .fc-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.fc .fc-price{padding:40px 48px 44px 0}
+.fc .fc-price+.fc-price{padding-left:48px;border-left:1px solid var(--hair)}
+.fc .fc-price .fc-label{display:block;color:var(--gold);margin:0 0 20px}
+.fc .fc-price strong{display:block;font-size:clamp(28px,2.9vw,40px);font-weight:600;line-height:1.12;color:#fff;margin:0 0 16px}
+.fc .fc-price strong span{color:var(--gold)}
+.fc .fc-price p{font-size:16.5px;color:var(--soft);margin:0;max-width:460px}
+/* dove lavora */
+.fc .fc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.fc .fc-col{border-top:2px solid var(--navy);padding:24px 0 0}
+.fc .fc-col h3{font-family:'Barlow',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.fc .fc-col p{font-size:16px;color:#3a4350;margin:0}
+/* robot compatibili + come si parte */
+.fc .fc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
+.fc .fc-two .fc-head{margin-bottom:24px}
+.fc .fc-links{display:grid;margin:28px 0 0;border-top:1px solid var(--line);max-width:640px}
+.fc .fc-links a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none}
+.fc .fc-links a::after{content:"\2192";color:var(--muted);font-weight:500}
+.fc .fc-links a:hover{color:var(--navy)}.fc .fc-links a:hover::after{color:var(--ink)}
+/* normativa */
+.fc .fc-box{border-left:3px solid var(--navy);background:var(--grey);padding:32px 36px;max-width:920px}
+.fc .fc-box p{font-size:16.5px;line-height:1.65;color:#2b333e}
+.fc .fc-box p:last-child{margin:0}
+/* domande */
+.fc .fc-faq{border-top:2px solid var(--navy);max-width:960px}
+.fc .fc-faq details{border-bottom:1px solid var(--line);margin:0;padding:0;background:none}
+.fc .fc-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:28px;padding:24px 0;font-size:19px;font-weight:600;line-height:1.35;color:var(--ink)}
+.fc .fc-faq summary::-webkit-details-marker{display:none}
+.fc .fc-faq summary::after{content:"+";flex:none;font-weight:400;font-size:28px;line-height:.9;color:var(--muted);transition:transform .2s}
+.fc .fc-faq details[open] summary::after{transform:rotate(45deg)}
+.fc .fc-faq details p{margin:0 0 26px;max-width:800px;font-size:16.5px;line-height:1.65;color:#3a4350}
+/* invito finale */
+.fc .fc-cta{background:var(--dark);color:#fff;padding:104px 0;border-top:1px solid var(--hair)}
+.fc .fc-cta-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end}
+.fc .fc-cta .fc-label{font-size:11px;color:var(--gold);margin:0 0 20px}
+.fc .fc-cta .fc-h2{font-size:clamp(32px,3.8vw,52px);line-height:1.05}
+.fc .fc-cta p{font-size:18px;color:var(--soft);margin:0 0 28px}
+@media (max-width:1100px){
+.fc .fc-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.fc .fc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fc .fc-split{grid-template-columns:1fr;gap:40px}
+.fc-hero{background-position:calc(50% + 360px) 50%}
+}
+@media (max-width:860px){
+.fc-hero{background-image:none}
+.fc .fc-cols,.fc .fc-two,.fc .fc-cta-in{grid-template-columns:1fr;gap:44px}
+.fc .fc-prices{grid-template-columns:1fr}
+.fc .fc-price,.fc .fc-price+.fc-price{padding:32px 0;border-left:0}
+.fc .fc-price+.fc-price{border-top:1px solid var(--hair)}
+}
+@media (max-width:640px){
+.fc{font-size:16px}
+.fc .fc-wrap{padding:0 20px}
+.fc .fc-band,.fc .fc-cta{padding:68px 0}
+.fc .fc-band.fc-first{padding-top:4px}
+header.fc-hero.fc-ithero{padding-top:76px}
+section.fc-hero.fc-langhero{padding-top:101px}
+.fc.fc-hero-in{padding:16px 0 64px}
+.fc .fc-top{flex-direction:column;align-items:flex-start;font-size:13px}
+.fc .fc-langs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+.fc .fc-langs::-webkit-scrollbar{display:none}
+.fc .fc-kicker{margin:48px 0 16px;font-size:10px}
+.fc .fc-lead,.fc-hero .fc .fc-lead{font-size:17.5px}
+.fc .fc-head{margin-bottom:36px}
+.fc .fc-intro{font-size:17.5px}
+.fc .fc-steps,.fc .fc-grid{grid-template-columns:1fr}
+.fc .fc-steps{gap:36px}
+.fc .fc-cell{padding:28px 24px 30px}
+.fc .fc-split{margin-top:64px;padding-top:36px}
+.fc .fc-table{font-size:14px}
+.fc .fc-table td:last-child::before{display:none}
+.fc .fc-box{padding:24px 22px}
+.fc .fc-faq summary{font-size:17.5px;padding:20px 0}
+.fc .fc-btns{flex-direction:column;align-items:stretch}
+.fc .fc-btn{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -561,31 +705,27 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <a href="../en/chi-siamo-en.html">About us</a>
 <a class="btn btn-primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" rel="noopener noreferrer" target="_blank">Book a call</a>
 </div>
-<!-- HERO -->
-<section class="collection-hero">
-<div class="container">
-<nav class="fc-langs" aria-label="Talen"><a href="../tecnologia/fleet-control.html" hreflang="it">Italiano</a> · <a href="../en/fleet-control-en.html" hreflang="en">English</a> · <a href="../de/fleet-control.html" hreflang="de">Deutsch</a> · <a href="../fr/fleet-control.html" hreflang="fr">Français</a> · <a href="../es/fleet-control.html" hreflang="es">Español</a> · <a href="fleet-control.html" hreflang="nl" aria-current="page">Nederlands</a> · <a href="../pl/fleet-control.html" hreflang="pl">Polski</a> · <a href="../cs/fleet-control.html" hreflang="cs">Čeština</a> · <a href="../sv/fleet-control.html" hreflang="sv">Svenska</a> · <a href="../da/fleet-control.html" hreflang="da">Dansk</a> · <a href="../no/fleet-control.html" hreflang="nb">Norsk (bokmål)</a> · <a href="../fi/fleet-control.html" hreflang="fi">Suomi</a></nav>
-<p class="label"><a href="./" style="color:inherit">Unitree robots</a> · Software · Fleetmanagement</p>
-<h1>Abra Fleet Control: de software om uw vloot Unitree robots te beheren.</h1>
-<p class="lead">Eén console om ruimtes in kaart te brengen, missies toe te wijzen en elke robot te volgen. Voordat we langskomen, bouwen we uw locatie na als digital twin: uw robot werkt er al voordat hij aankomt.</p>
+<main class="fc">
+<section class="fc-hero fc-langhero">
+<div class="fc fc-hero-in"><div class="fc-wrap">
+<div class="fc-top"><nav class="fc-crumbs" aria-label="Breadcrumb"><a href="./">Unitree robots</a><span>/</span><b>Fleet Control</b></nav><nav class="fc-langs" aria-label="Talen"><a href="../tecnologia/fleet-control.html" hreflang="it">Italiano</a><a href="../en/fleet-control-en.html" hreflang="en">English</a><a href="../de/fleet-control.html" hreflang="de">Deutsch</a><a href="../fr/fleet-control.html" hreflang="fr">Français</a><a href="../es/fleet-control.html" hreflang="es">Español</a><a href="fleet-control.html" hreflang="nl" aria-current="page">Nederlands</a><a href="../pl/fleet-control.html" hreflang="pl">Polski</a><a href="../cs/fleet-control.html" hreflang="cs">Čeština</a><a href="../sv/fleet-control.html" hreflang="sv">Svenska</a><a href="../da/fleet-control.html" hreflang="da">Dansk</a><a href="../no/fleet-control.html" hreflang="nb">Norsk (bokmål)</a><a href="../fi/fleet-control.html" hreflang="fi">Suomi</a></nav></div>
+<p class="fc-label fc-kicker">Software · Fleetmanagement</p>
+<h1 class="fc-h1">Abra Fleet Control: de software om uw vloot Unitree robots te beheren.</h1>
+<p class="fc-lead">Eén console om ruimtes in kaart te brengen, missies toe te wijzen en elke robot te volgen. Voordat we langskomen, bouwen we uw locatie na als digital twin: uw robot werkt er al voordat hij aankomt.</p>
 <p class="fc-chip">Vanaf € 150 per maand per robot · trappen op maat vanaf € 2.400</p>
-<p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-primary" href="../en/assessment-en.html">Vind de juiste robot</a><a class="btn btn-secondary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" target="_blank" rel="noopener noreferrer">Plan een gesprek</a></p>
-</div>
+<div class="fc-btns"><a class="fc-btn fc-btn-gold" href="../en/assessment-en.html">Vind de juiste robot</a><a class="fc-btn fc-btn-line" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" target="_blank" rel="noopener noreferrer">Plan een gesprek</a></div>
+</div></div>
 </section>
-<section class="section hm-guide" style="padding-top:0" id="video"><div class="container"><h2>De video: Abra Fleet Control in 2 minuten.</h2><div class="fc-video"><video controls playsinline preload="none" width="960" height="540" poster="../images/software/abra-fleet-control-poster.jpg" aria-label="Abra Fleet Control: een Unitree robot gesimuleerd in een digital twin van uw locatie"><source src="../videos/software/abra-fleet-control.mp4" type="video/mp4"></video></div><p>Simulatie in een digital twin. Op basis van plattegronden, foto&#x27;s en maten bouwen we de locatie in 3D na: de robot loopt een kantoor binnen en brengt het in kaart, begeleidt een gast naar zijn werkplek en maakt gezichten onherkenbaar. Daarna een fabriek met materiaaltransport en rondes, de modules die op de robot worden gemonteerd en, waar nodig, trappen.</p><p class="fc-note">De video is in het Engels.</p></div></section>
-<section class="section hm-guide" style="padding-top:0" id="digital-twin"><div class="container"><h2>Uw locatie als digital twin, vóór de installatie.</h2><p>We bouwen uw omgeving na als digital twin, met het exacte model van uw robot en de modules die hij draagt. Daar testen we elke missie in simulatie en laten we u het resultaat zien voordat we langskomen; daarna installeren we dezelfde software op uw robots.</p><ol class="fc-steps"><li><strong>Opname</strong>Plattegronden, foto&#x27;s en een paar maten van de kritieke punten volstaan: deuren, glazen wanden, hellingen en trappen.</li><li><strong>Digital twin</strong>We bouwen de locatie in 3D na met het exacte model van uw robot en zijn modules: arm, warmtebeeldcamera, LiDAR of transportbak.</li><li><strong>Missies in simulatie</strong>We testen routes, werkplekken, rondes, obstakels en smalle doorgangen, en passen kaart en regels aan vóór de installatie.</li><li><strong>Installatie en oplevering</strong>Ter plaatse installeren we dezelfde software op de echte robot, plaatsen we de markers en het laadstation en valideren we de missies samen met u.</li></ol><h3>Optie: trappen op maat.</h3><p>Liggen er trappen op de route, dan trainen we in de digital twin ook het op- en aflopen van uw trappen: optrede, aantrede en bordessen, met wisselende last, wrijving en motorrespons. Tests in simulatie, 8 robots per test, 6 treden op en af:</p><div class="fc-wrap"><table class="fc-table"><thead><tr><th>Robot</th><th>Trap</th><th>Optrede</th><th>Resultaat</th></tr></thead><tbody><tr><td>Unitree A2</td><td>standaard</td><td>16 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree A2-W</td><td>standaard</td><td>16 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree AS2-W</td><td>standaard</td><td>14 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree Go2-W</td><td>standaard</td><td>14 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree Go2</td><td>buiten</td><td>15 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree AS2</td><td>buiten</td><td>12 cm</td><td>8 van 8, op en af</td></tr></tbody></table></div><p>Bij modellen met wielen (Go2-W, AS2-W, A2-W) schakelt de robot van wielen naar trapmodus wanneer de route dat vraagt.</p><p class="fc-note">Simulatieresultaten (MuJoCo). De definitieve validatie gebeurt met de echte robot, op uw trappen.</p></div></section>
-<section class="section hm-guide" style="padding-top:0" id="features"><div class="container"><h2>Wat Abra Fleet Control doet.</h2><div class="fc-grid"><article class="fc-card"><h3>Brengt de omgeving zelf in kaart</h3><p>De robot loopt binnen en meet de ruimte met zijn 3D-LiDAR: de SLAM-kaart ontstaat terwijl hij loopt. Glazen wanden en verboden zones worden op de kaart gemarkeerd.</p></article><article class="fc-card"><h3>Missies en autonome navigatie</h3><p>Punten, routes en werkplekken kiest u op de kaart. De robot gaat er zelf heen; bij een obstakel stopt hij, loopt eromheen als er ruimte is, of wacht.</p></article><article class="fc-card"><h3>De hele vloot op één kaart</h3><p>Meerdere robots werken op dezelfde kaart met dezelfde regels. De console toont waar ze zijn, welke missie ze uitvoeren en de alarmen.</p></article><article class="fc-card"><h3>Privacymodus</h3><p>De camera herkent mensen om ze te ontwijken en te begeleiden, maar in de beelden blijven gezichten onherkenbaar.</p></article><article class="fc-card"><h3>Positionering en opladen</h3><p>Op kritieke punten, zoals deuren, glazen wanden en ingangen, plaatsen we ArUco-markers die de robot leest om zich nauwkeurig te positioneren. Met het laadstation gaat hij terug om op te laden.</p></article><article class="fc-card"><h3>Koppelt met uw systemen</h3><p>Fleet Control praat met de robot via DDS en ROS 2 en met uw installaties via het netwerk (API, MQTT, Modbus): automatische deuren, toegangscontrole en bedrijfssoftware koppelt u vanuit de console.</p></article></div></div></section>
-<section class="section hm-guide" style="padding-top:0" id="pricing"><div class="container"><h2>Prijzen.</h2><div class="fc-prices"><div class="fc-price"><span class="fc-price-t">Abra Fleet Control</span><strong>vanaf € 150 per maand per robot</strong><p>€ 1.800 per jaar per robot: console, missies, kaarten, robotstatus, alarmen en updates.</p></div><div class="fc-price"><span class="fc-price-t">Training op uw trappen</span><strong>vanaf € 2.400</strong><p>Opname, digital twin, training en test in simulatie voor één robotmodel.</p></div></div><p class="fc-note">Prijzen excl. btw. Robots, installatie ter plaatse en training staan in de schriftelijke offerte.</p></div></section>
-<section class="section hm-guide" style="padding-top:0"><div class="container"><h2>Waar hij werkt.</h2><div class="fc-grid"><article class="fc-card"><h3>Kantoren en coworking</h3><p>Ontvangt bezoekers en begeleidt ze naar hun werkplek of vergaderzaal, ook naar boven.</p></article><article class="fc-card"><h3>Fabrieken</h3><p>Inspectierondes en materiaaltransport tussen afdelingen, op dezelfde kaart als de rest van de vloot.</p></article><article class="fc-card"><h3>Buitenterreinen</h3><p>Terreinen en routes buiten, met roosters, hellingen en treden.</p></article></div></div></section>
-<section class="section hm-guide" style="padding-top:0"><div class="container"><h2>Compatibele robots.</h2><p>Unitree viervoeters Go2, AS2, A2 en B2, ook in de versies met wielen. De trapbesturing is al getraind en in simulatie getest op Go2, Go2-W, AS2, AS2-W, A2 en A2-W.</p></div></section>
-<section class="section hm-guide" style="padding-top:0"><div class="container"><h2>Zo beginnen we.</h2><p>Kaart, missies en werkplekken bereiden we op afstand voor in de digital twin van uw locatie. Ter plaatse brengen we de echte omgeving in kaart, plaatsen we de markers en het laadstation, testen we met mensen en trainen we uw team: op de dag van installatie kent de robot de route al.</p></div></section>
-<section class="section hm-guide" style="padding-top:0" id="safety"><div class="container"><h2>Veiligheid en Machineverordening.</h2><p>Abra Fleet Control en de trapbesturing worden als applicatiesoftware op de robot van de klant geïnstalleerd, via de ontwikkelinterfaces van de fabrikant. Het zijn geen gecertificeerde veiligheidscomponenten en ze vervangen de veiligheidsmaatregelen van de robot en de installatie niet.</p><p>Bij elke installatie maken we met de klant de risicobeoordeling van de toepassing (routes, zones, snelheden, aanwezige personen) en leveren we een opleveringsrapport met de gevalideerde gebruiksvoorwaarden. Wijzigingen in routes, lasten, modules of omgeving worden vóór gebruik met ons afgestemd.</p><p>Vanaf 20 januari 2027 geldt de Machineverordening (EU) 2023/1230. Als de complete oplossing (robot, modules en missies) een CE-markering nodig heeft, geeft een onafhankelijke instantie, TÜV Rheinland, de certificering af als aparte post in de offerte.</p></div></section>
-<section class="section section-cta" id="quote"><div class="container" style="text-align:center">
-<h2>Uw locatie, uw robots, in simulatie.</h2>
-<p>Stuur ons een plattegrond van uw locatie en een paar foto&#x27;s van de routes: we laten u in de digital twin de robot zien die uw missies uitvoert, vóór elke installatie.</p>
-<p style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px"><a class="btn btn-primary" href="../en/assessment-en.html">Vind de juiste robot</a><a class="btn btn-secondary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" target="_blank" rel="noopener noreferrer">Plan een gesprek</a></p>
-</div></section>
-<section class="section hm-faq" id="faq"><div class="container"><h2>Veelgestelde vragen</h2><details><summary>Kan ik de robot in mijn eigen omgeving zien voordat ik hem koop?</summary><p>Ja, in simulatie. Op basis van plattegronden, foto&#x27;s en maten bouwen we uw locatie na als digital twin en laten we u de robot zien die uw missies uitvoert. De eindvalidatie gebeurt daarna op de echte robot, in uw omgeving.</p></details><details><summary>Wat is Abra Fleet Control?</summary><p>De software van Abra Robotics om een of meer Unitree viervoeters vanuit één console te beheren: kaart, missies, autonome navigatie, privacy van gezichten en koppeling met de systemen van het gebouw of de fabriek.</p></details><details><summary>Kan de robot de trappen in mijn gebouw op?</summary><p>Dat hangt af van optrede, aantrede en robotmodel. We meten uw trappen op, bouwen ze na in de digital twin en trainen de besturing voor uw robot: voordat we langskomen, laten we u het resultaat van de simulatie zien.</p></details><details><summary>Hoe betrouwbaar is de simulatie?</summary><p>De simulatie toont vroeg de grenzen van de robot, zoals last, evenwicht en beweging. Ze vervangt de echte test niet: elk project gaat verder met validatie op de robot en bij de klant.</p></details><details><summary>Moet er een koppeling worden ontwikkeld?</summary><p>Nee. Fleet Control praat met de robot via DDS en ROS 2 en met automatische deuren, toegangscontrole en bedrijfssoftware via het netwerk (API, MQTT, Modbus). De robot praat niet rechtstreeks met de installaties.</p></details><details><summary>Hoe gaat hij om met gesloten deuren en glazen wanden?</summary><p>Bij het in kaart brengen: glazen wanden worden muren en verboden zones, en op kritieke punten plaatsen we ArUco-markers die de robot met zijn camera leest. De robot opent geen deuren: hij gaat door open of automatische deuren, of begeleidt de bezoeker tot aan de deur en stopt.</p></details><details><summary>Welke robots beheert hij?</summary><p>De Unitree viervoeters Go2, AS2, A2 en B2, ook met wielen. Robots van verschillende modellen kunnen op dezelfde kaart werken.</p></details><details><summary>Wat kost Abra Fleet Control?</summary><p>Abra Fleet Control vanaf € 150 per maand per robot (€ 1.800 per jaar per robot: console, missies, kaarten, robotstatus, alarmen en updates). Training op uw trappen: vanaf € 2.400. Prijzen excl. btw. Robots, installatie ter plaatse en training staan in de schriftelijke offerte.</p></details><details><summary>Voldoet de software aan de Machineverordening 2027?</summary><p>Fleet Control is applicatiesoftware op de robot van de klant, geen gecertificeerd veiligheidscomponent. De conformiteit betreft de complete oplossing: elke installatie begint met de risicobeoordeling en als CE-markering volgens Verordening (EU) 2023/1230 nodig is, geeft TÜV Rheinland die af als aparte post in de offerte.</p></details></div></section>
+<section class="fc-band fc-dark fc-first" id="video"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">01</div><div class="fc-head"><h2 class="fc-h2">De video: Abra Fleet Control in 2 minuten.</h2></div><div class="fc-video"><video controls playsinline preload="none" width="960" height="540" poster="../images/software/abra-fleet-control-poster.jpg" aria-label="Abra Fleet Control: een Unitree robot gesimuleerd in een digital twin van uw locatie"><source src="../videos/software/abra-fleet-control.mp4" type="video/mp4"></video></div><div class="fc-vcap"><p>Simulatie in een digital twin. Op basis van plattegronden, foto&#x27;s en maten bouwen we de locatie in 3D na: de robot loopt een kantoor binnen en brengt het in kaart, begeleidt een gast naar zijn werkplek en maakt gezichten onherkenbaar. Daarna een fabriek met materiaaltransport en rondes, de modules die op de robot worden gemonteerd en, waar nodig, trappen.</p><p class="fc-small">De video is in het Engels.</p></div></div></section>
+<section class="fc-band" id="digital-twin"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">02</div><div class="fc-head"><h2 class="fc-h2">Uw locatie als digital twin, vóór de installatie.</h2><p class="fc-intro">We bouwen uw omgeving na als digital twin, met het exacte model van uw robot en de modules die hij draagt. Daar testen we elke missie in simulatie en laten we u het resultaat zien voordat we langskomen; daarna installeren we dezelfde software op uw robots.</p></div><ol class="fc-steps"><li><span class="fc-label">01 / 04</span><strong>Opname</strong><p>Plattegronden, foto&#x27;s en een paar maten van de kritieke punten volstaan: deuren, glazen wanden, hellingen en trappen.</p></li><li><span class="fc-label">02 / 04</span><strong>Digital twin</strong><p>We bouwen de locatie in 3D na met het exacte model van uw robot en zijn modules: arm, warmtebeeldcamera, LiDAR of transportbak.</p></li><li><span class="fc-label">03 / 04</span><strong>Missies in simulatie</strong><p>We testen routes, werkplekken, rondes, obstakels en smalle doorgangen, en passen kaart en regels aan vóór de installatie.</p></li><li><span class="fc-label">04 / 04</span><strong>Installatie en oplevering</strong><p>Ter plaatse installeren we dezelfde software op de echte robot, plaatsen we de markers en het laadstation en valideren we de missies samen met u.</p></li></ol><div class="fc-split"><div><h3 class="fc-h3">Optie: trappen op maat.</h3><p>Liggen er trappen op de route, dan trainen we in de digital twin ook het op- en aflopen van uw trappen: optrede, aantrede en bordessen, met wisselende last, wrijving en motorrespons. Tests in simulatie, 8 robots per test, 6 treden op en af:</p><p>Bij modellen met wielen (Go2-W, AS2-W, A2-W) schakelt de robot van wielen naar trapmodus wanneer de route dat vraagt.</p></div><div><div class="fc-tablewrap"><table class="fc-table"><thead><tr><th>Robot</th><th>Trap</th><th>Optrede</th><th>Resultaat</th></tr></thead><tbody><tr><td>Unitree A2</td><td>standaard</td><td>16 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree A2-W</td><td>standaard</td><td>16 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree AS2-W</td><td>standaard</td><td>14 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree Go2-W</td><td>standaard</td><td>14 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree Go2</td><td>buiten</td><td>15 cm</td><td>8 van 8, op en af</td></tr><tr><td>Unitree AS2</td><td>buiten</td><td>12 cm</td><td>8 van 8, op en af</td></tr></tbody></table></div><p class="fc-small">Simulatieresultaten (MuJoCo). De definitieve validatie gebeurt met de echte robot, op uw trappen.</p></div></div></div></section>
+<section class="fc-band fc-grey" id="features"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">03</div><div class="fc-head"><h2 class="fc-h2">Wat Abra Fleet Control doet.</h2></div><div class="fc-grid"><article class="fc-cell"><h3>Brengt de omgeving zelf in kaart</h3><p>De robot loopt binnen en meet de ruimte met zijn 3D-LiDAR: de SLAM-kaart ontstaat terwijl hij loopt. Glazen wanden en verboden zones worden op de kaart gemarkeerd.</p></article><article class="fc-cell"><h3>Missies en autonome navigatie</h3><p>Punten, routes en werkplekken kiest u op de kaart. De robot gaat er zelf heen; bij een obstakel stopt hij, loopt eromheen als er ruimte is, of wacht.</p></article><article class="fc-cell"><h3>De hele vloot op één kaart</h3><p>Meerdere robots werken op dezelfde kaart met dezelfde regels. De console toont waar ze zijn, welke missie ze uitvoeren en de alarmen.</p></article><article class="fc-cell"><h3>Privacymodus</h3><p>De camera herkent mensen om ze te ontwijken en te begeleiden, maar in de beelden blijven gezichten onherkenbaar.</p></article><article class="fc-cell"><h3>Positionering en opladen</h3><p>Op kritieke punten, zoals deuren, glazen wanden en ingangen, plaatsen we ArUco-markers die de robot leest om zich nauwkeurig te positioneren. Met het laadstation gaat hij terug om op te laden.</p></article><article class="fc-cell"><h3>Koppelt met uw systemen</h3><p>Fleet Control praat met de robot via DDS en ROS 2 en met uw installaties via het netwerk (API, MQTT, Modbus): automatische deuren, toegangscontrole en bedrijfssoftware koppelt u vanuit de console.</p></article></div></div></section>
+<section class="fc-band fc-dark" id="pricing"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">04</div><div class="fc-head"><h2 class="fc-h2">Prijzen.</h2></div><div class="fc-prices"><div class="fc-price"><span class="fc-label">Abra Fleet Control</span><strong>vanaf <span>€ 150</span> per maand per robot</strong><p>€ 1.800 per jaar per robot: console, missies, kaarten, robotstatus, alarmen en updates.</p></div><div class="fc-price"><span class="fc-label">Training op uw trappen</span><strong>vanaf <span>€ 2.400</span></strong><p>Opname, digital twin, training en test in simulatie voor één robotmodel.</p></div></div><p class="fc-small">Prijzen excl. btw. Robots, installatie ter plaatse en training staan in de schriftelijke offerte.</p></div></section>
+<section class="fc-band"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">05</div><div class="fc-head"><h2 class="fc-h2">Waar hij werkt.</h2></div><div class="fc-cols"><article class="fc-col"><h3>Kantoren en coworking</h3><p>Ontvangt bezoekers en begeleidt ze naar hun werkplek of vergaderzaal, ook naar boven.</p></article><article class="fc-col"><h3>Fabrieken</h3><p>Inspectierondes en materiaaltransport tussen afdelingen, op dezelfde kaart als de rest van de vloot.</p></article><article class="fc-col"><h3>Buitenterreinen</h3><p>Terreinen en routes buiten, met roosters, hellingen en treden.</p></article></div></div></section>
+<section class="fc-band fc-grey"><div class="fc-wrap fc-two"><div><div class="fc-num fc-label" aria-hidden="true">06</div><div class="fc-head"><h2 class="fc-h2">Compatibele robots.</h2></div><p class="fc-text">Unitree viervoeters Go2, AS2, A2 en B2, ook in de versies met wielen. De trapbesturing is al getraind en in simulatie getest op Go2, Go2-W, AS2, AS2-W, A2 en A2-W.</p></div><div><div class="fc-num fc-label" aria-hidden="true">07</div><div class="fc-head"><h2 class="fc-h2">Zo beginnen we.</h2></div><p class="fc-text">Kaart, missies en werkplekken bereiden we op afstand voor in de digital twin van uw locatie. Ter plaatse brengen we de echte omgeving in kaart, plaatsen we de markers en het laadstation, testen we met mensen en trainen we uw team: op de dag van installatie kent de robot de route al.</p></div></div></section>
+<section class="fc-band" id="safety"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">08</div><div class="fc-head"><h2 class="fc-h2">Veiligheid en Machineverordening.</h2></div><div class="fc-box"><p>Abra Fleet Control en de trapbesturing worden als applicatiesoftware op de robot van de klant geïnstalleerd, via de ontwikkelinterfaces van de fabrikant. Het zijn geen gecertificeerde veiligheidscomponenten en ze vervangen de veiligheidsmaatregelen van de robot en de installatie niet.</p><p>Bij elke installatie maken we met de klant de risicobeoordeling van de toepassing (routes, zones, snelheden, aanwezige personen) en leveren we een opleveringsrapport met de gevalideerde gebruiksvoorwaarden. Wijzigingen in routes, lasten, modules of omgeving worden vóór gebruik met ons afgestemd.</p><p>Vanaf 20 januari 2027 geldt de Machineverordening (EU) 2023/1230. Als de complete oplossing (robot, modules en missies) een CE-markering nodig heeft, geeft een onafhankelijke instantie, TÜV Rheinland, de certificering af als aparte post in de offerte.</p></div></div></section>
+<section class="fc-cta" id="quote"><div class="fc-wrap fc-cta-in"><div><p class="fc-label">Abra Fleet Control</p><h2 class="fc-h2">Uw locatie, uw robots, in simulatie.</h2></div><div><p>Stuur ons een plattegrond van uw locatie en een paar foto&#x27;s van de routes: we laten u in de digital twin de robot zien die uw missies uitvoert, vóór elke installatie.</p><div class="fc-btns"><a class="fc-btn fc-btn-gold" href="../en/assessment-en.html">Vind de juiste robot</a><a class="fc-btn fc-btn-line" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" target="_blank" rel="noopener noreferrer">Plan een gesprek</a></div></div></div></section>
+<section class="fc-band" id="faq"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">09</div><div class="fc-head"><h2 class="fc-h2">Veelgestelde vragen</h2></div><div class="fc-faq"><details><summary>Kan ik de robot in mijn eigen omgeving zien voordat ik hem koop?</summary><p>Ja, in simulatie. Op basis van plattegronden, foto&#x27;s en maten bouwen we uw locatie na als digital twin en laten we u de robot zien die uw missies uitvoert. De eindvalidatie gebeurt daarna op de echte robot, in uw omgeving.</p></details><details><summary>Wat is Abra Fleet Control?</summary><p>De software van Abra Robotics om een of meer Unitree viervoeters vanuit één console te beheren: kaart, missies, autonome navigatie, privacy van gezichten en koppeling met de systemen van het gebouw of de fabriek.</p></details><details><summary>Kan de robot de trappen in mijn gebouw op?</summary><p>Dat hangt af van optrede, aantrede en robotmodel. We meten uw trappen op, bouwen ze na in de digital twin en trainen de besturing voor uw robot: voordat we langskomen, laten we u het resultaat van de simulatie zien.</p></details><details><summary>Hoe betrouwbaar is de simulatie?</summary><p>De simulatie toont vroeg de grenzen van de robot, zoals last, evenwicht en beweging. Ze vervangt de echte test niet: elk project gaat verder met validatie op de robot en bij de klant.</p></details><details><summary>Moet er een koppeling worden ontwikkeld?</summary><p>Nee. Fleet Control praat met de robot via DDS en ROS 2 en met automatische deuren, toegangscontrole en bedrijfssoftware via het netwerk (API, MQTT, Modbus). De robot praat niet rechtstreeks met de installaties.</p></details><details><summary>Hoe gaat hij om met gesloten deuren en glazen wanden?</summary><p>Bij het in kaart brengen: glazen wanden worden muren en verboden zones, en op kritieke punten plaatsen we ArUco-markers die de robot met zijn camera leest. De robot opent geen deuren: hij gaat door open of automatische deuren, of begeleidt de bezoeker tot aan de deur en stopt.</p></details><details><summary>Welke robots beheert hij?</summary><p>De Unitree viervoeters Go2, AS2, A2 en B2, ook met wielen. Robots van verschillende modellen kunnen op dezelfde kaart werken.</p></details><details><summary>Wat kost Abra Fleet Control?</summary><p>Abra Fleet Control vanaf € 150 per maand per robot (€ 1.800 per jaar per robot: console, missies, kaarten, robotstatus, alarmen en updates). Training op uw trappen: vanaf € 2.400. Prijzen excl. btw. Robots, installatie ter plaatse en training staan in de schriftelijke offerte.</p></details><details><summary>Voldoet de software aan de Machineverordening 2027?</summary><p>Fleet Control is applicatiesoftware op de robot van de klant, geen gecertificeerd veiligheidscomponent. De conformiteit betreft de complete oplossing: elke installatie begint met de risicobeoordeling en als CE-markering volgens Verordening (EU) 2023/1230 nodig is, geeft TÜV Rheinland die af als aparte post in de offerte.</p></details></div></div></section>
+</main>
 <footer class="footer">
 <div class="container footer-grid">
 <div class="footer-brand">
