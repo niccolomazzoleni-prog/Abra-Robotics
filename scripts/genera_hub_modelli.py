@@ -429,6 +429,7 @@ HUB_CSS = """<style id="hub-modello-css">
 .hm-faq summary{font-weight:700;cursor:pointer}
 .hm-faq p{margin:10px 0 0;line-height:1.6;color:var(--gray-600)}
 .hm-fam{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hm-foto{margin:24px 0 0;max-width:560px}.hm-foto img{display:block;width:100%;height:auto;border-radius:12px;background:#f5f5f5}
 .hm-fam a{padding:6px 12px;border:1px solid var(--gray-200);border-radius:999px;color:var(--black);text-decoration:none;font-size:.9rem}
 /* telefono: le righe delle tabelle configurazioni/prezzi diventano schede (nome + prezzo, poi descrizione/link); thead resta nel DOM per la semantica */
 @media (max-width:600px){
@@ -603,13 +604,13 @@ def page(key: str, f: dict, data: dict, en: bool) -> str:
 <div><strong>{T('Italy', 'Italia')}</strong><span>{T('Unitree Italy distribution chain', 'Filiera di distribuzione di <a href="catalogo-unitree.html">Unitree Italia</a>')}</span></div>
 </div>
 <div class="hm-fam">{fam_links}</div>
-</div>
+{hero_img(f, en)}</div>
 </section>
 <section class="section" style="padding-top:24px"><div class="container">
 <h2>{T(f'Unitree {name} versions and prices', f'Versioni e prezzi Unitree {name}')}</h2>
 <p>{T('End-user prices excluding VAT, shipping and duty to Italy included. Each order is confirmed with an updated quote.', 'Prezzi End-User IVA esclusa, spedizione e dazio in Italia inclusi. Ogni ordine si conferma con un preventivo aggiornato. ' + CONSEGNA_IT + (" Il G1 EDU U2 è in pronta consegna (mani e pinze a 60 giorni)." if key == "g1" else ""))}</p>
 {table}
-</div></section>
+{link_prezzo_umanoidi(key, en)}</div></section>
 <section class="section" style="padding-top:0"><div class="container">
 <h2>{T(f'Which Unitree {name} should I choose?', f'Quale Unitree {name} scegliere')}</h2>
 <div class="hm-choose">{choose}</div>
@@ -629,6 +630,37 @@ def page(key: str, f: dict, data: dict, en: bool) -> str:
 """
     tail = f'\n<script defer src="{pre}script.js"></script>\n</body>\n</html>\n'
     return "<!-- generato da scripts/genera_hub_modelli.py -->\n" + head + body + main + footer + tail
+
+
+def img_size(rel: str) -> tuple:
+    """Larghezza e altezza di una webp/png, per width/height dell'immagine hero (niente salti di layout)."""
+    d = (ROOT / rel).read_bytes()[:40]
+    if d[12:16] == b"VP8X":
+        return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+    if d[12:16] == b"VP8 ":
+        return int.from_bytes(d[26:28], "little") & 0x3fff, int.from_bytes(d[28:30], "little") & 0x3fff
+    if d[12:16] == b"VP8L":
+        b = int.from_bytes(d[21:25], "little")
+        return (b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1
+    return int.from_bytes(d[16:20], "big"), int.from_bytes(d[20:24], "big")
+
+
+def hero_img(f: dict, en: bool) -> str:
+    """Foto del modello sotto l'H1 (06/12: gli hub non avevano nessuna foto del robot)."""
+    img = f.get("hero", f["image"])
+    wd, ht = img_size(img)
+    name = f.get("name_en", f["name"]) if en else f["name"]
+    tipo = (f["type_en"] if en else f.get("type_it", "")).lower()
+    return (f'<figure class="hm-foto"><img src="{"../" if en else ""}{img}" alt="Unitree {name}, {tipo}" '
+            f'width="{wd}" height="{ht}" fetchpriority="high" decoding="async"/></figure>\n')
+
+
+def link_prezzo_umanoidi(key: str, en: bool) -> str:
+    """Hub degli umanoidi: link alla guida prezzi (piano SEO Italia, 06/12)."""
+    if en or key not in {"g1", "r1", "r1-d", "g1-d", "h2"}:
+        return ""
+    return ('<p>Confronto con gli altri umanoidi: <a href="blog/robot-umanoide-prezzo.html">quanto costa un robot umanoide</a> '
+            'e <a href="umanoidi.html">robot umanoidi in vendita in Italia</a>.</p>\n')
 
 
 def add_hreflang(it_page: str, en_page: str) -> None:
@@ -684,7 +716,7 @@ def seo_schede(data: dict) -> None:
             if 'class="hub-link"' in s:
                 continue
             a = (f'<p class="hub-link" style="margin:.4rem 0 1rem"><a href="../{hub}">'
-                 f'Tutte le versioni Unitree {f["name"]} a confronto, con prezzi →</a></p>')
+                 f'Unitree {f["name"]}: tutte le versioni a confronto, con prezzi</a></p>')
             s2 = re.sub(r'(<h1 class="product-title">.*?</h1>)', lambda m: m.group(1) + "\n" + a, s, count=1, flags=re.S)
             if s2 != s:
                 p.write_text(s2, encoding="utf-8")
