@@ -756,6 +756,8 @@ def main() -> None:
     print("scritte:", " ".join(written))
     # le sezioni video (data/video-libreria.json) vanno reinserite dopo la riscrittura delle pagine
     subprocess.run([sys.executable, str(ROOT / "scripts" / "genera_video.py")], check=False)
+    # blocco «in breve» sotto la hero degli hub IT (scripts/hub_in_breve.py)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "hub_in_breve.py")], check=True)
 
 
 if __name__ == "__main__":
