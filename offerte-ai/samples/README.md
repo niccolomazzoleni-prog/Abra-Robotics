@@ -15,14 +15,14 @@ I file HTML/PDF dei preventivi restano **sul tuo PC** in questa directory. Il si
 | Listini FOB / Gold / margini | `listini/interno/` (già ignorata da git) |
 | Backup versione | Opzionale: **seconda repo GitHub privata** solo per `samples/` + `listini/interno/` + `admin/` |
 
-Non ricommittare preventivi nominativi (SACMI, Nexsoft, Marchesini, …) sulla repo del sito pubblico.
+Non ricommittare preventivi o nomi di clienti sulla repo del sito pubblico.
 
 ## Offerte pronte (locale)
 
 | File | Contenuto |
 |------|-----------|
 | `Preventivo-H2-Base-assistenza-6m.pdf` | H2 Base + assistenza 6 mesi · € 45.318,34 |
-| `Preventivo-Marchesini-AS2-Go2-G1U2.pdf` | Marchesini · AS2 / Go2 / G1-U2 |
+| `Preventivo-cliente-AS2-Go2-G1U2.pdf` | AS2 / Go2 / G1-U2 |
 | HTML omonimi `.html` | Sorgenti editabili |
 
 Copia anche sul Desktop. Rigenera:

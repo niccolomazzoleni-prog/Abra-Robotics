@@ -1,5 +1,5 @@
 /**
- * Esporta i preventivi H2 e Marchesini in PDF A4 (Chrome headless / Playwright).
+ * Esporta i preventivi H2 e quadrupedi in PDF A4 (Chrome headless / Playwright).
  * Uso: node offerte-ai/samples/_export-offers-pdf.mjs
  * Richiede server locale: python -m http.server 8765  (root repo)
  */
@@ -24,9 +24,9 @@ const jobs = [
     desktop: path.join(process.env.USERPROFILE || '', 'Desktop', 'Preventivo-H2-EDU-OrinNX-REVO2-avviamento.pdf'),
   },
   {
-    url: `${BASE}/offerte-ai/samples/offerta-marchesini-go2-as2-edu.html`,
-    pdf: path.join(__dirname, 'Preventivo-Marchesini-Go2-AS2-EDU.pdf'),
-    desktop: path.join(process.env.USERPROFILE || '', 'Desktop', 'Preventivo-Marchesini-Go2-AS2-EDU.pdf'),
+    url: `${BASE}/offerte-ai/samples/offerta-cliente-go2-as2-edu.html`,
+    pdf: path.join(__dirname, 'Preventivo-cliente-Go2-AS2-EDU.pdf'),
+    desktop: path.join(process.env.USERPROFILE || '', 'Desktop', 'Preventivo-cliente-Go2-AS2-EDU.pdf'),
   },
 ];
 
