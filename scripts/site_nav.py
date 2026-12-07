@@ -129,6 +129,7 @@ def render_site_footer(prefix: str = "") -> str:
 <span class="footer-heading">Contatti</span>
 <a href="{p}chi-siamo.html">Chi siamo</a>
 <a href="mailto:info@abrarobotics.com">info@abrarobotics.com</a>
+<a href="https://www.linkedin.com/company/abra-robotics/" rel="noopener" target="_blank">LinkedIn</a>
 <p>Viale Trieste 105<br/>30026 Portogruaro (VE)</p>
 <a class="btn btn-primary btn-sm" href="{cal}" rel="noopener noreferrer" target="_blank">Prenota una chiamata</a>
 </div>
