@@ -343,10 +343,10 @@ USO_IT = {
     "h2": [(r"H2-[AD]\b", "manipolazione: busto dual-arm"), (r"EDU", "ricerca e sviluppo con SDK"),
            (r"\bAir\b|Basic", "dimostrazioni e showroom")],
 }
-# Consegna (decisione commerciale di Gio, 09/11/2026): G1 EDU U2 in pronta consegna (mani e pinze a 60 giorni),
-# tutto il resto 60 giorni dalla conferma d'ordine, salvo disponibilità diversa confermata dal fornitore.
+# Consegna (decisione commerciale di Gio, 09/11/2026): G1 EDU U2 in pronta consegna (mani e pinze a 60 giorni lavorativi),
+# tutto il resto 60 giorni lavorativi dalla conferma d'ordine, prima se a magazzino (Gio, 07/12/2026).
 PRONTA_CONSEGNA = {"G1-U2"}
-CONSEGNA_IT = "Consegna in 60 giorni dalla conferma d'ordine, salvo disponibilità diversa confermata dal fornitore."
+CONSEGNA_IT = "Consegna in 60 giorni lavorativi dalla conferma d'ordine, prima se il prodotto è disponibile a magazzino."
 
 
 def uso_it(key: str, name: str) -> str:
@@ -497,7 +497,7 @@ def page(key: str, f: dict, data: dict, en: bool) -> str:
     th = ("Version", "Price (excl. VAT)", "") if en else \
         ("Versione", "Prezzo (IVA esclusa)") + (("A chi serve",) if uso else ()) + ("Consegna", "")
     extra = (lambda r: "") if en else (lambda r: (f'<td>{html.escape(uso_it(key, r["name"]))}</td>' if uso else "")
-                                       + f'<td>{"pronta consegna" if r["sku"] in PRONTA_CONSEGNA else "60 giorni"}</td>')
+                                       + f'<td>{"pronta consegna" if r["sku"] in PRONTA_CONSEGNA else "60 giorni lavorativi"}</td>')
     tr = "\n".join(
         f'<tr><td><a href="{link(r["slug"])}">{html.escape(nome_en(r["name"]) if en else r["name"])}</a></td>'
         f'<td class="p">{(("on request" if en else "su richiesta") if not r["price"] else ("from € " + eur(r["price"], True)) if en else ("da " + eur(r["price"], False) + " €"))}</td>'
