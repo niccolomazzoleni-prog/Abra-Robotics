@@ -232,11 +232,11 @@ def buy_area(price: float | None, has_price: bool, sku: str = "", listino: float
     perks = """            <ul class="buy-box-perks">
               <li><span class="bp-ico">✓</span> Spedizione e dazio doganale inclusi</li>
               <li><span class="bp-ico">✓</span> Parte della filiera di distribuzione di Unitree Italia</li>
-              <li><span class="bp-ico">✓</span> Consegna stimata 4–6 settimane</li>
+              <li><span class="bp-ico">✓</span> Consegna in 60 giorni lavorativi, prima se a magazzino</li>
             </ul>"""
     on_order = sku in ON_ORDER_SKUS
     if on_order:
-        perks = perks.replace("Consegna stimata 4–6 settimane", ON_ORDER_TEXT)
+        perks = perks.replace("Consegna in 60 giorni lavorativi, prima se a magazzino", ON_ORDER_TEXT)
     note = '<p class="buy-box-note">Prezzo indicativo — preventivo aggiornato su richiesta.</p>'
     if on_order:
         note = '<p class="buy-box-note">Prezzo indicativo, preventivo aggiornato su richiesta.</p>'
