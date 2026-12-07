@@ -25,8 +25,8 @@ PREZZI = {
   "unitree-h2.html":                 dict(cent=6370000, link="", stato="acquista"),# 63.700,00 €
   "unitree-h2-air.html":             dict(cent=4500000, link="", stato="acquista"),# 45.000,00 €
   "unitree-as2-w.html":              dict(cent=4290000, link="", stato="listino", prov=True),# da 42.900 € (variazioni possibili)
-  "unitree-h2-d.html":               dict(cent=7990000, link="", stato="listino", prov=True),# da 79.900 € (variazioni possibili)
-  "unitree-h2-plus.html":            dict(cent=14990000, link="", stato="listino", prov=True),# da 149.900 € (variazioni possibili)
+  "unitree-h2-d.html":               dict(cent=4812930, link="", stato="listino", prov=True),# da 48.129 € (variazioni possibili)
+  "unitree-h2-plus.html":            dict(cent=8569363, link="", stato="listino", prov=True),# da 85.694 € (variazioni possibili)
   "unitree-r1-edu.html":             dict(cent=3067284, link="", stato="acquista"),# 30.672,84 €
 }
 

@@ -4,8 +4,8 @@
 
 Estimates (public refs + sibling listino), rounded UP, labeled stimato:
 - AS2-W: public ~USD 36.7k → EU End-User w/ duty da €42.900 (AS2 Pro = €29.900)
-- H2-D: above H2 (€63.700) → da €79.900
-- H2 Plus: Thor + GR00T premium → da €149.900 preordine
+- H2-D: above H2 (€63.700) → da €48.129
+- H2 Plus: Thor + GR00T premium → da €85.694 preordine
 """
 from __future__ import annotations
 
@@ -25,15 +25,15 @@ ESTIMATES = {
     },
     "unitree-h2-d.html": {
         "sku": "H2-D",
-        "euro": 79900.0,
-        "label": "da 79.900 €",
+        "euro": 48129.3,
+        "label": "da 48.129 €",
         "note": "Prezzo End-User indicativo stimato (configurazione tipica) · IVA esclusa · conferma su preventivo",
         "availability": "https://schema.org/PreOrder",
     },
     "unitree-h2-plus.html": {
         "sku": "H2-PLUS",
-        "euro": 149900.0,
-        "label": "da 149.900 €",
+        "euro": 85693.63,
+        "label": "da 85.694 €",
         "note": "Preordine indicativo stimato fine 2026 · IVA esclusa · conferma su preventivo",
         "availability": "https://schema.org/PreOrder",
     },
@@ -85,8 +85,8 @@ def patch_manifest() -> None:
     data = json.loads(p.read_text(encoding="utf-8"))
     mapping = {
         "AS2-W": 42900,
-        "H2-D": 79900,
-        "H2-PLUS": 149900,
+        "H2-D": 48129,
+        "H2-PLUS": 85694,
     }
     for sku, prezzo in mapping.items():
         if sku not in data:
@@ -113,22 +113,22 @@ def patch_hubs() -> None:
     t = h2.read_text(encoding="utf-8")
     t = t.replace(
         '<span class="key-spec-label">Listino</span><span class="key-spec-value">RFQ</span>',
-        '<span class="key-spec-label">Prezzo</span><span class="key-spec-value">da 79.9k</span>',
+        '<span class="key-spec-label">Prezzo</span><span class="key-spec-value">da 48.1k</span>',
         1,
     )
     t = t.replace(
         '<span class="card-price">su preventivo</span><a class="btn btn-primary btn-sm" href="prodotti/unitree-h2-d.html">',
-        '<span class="card-price">da 79.900 € <small>(stim.)</small></span><a class="btn btn-primary btn-sm" href="prodotti/unitree-h2-d.html">',
+        '<span class="card-price">da 48.129 € <small>(stim.)</small></span><a class="btn btn-primary btn-sm" href="prodotti/unitree-h2-d.html">',
         1,
     )
     t = t.replace(
         '<span class="card-price">preordine</span><a class="btn btn-primary btn-sm" href="prodotti/unitree-h2-plus.html">',
-        '<span class="card-price">da 149.900 € <small>(stim.)</small></span><a class="btn btn-primary btn-sm" href="prodotti/unitree-h2-plus.html">',
+        '<span class="card-price">da 85.694 € <small>(stim.)</small></span><a class="btn btn-primary btn-sm" href="prodotti/unitree-h2-plus.html">',
         1,
     )
     t = t.replace(
         "H2-D e H2 Plus su preventivo/preordine.",
-        "H2-D da ~79.900 € e H2 Plus da ~149.900 € (stime indicative, conferma su preventivo).",
+        "H2-D da ~48.129 € e H2 Plus da ~85.694 € (stime indicative, conferma su preventivo).",
     )
     h2.write_text(t, encoding="utf-8")
     print("patched hubs")
@@ -144,11 +144,11 @@ def patch_llms() -> None:
         )
         t = t.replace(
             "| H2-D | su preventivo |",
-            "| H2-D | da 79.900 € (stim. indicativo) |",
+            "| H2-D | da 48.129 € (stim. indicativo) |",
         )
         t = t.replace(
             "| H2 Plus | preordine fine 2026 (AGX Thor, Sharpa Wave, Isaac GR00T) |",
-            "| H2 Plus | da 149.900 € stim. preordine fine 2026 (AGX Thor, Sharpa Wave, Isaac GR00T) |",
+            "| H2 Plus | da 85.694 € stim. preordine fine 2026 (AGX Thor, Sharpa Wave, Isaac GR00T) |",
         )
         p.write_text(t, encoding="utf-8")
     print("patched llms")
@@ -185,8 +185,8 @@ def patch_umanoidi() -> None:
     t = p.read_text(encoding="utf-8")
     changed = False
     for needle, price in (
-        ("unitree-h2-d.html", "da 79.900 € <small>(stim.)</small>"),
-        ("unitree-h2-plus.html", "da 149.900 € <small>(stim.)</small>"),
+        ("unitree-h2-d.html", "da 48.129 € <small>(stim.)</small>"),
+        ("unitree-h2-plus.html", "da 85.694 € <small>(stim.)</small>"),
     ):
         i = t.find(needle)
         if i < 0:

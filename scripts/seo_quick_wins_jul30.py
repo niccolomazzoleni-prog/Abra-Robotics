@@ -176,7 +176,7 @@ def patch_catalog() -> None:
                 "prodotti/unitree-h2-d.html",
                 "images/prodotti/h2-d.png",
                 "Unitree H2-D",
-                "da 79.900 €",
+                "da 48.129 €",
                 "unitree h2-d",
             )
             + card(
@@ -185,7 +185,7 @@ def patch_catalog() -> None:
                 "prodotti/unitree-h2-plus.html",
                 "images/prodotti/h2-plus.png",
                 "Unitree H2 Plus",
-                "da 149.900 €",
+                "da 85.694 €",
                 "unitree h2 plus",
             )
         )
@@ -228,7 +228,7 @@ def patch_listino_json() -> None:
         },
         "H2-D": {
             "nome": "H2-D",
-            "prezzo_eur": 79900.0,
+            "prezzo_eur": 48129.3,
             "note": "IVA esclusa · prezzo soggetto a variazioni · conferma su preventivo",
             "immagine": "images/prodotti/h2-d.png",
             "slug": "unitree-h2-d.html",
@@ -236,7 +236,7 @@ def patch_listino_json() -> None:
         },
         "H2-PLUS": {
             "nome": "H2 PLUS",
-            "prezzo_eur": 149900.0,
+            "prezzo_eur": 85693.63,
             "note": "IVA esclusa · preordine fine 2026 · prezzo soggetto a variazioni",
             "immagine": "images/prodotti/h2-plus.png",
             "slug": "unitree-h2-plus.html",
