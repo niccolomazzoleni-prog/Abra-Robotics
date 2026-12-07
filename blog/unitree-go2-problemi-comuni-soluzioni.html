@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unitree Go2: problemi comuni e come risolverli</title>
+<meta name="description" content="Go2 che non si alza, luce rossa, app che non si collega, postura strana, errori SDK e ROS 2: cosa controllare, in che ordine, dal manuale Unitree."/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://abrarobotics.com/blog/unitree-go2-problemi-comuni-soluzioni.html"/>
+<link href="https://abrarobotics.com/blog/unitree-go2-problemi-comuni-soluzioni.html" hreflang="it" rel="alternate"/>
+<link href="https://abrarobotics.com/blog/unitree-go2-problemi-comuni-soluzioni.html" hreflang="x-default" rel="alternate"/>
+<link href="../favicon.ico" rel="icon" sizes="any"/>
+<link href="../images/favicon-32x32.png" rel="icon" type="image/png" sizes="32x32"/>
+<link href="../images/favicon-16x16.png" rel="icon" type="image/png" sizes="16x16"/>
+<link href="../images/apple-touch-icon.png" rel="icon" type="image/png" sizes="180x180"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="blog.css" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Unitree Go2: problemi comuni e come risolverli",
+  "description": "Go2 che non si alza, luce rossa, app che non si collega, postura strana, errori SDK e ROS 2: cosa controllare, in che ordine, dal manuale Unitree.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Organization",
+    "name": "Abra Robotics",
+    "url": "https://abrarobotics.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Abra Robotics",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://abrarobotics.com/images/logo-icon.png"
+    }
+  },
+  "mainEntityOfPage": "https://abrarobotics.com/blog/unitree-go2-problemi-comuni-soluzioni.html",
+  "image": "https://abrarobotics.com/images/official/unitree-go2-01.webp",
+  "inLanguage": "it"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Perché il Go2 lampeggia in rosso e non si alza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il rosso lento all'accensione indica un avvio fallito, di solito perché il robot non era posizionato bene: va spento, appoggiato sulla pancia su un fondo piano con le gambe ripiegate, e riacceso. Se la luce resta rossa, il manuale parla di anomalia di sistema o guasto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Perché l'app Unitree Go non si collega al Go2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In modalità AP il telefono deve essere sull'hotspot del robot; in modalità Wi-Fi la rete deve uscire su Internet; in 4G la SIM deve avere traffico. Alla prima associazione servono Bluetooth acceso, telefono vicino e permesso Bluetooth all'app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Devo ricalibrare il Go2 se cammina storto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prima riavviatelo posizionandolo bene. Unitree scrive che il Go2 esce calibrato dalla fabbrica e che va ricalibrato solo dopo aver sentito l'assistenza, dall'app in Settings, Data, Machine Dog, IMU Information, Calibration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto dura la batteria del Go2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Circa 1-2 ore secondo il manuale, alternando posizione ferma e camminata senza carico. Velocità alte, posture basse, carico e salite la riducono. Con la luce gialla lampeggiante il robot si accuccia entro 10 minuti."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Il Go2 capisce i comandi vocali in italiano?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Secondo il manuale la voce offline capisce solo il cinese; per l'inglese Unitree indica l'assistente dell'app con il telefono impostato in inglese. La versione Air non ha la voce."
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Abra Robotics"/>
+<meta property="og:title" content="Unitree Go2: problemi comuni e come risolverli"/>
+<meta property="og:description" content="Go2 che non si alza, luce rossa, app che non si collega, postura strana, errori SDK e ROS 2: cosa controllare, in che ordine, dal manuale Unitree."/>
+<meta property="og:url" content="https://abrarobotics.com/blog/unitree-go2-problemi-comuni-soluzioni.html"/>
+<meta property="og:image" content="https://abrarobotics.com/images/official/unitree-go2-01.webp"/>
+<meta property="og:locale" content="it_IT"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script defer src="../consent.js"></script>
+</head>
+<body>
+<nav class="navbar"><div class="container navbar-inner">
+<a class="logo" href="../index.html"><img alt="Abra Robotics" class="logo-img" src="../images/logo.webp"/></a>
+<div class="nav-links nav-post-links"><a href="../blog.html">Blog</a></div>
+</div></nav>
+<article class="article-wrap"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / Problemi Go2</nav>
+
+<figure class="article-cover">
+<img src="../images/official/unitree-go2-01.webp" alt="Unitree Go2, quadrupede, vista laterale" loading="eager"/>
+</figure>
+
+<header class="article-header"><p class="label">Problemi e soluzioni · Quadrupedi</p>
+<h1>Unitree Go2: problemi comuni e come risolverli</h1>
+<div class="article-meta"><time datetime="2026-12-07">7 dicembre 2026</time><span>Abra Robotics</span></div>
+<div class="article-tldr"><strong>In breve:</strong> quasi ogni problema del Go2 si legge dalla luce sulla testa. Rosso lento: avvio fallito, di solito per la posizione del robot a terra. Rosso veloce: calibrazione fallita. Giallo lento: batteria scarica, il robot si accuccia entro 10 minuti. Se l'app non si collega, il punto da controllare è la modalità di connessione (AP, Wi-Fi o 4G).</div>
+</header>
+
+<div class="article-content">
+<p>Questa guida raccoglie i problemi del <strong>Unitree Go2</strong> che il manuale utente Unitree (versione 4.3) tratta nella sezione sulle anomalie, più quelli di sviluppo discussi nei repository GitHub di Unitree. Per ogni problema: cosa controllare, in che ordine e quando smettere di provare. Le versioni del Go2 e cosa cambia tra Air, Pro, X ed EDU sono nella <a href="../go2.html">pagina della gamma Go2</a> e nel <a href="unitree-go2-vs-go2-pro.html">confronto Go2 e Go2 Pro</a>.</p>
+
+<h2>La luce sulla testa: cosa vuol dire ogni colore</h2>
+<p>Il primo controllo è sempre l'indicatore sulla testa. La tabella è quella del manuale Unitree.</p>
+<table>
+<thead><tr><th>Luce</th><th>Significato</th><th>Cosa fare</th></tr></thead>
+<tbody>
+<tr><td>Verde lampeggiante</td><td>Avvio in corso</td><td>Aspettare circa 2 minuti</td></tr>
+<tr><td>Verde fisso</td><td>Acceso, evitamento ostacoli attivo</td><td>Nessuna azione</td></tr>
+<tr><td>Blu fisso</td><td>Evitamento ostacoli spento</td><td>Riattivarlo se serve</td></tr>
+<tr><td>Giallo fisso</td><td>Modalità autonomia (endurance)</td><td>Nessuna azione</td></tr>
+<tr><td>Viola fisso</td><td>Modalità accompagnamento attiva</td><td>Uscirne per usare l'app</td></tr>
+<tr><td>Blu lampeggiante lento</td><td>Calibrazione motori e IMU in corso</td><td>Non muovere il robot</td></tr>
+<tr><td>Giallo lampeggiante lento</td><td>Batteria scarica: si accuccia entro 10 minuti</td><td>Fermarsi e cambiare batteria</td></tr>
+<tr><td>Rosso lampeggiante lento</td><td>Avvio fallito, anomalia di sistema o guasto</td><td>Vedi la sezione successiva</td></tr>
+<tr><td>Rosso lampeggiante veloce</td><td>Calibrazione motori e IMU fallita</td><td>Ripetere solo con l'assistenza</td></tr>
+</tbody>
+</table>
+
+<h2>1. Il Go2 non si alza e la testa lampeggia in rosso</h2>
+<p>Il rosso lento all'accensione vuol dire che l'avvio non è riuscito. Quasi sempre la causa è la posizione del robot quando lo si accende.</p>
+<ol>
+<li>Spegnete il robot e mettetelo su una superficie piana, con il cuscinetto della pancia appoggiato a terra e il corpo orizzontale.</li>
+<li>Ripiegate del tutto le gambe: cosce e tibie non devono restare schiacciate sotto il corpo, e le quattro estremità devono appoggiare a terra.</li>
+<li>Riaccendete: una pressione breve sul pulsante della batteria, poi una pressione lunga di almeno 2 secondi. La luce lampeggia in verde; dopo circa 2 minuti diventa verde fissa e il corpo è parallelo al suolo.</li>
+</ol>
+<p>Se con il robot posizionato bene la luce torna rossa, il manuale parla di anomalia di sistema o guasto hardware: a quel punto non insistete e scriveteci (vedi in fondo).</p>
+
+<h2>2. L'app Unitree Go non si collega</h2>
+<p>Dipende dalla modalità di connessione scelta in fase di associazione.</p>
+<ul>
+<li><strong>Modalità AP (hotspot del robot):</strong> il telefono deve essere collegato all'hotspot Wi-Fi del Go2, non alla rete dell'ufficio.</li>
+<li><strong>Modalità Wi-Fi (router):</strong> la rete deve funzionare e uscire su Internet.</li>
+<li><strong>Modalità 4G</strong> (non disponibile sull'Air): nell'app, in Settings e poi Mobile Network, controllate che la SIM IoT abbia traffico e sia collegata.</li>
+</ul>
+<p>Alla prima associazione servono il Bluetooth acceso, il telefono vicino al robot e il permesso Bluetooth concesso all'app Unitree Go. Il manuale sconsiglia anche gli ambienti con molte reti Wi-Fi sullo stesso canale: se il collegamento cade spesso, spegnete le altre sorgenti Wi-Fi vicine.</p>
+<p><strong>Robot associato a un altro account.</strong> Chi lo ha associato lo dissocia dall'app (Settings, Robot Settings, Switch Connection, Unbind); dopo, il robot si associa a un nuovo utente. Se l'account originale è perso, il manuale rimanda allo staff Unitree: in quel caso scriveteci con il numero di serie e ce ne occupiamo noi con Unitree.</p>
+
+<h2>3. L'app non comanda il robot anche se è collegata</h2>
+<p>Il Go2 non accetta insieme i comandi dell'app e quelli del telecomando da cintura (companion). Se l'app non risponde, probabilmente il robot è in modalità di accompagnamento laterale (luce viola): uscitene e spegnete il telecomando da cintura tenendo premuto il suo pulsante per 2 secondi. Il telecomando a due mani opzionale si associa invece dall'app, in Settings, Data, Remote Control, con il codice del telecomando: le luci a sinistra tutte accese indicano il collegamento riuscito.</p>
+
+<h2>4. Postura strana o il robot cade facilmente</h2>
+<p>Se dopo l'accensione il Go2 cammina storto o cade facilmente, prima riavviatelo con la procedura della sezione 1. Se il problema resta, il manuale prevede la ricalibrazione dei giunti dall'app, in Settings, Data, Machine Dog, IMU Information, Calibration.</p>
+<p>Attenzione: Unitree scrive che il Go2 esce calibrato dalla fabbrica, che <strong>non va ricalibrato nell'uso normale</strong> e che prima di farlo va sentita l'assistenza. Una calibrazione fatta con il robot posizionato male peggiora le cose. Se la luce diventa rosso veloce, la calibrazione è fallita: fermatevi.</p>
+<p>Prima di pensare a un guasto controllate i piedi. I gommini sono materiale di consumo, uno di ricambio è nella confezione e si consumano in fretta su terreni ruvidi. Se sono rovinati o il robot fa rumore quando appoggia, vanno cambiati: <a href="../prodotti/unitree-go2-foot-pad.html">piedini di ricambio Go2</a>.</p>
+
+<h2>5. Il LiDAR sulla testa si ferma</h2>
+<p>Il LiDAR L2 si ferma se lo tocca qualcosa. Di solito riparte da solo appena la forza esterna sparisce. Se non riparte, il manuale suggerisce di farlo girare a mano con delicatezza e poi di riavviare il robot. Se dopo il riavvio è ancora fermo, il dettaglio del guasto è nell'app: annotatelo e scriveteci.</p>
+
+<h2>6. La batteria dura poco o il robot si accuccia da solo</h2>
+<p>L'autonomia dichiarata nel manuale è di circa 1-2 ore alternando posizione ferma e camminata, senza carico. Scende con velocità alte, posture basse o ginocchia molto piegate, carico sul dorso, salite e lunghe regolazioni d'assetto: in quelle condizioni i motori consumano e scaldano di più. Con la luce gialla lampeggiante il robot si accuccia entro 10 minuti: fermatevi su un fondo piano e cambiate batteria.</p>
+<p>Per sessioni lunghe conviene una seconda batteria: la <a href="../prodotti/unitree-go2-battery-std.html">batteria standard da 8.000 mAh</a> costa <a class="prezzo" data-prodotto="unitree-go2-battery-std" href="../prodotti/unitree-go2-battery-std.html" title="Unitree Go2 Batteria standard (8000 mAh)"><img src="/images/official/unitree-go2-batteria-std.webp" alt="" width="20" height="20" loading="lazy"><span class="prezzo-num">587 €</span><span class="prezzo-card" aria-hidden="true"><img src="/images/official/unitree-go2-batteria-std.webp" alt="" loading="lazy"><b>Unitree Go2 Batteria standard (8000 mAh)</b><span>587 € IVA esclusa</span><em>Vedi scheda →</em></span></a> <span class="prezzo-iva">IVA esclusa</span>, quella a <a href="../prodotti/unitree-go2-battery-long.html">lunga autonomia da 15.000 mAh</a> <a class="prezzo" data-prodotto="unitree-go2-battery-long" href="../prodotti/unitree-go2-battery-long.html" title="Unitree Go2 / Go2-W Batteria a lunga autonomia (15000 mAh)"><img src="/images/official/unitree-go2-batteria-long.webp" alt="" width="20" height="20" loading="lazy"><span class="prezzo-num">880 €</span><span class="prezzo-card" aria-hidden="true"><img src="/images/official/unitree-go2-batteria-long.webp" alt="" loading="lazy"><b>Unitree Go2 / Go2-W Batteria a lunga autonomia (15000 mAh)</b><span>880 € IVA esclusa</span><em>Vedi scheda →</em></span></a> <span class="prezzo-iva">IVA esclusa</span>. Il manuale chiede di togliere la batteria se il robot resta fermo a lungo.</p>
+
+<h2>7. Il robot cade quando lo spegnete</h2>
+<p>Il Go2 va spento solo da accucciato. Portatelo prima in posizione sdraiata, poi pressione breve e pressione lunga di 2 secondi sul pulsante della batteria. Se lo spegnete in piedi crolla a terra e può danneggiarsi. Dopo lo spegnimento rimettete gambe e anche nella posizione di avvio, così la volta dopo parte al primo colpo.</p>
+
+<h2>8. Non capisce i comandi vocali in italiano</h2>
+<p>Non è un guasto: secondo il manuale la voce offline del Go2 capisce solo il cinese. Per l'inglese Unitree indica l'assistente dell'app (Benben Dog) con il telefono impostato in inglese. La voce non c'è sulla versione Air.</p>
+
+<h2>9. Problemi di sviluppo con SDK e ROS 2 (Go2 EDU)</h2>
+<p>Lo sviluppo completo è sulla <a href="unitree-go2-edu-cosa-include.html">Go2 EDU</a>. Questi sono i problemi più discussi nei repository Unitree, con la soluzione indicata lì. La procedura di base è nella <a href="ros2-unitree-guida-rapida.html">guida rapida a ROS 2 sui robot Unitree</a>.</p>
+<table>
+<thead><tr><th>Problema</th><th>Cosa fare</th><th>Dove se ne parla</th></tr></thead>
+<tbody>
+<tr><td>«Could not locate cyclonedds» installando unitree_sdk2_python</td><td>L'SDK richiede CycloneDDS 0.10.2: compilatelo dal ramo 0.10.x, impostate CYCLONEDDS_HOME sulla cartella di installazione e reinstallate.</td><td><a href="https://github.com/unitreerobotics/unitree_sdk2_python" rel="noopener noreferrer" target="_blank">README unitree_sdk2_python</a></td></tr>
+<tr><td>«[ClientStub] send request error»</td><td>Controllate che il PC raggiunga il robot (ping) e che il programma riceva il nome giusto dell'interfaccia di rete. Alcuni utenti l'hanno risolto cambiando versione di Python o reinstallando CycloneDDS.</td><td><a href="https://github.com/unitreerobotics/unitree_sdk2_python/issues/6" rel="noopener noreferrer" target="_blank">unitree_sdk2_python #6</a></td></tr>
+<tr><td>Dopo StandUp il robot non esegue Move</td><td>StandUp lascia il Go2 in piedi con i giunti bloccati. Prima dei comandi di velocità serve BalanceStand, che è nel client sport dell'SDK.</td><td><a href="https://github.com/unitreerobotics/unitree_sdk2_python/issues/6" rel="noopener noreferrer" target="_blank">#6</a></td></tr>
+<tr><td>«The other process is using the lowcmd channel»</td><td>Per il controllo a basso livello va spento prima il servizio di movimento di Unitree (sport mode) dall'app. Con due controllori attivi il robot si muove in modo pericoloso.</td><td><a href="https://github.com/unitreerobotics/unitree_rl_lab/issues/71" rel="noopener noreferrer" target="_blank">unitree_rl_lab #71</a>, README SDK</td></tr>
+<tr><td>Policy RL: il robot non risponde al joystick</td><td>Non usate l'interfaccia «lo»: indicate quella collegata al robot (<code>ls /sys/class/net</code>). Sul robot reale i comandi arrivano dal telecomando Unitree, letti nel low state.</td><td><a href="https://github.com/unitreerobotics/unitree_rl_lab/issues/90" rel="noopener noreferrer" target="_blank">unitree_rl_lab #90</a></td></tr>
+<tr><td>Segmentation fault con l'SDK Python sul Jetson del Go2</td><td>Segnalato con CycloneDDS compilato dai sorgenti. Chi l'ha risolto ha usato l'SDK C++ (unitree_sdk2), che ha le librerie già pronte.</td><td><a href="https://github.com/unitreerobotics/unitree_sdk2_python/issues/88" rel="noopener noreferrer" target="_blank">unitree_sdk2_python #88</a></td></tr>
+<tr><td>Il topic della camera c'è ma le immagini non arrivano in ROS 2</td><td>unitree_ros2 supporta Foxy (Ubuntu 20.04) e Humble (Ubuntu 22.04, consigliata). Su distribuzioni non supportate, come Jazzy, gli utenti riportano problemi.</td><td><a href="https://github.com/unitreerobotics/unitree_ros2" rel="noopener noreferrer" target="_blank">README unitree_ros2</a>, <a href="https://github.com/unitreerobotics/unitree_sdk2_python/issues/102" rel="noopener noreferrer" target="_blank">#102</a></td></tr>
+</tbody>
+</table>
+
+<h2>Prima di ogni uso: i controlli del manuale</h2>
+<ul>
+<li>Firmware all'ultima versione (gli aggiornamenti arrivano via app, OTA).</li>
+<li>Camera e LiDAR puliti e liberi, niente acqua, olio o sabbia nel robot.</li>
+<li>Temperatura tra 5 e 35 °C, niente pioggia, neve o pavimento bagnato: il Go2 non è impermeabile né protetto dalla polvere.</li>
+<li>Almeno 2 metri da ostacoli, persone e acqua; niente pavimenti ghiacciati o molto morbidi; su piastrelle e vetro movimenti lenti.</li>
+<li>Gradini fino a 16 cm (15 cm sull'Air) e pendenze fino a 40° (30° sull'Air), secondo il manuale.</li>
+<li>Non sollevate il robot quando è acceso.</li>
+</ul>
+
+<h2>Quando chiamarci</h2>
+<ul>
+<li>la luce resta rossa con il robot posizionato correttamente;</li>
+<li>la calibrazione fallisce (rosso veloce) o la postura resta anomala dopo il riavvio;</li>
+<li>un motore scalda, fa rumori nuovi o il LiDAR non riparte dopo il riavvio;</li>
+<li>dopo una caduta ci sono crepe, cavi scoperti o parti allentate;</li>
+<li>l'account a cui è associato il robot non è più disponibile.</li>
+</ul>
+<p>Scriveteci dal <a href="../contatti.html">modulo contatti</a> con numero di serie, versione (Air, Pro, X o EDU), colore della luce, cosa stavate facendo e, se potete, un video.</p>
+
+<section class="article-faq">
+<h2>Domande frequenti</h2>
+<div class="faq-item"><h3>Perché il Go2 lampeggia in rosso e non si alza?</h3><p>Il rosso lento all'accensione indica un avvio fallito, di solito perché il robot non era posizionato bene: va spento, appoggiato sulla pancia su un fondo piano con le gambe ripiegate, e riacceso. Se la luce resta rossa, il manuale parla di anomalia di sistema o guasto.</p></div>
+<div class="faq-item"><h3>Perché l'app Unitree Go non si collega al Go2?</h3><p>In modalità AP il telefono deve essere sull'hotspot del robot; in modalità Wi-Fi la rete deve uscire su Internet; in 4G la SIM deve avere traffico. Alla prima associazione servono Bluetooth acceso, telefono vicino e permesso Bluetooth all'app.</p></div>
+<div class="faq-item"><h3>Devo ricalibrare il Go2 se cammina storto?</h3><p>Prima riavviatelo posizionandolo bene. Unitree scrive che il Go2 esce calibrato dalla fabbrica e che va ricalibrato solo dopo aver sentito l'assistenza, dall'app in Settings, Data, Machine Dog, IMU Information, Calibration.</p></div>
+<div class="faq-item"><h3>Quanto dura la batteria del Go2?</h3><p>Circa 1-2 ore secondo il manuale, alternando posizione ferma e camminata senza carico. Velocità alte, posture basse, carico e salite la riducono. Con la luce gialla lampeggiante il robot si accuccia entro 10 minuti.</p></div>
+<div class="faq-item"><h3>Il Go2 capisce i comandi vocali in italiano?</h3><p>No. Secondo il manuale la voce offline capisce solo il cinese; per l'inglese Unitree indica l'assistente dell'app con il telefono impostato in inglese. La versione Air non ha la voce.</p></div>
+</section>
+
+<section class="article-references">
+<h2>Fonti</h2>
+<ol>
+<li>Unitree, <a href="https://marketing.unitree.com/article/en/Go2/User_Manual.html" rel="noopener noreferrer" target="_blank">Go2 User Manual V4.3</a> (luci, avvio, app, telecomandi, spegnimento, anomalie, avvertenze)</li>
+<li>Unitree, <a href="https://www.unitree.com/go2/" rel="noopener noreferrer" target="_blank">scheda ufficiale Go2</a> (versioni e funzioni)</li>
+<li>Unitree Robotics, <a href="https://github.com/unitreerobotics/unitree_sdk2_python" rel="noopener noreferrer" target="_blank">unitree_sdk2_python</a> (installazione, CycloneDDS 0.10.2, sport mode e controllo a basso livello)</li>
+<li>Unitree Robotics, <a href="https://github.com/unitreerobotics/unitree_ros2" rel="noopener noreferrer" target="_blank">unitree_ros2</a> (versioni ROS 2 supportate)</li>
+<li>GitHub unitreerobotics: <a href="https://github.com/unitreerobotics/unitree_sdk2_python/issues/6" rel="noopener noreferrer" target="_blank">unitree_sdk2_python #6</a>, <a href="https://github.com/unitreerobotics/unitree_sdk2_python/issues/88" rel="noopener noreferrer" target="_blank">#88</a>, <a href="https://github.com/unitreerobotics/unitree_sdk2_python/issues/102" rel="noopener noreferrer" target="_blank">#102</a>, <a href="https://github.com/unitreerobotics/unitree_rl_lab/issues/71" rel="noopener noreferrer" target="_blank">unitree_rl_lab #71</a>, <a href="https://github.com/unitreerobotics/unitree_rl_lab/issues/90" rel="noopener noreferrer" target="_blank">#90</a></li>
+</ol>
+</section>
+</div>
+<div class="article-cta"><h2>Un Go2 che non riparte?</h2><p>Per un robot fermo il primo contatto è Abra Robotics. Indicate versione, colore della luce e cosa stavate facendo.</p><a class="btn btn-primary" href="../contatti.html">Scrivici</a><a class="btn btn-outline-light" href="../quadrupedi.html">Tutti i quadrupedi</a></div>
+</div></article>
+<footer class="footer">
+<div class="container footer-grid">
+<div class="footer-brand">
+<a class="logo" href="../index.html"><img alt="Abra Robotics" class="logo-img" src="../images/logo.webp" width="180" height="72" decoding="async"/></a>
+<p class="footer-desc">Robotica applicata per aziende, università e istituti di ricerca. Hardware, software su misura, formazione e supporto tecnico dedicato.</p>
+</div>
+<div class="footer-nav">
+<span class="footer-heading">Prodotti</span>
+<a href="../cobot.html">Cobot</a>
+<a href="../amr.html">AMR</a>
+<a href="../quadrupedi.html">Quadrupedi</a>
+<a href="../umanoidi.html">Umanoidi</a>
+<a href="../accessori.html">Accessori</a>
+<a href="../catalogo-unitree.html">Unitree Italia</a>
+<a href="../catalogo.html">Catalogo completo</a>
+<a href="../listino-unitree.html">Listino prezzi</a>
+</div>
+<div class="footer-nav">
+<span class="footer-heading">Servizi e risorse</span>
+<a href="../assessment.html">Trova il robot giusto</a>
+<a href="../software.html">Software</a>
+<a href="../finanziamenti.html">Finanziamenti</a>
+<a href="../manifattura-logistica.html">Manifattura e Logistica</a>
+<a href="../universita-ricerca.html">Università e Ricerca</a>
+<a href="../blog.html">Blog</a>
+</div>
+<div class="footer-contact">
+<span class="footer-heading">Contatti</span>
+<a href="../chi-siamo.html">Chi siamo</a>
+<a href="mailto:info@abrarobotics.com">info@abrarobotics.com</a>
+<a href="https://www.linkedin.com/company/abra-robotics/" rel="noopener" target="_blank">LinkedIn</a>
+<p>Viale Trieste 105<br/>30026 Portogruaro (VE)</p>
+<a class="btn btn-primary btn-sm" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" rel="noopener noreferrer" target="_blank">Prenota una chiamata</a>
+</div>
+</div>
+<div class="container footer-bottom">
+<p class="footer-copy">© 2026 Abra Robotics di Niccolò Mazzoleni. Tutti i diritti riservati. P.IVA 04800170278, Portogruaro (VE). Intermediazione e sviluppo software: Caligo di Giovanni Pitton, P.IVA 04982670277. Rivenditore indipendente: Unitree e gli altri marchi appartengono ai rispettivi titolari.</p>
+<nav aria-label="Note legali" class="footer-legal">
+<a href="../contatti.html">Contatti</a>
+<a href="../privacy-policy.html">Privacy Policy</a>
+<a href="../cookie-policy.html">Cookie Policy</a>
+<a href="../condizioni-di-vendita.html">Condizioni di vendita</a>
+<a href="../politica-resi.html">Politica resi</a>
+<a href="../note-legali.html">Note legali</a>
+</nav>
+</div>
+</footer>
+<script src="../script.js"></script>
+<script defer src="/blog/prezzi.js"></script>
+</body></html>
