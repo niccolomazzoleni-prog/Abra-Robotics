@@ -63,7 +63,7 @@ def product_family(sku: str, nome: str) -> str:
         return "G1-D"
     if s.startswith("G1") or " G1" in n:
         return "G1"
-    if s == "R1-D" or "R1-D" in n or "DUAL-ARM" in n:
+    if s == "R1-D" or "R1-D" in n or ("DUAL-ARM" in n and not s.startswith("H2")):
         return "R1-D"
     if s.startswith("R1") or " R1" in n:
         return "R1"
@@ -585,6 +585,8 @@ def regenerate_catalogo_html(rows: list[dict], manifest: dict) -> None:
     # riga di link alle pagine modello (stessa di scripts/genera_hub_modelli.py)
     from genera_hub_modelli import link_row
     link_row("catalogo-unitree.html", False, ["go2", "as2", "a2", "b2", "g1", "g1-d", "h2", "r1", "r1-d", "z1"])
+    # famiglie con titoli, indice e FAQ (scripts/catalogo_unitree_famiglie.py)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "catalogo_unitree_famiglie.py")], check=True, cwd=str(ROOT))
 
 
 def regenerate_listino_html() -> None:
