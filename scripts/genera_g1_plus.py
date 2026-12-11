@@ -4,7 +4,7 @@
 - IT: prodotti/unitree-g1-plus.html            (layout scheda prodotto, chrome da prodotti/unitree-g1-pro.html)
 - EN: en/prodotti/unitree-g1-plus-en.html      (layout scheda prodotto, chrome da en/prodotti/unitree-g1-edu-plus-en.html)
 - DE FR NL DA SV NO FI ES PL CS: <codice>/unitree-g1-plus.html (layout delle pagine lingua, chrome di genera_lingue.py)
-Prezzo SEMPRE su richiesta: nessuna cifra, nessun "price"/"offers" nel JSON-LD (quindi fuori dal merchant feed).
+Prezzi: versioni e prezzi in scripts/g1_plus_prezzi.py (MAP barrato e prezzo Abra = MAP - 6%), offerta "da" nel JSON-LD.
 Testi e dati: scripts/g1_plus_testi.py (solo dalla pagina ufficiale Unitree).
 Idempotente. Uso: python3 scripts/genera_g1_plus.py   (Python >= 3.12, come genera_lingue.py)
 """
@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from g1_plus_testi import LANGS, SOURCE, SOURCE_EN, T  # noqa: E402
 from genera_hub_modelli import CAL, SITE  # noqa: E402
-from genera_lingue import chrome, cta, head as lang_head  # noqa: E402
+from genera_lingue import chrome, cta, head as lang_head, money  # noqa: E402
+from g1_plus_prezzi import CONFIGS, P_BASIC, P_STD, P_TOP, PR, applica, contenuto  # noqa: E402
 
 IMG = "images/prodotti/2026/unitree-g1-plus.webp"
 IMG2 = "images/prodotti/2026/unitree-g1-plus-dettagli.webp"
@@ -42,6 +43,9 @@ G1P_CSS = """<style id="g1-plus-css">
 .g1p-price{display:inline-block;margin-top:14px;padding:10px 16px;border:1px solid var(--gray-200);border-radius:12px}
 .g1p-price strong{font-size:1.15rem}
 .g1p-note{font-size:.9rem;color:var(--gray-600)}
+.g1p-was{display:block;font-size:.85rem;color:var(--gray-600);font-weight:400}.g1p-was s{margin-left:4px}
+.g1p-cfg td.p{white-space:nowrap;font-weight:600}.g1p-cfg td.p s{display:block;font-weight:400;color:var(--gray-600);font-size:.85rem}
+.g1p-cfg tr.sec th{background:var(--gray-50,#fafafa);font-size:.8rem}
 .hm-langs{font-size:.85rem;margin:0 0 14px;color:var(--gray-600)}.hm-langs a{color:inherit}.hm-langs a[aria-current]{font-weight:700;color:var(--black)}
 </style>"""
 
@@ -91,6 +95,52 @@ def lang_bar(code: str, label: str) -> str:
     return f'<nav class="hm-langs" aria-label="{esc(label)}">{" · ".join(items)}</nav>'
 
 
+def _lang(code: str) -> dict:
+    return json.loads((ROOT / "data" / "lingue" / f"{code}.json").read_text(encoding="utf-8"))
+
+
+def fmt_of(code: str):
+    if code == "it":
+        return lambda x: f"{x:,.0f}".replace(",", ".") + " €"
+    if code == "en":
+        return lambda x: f"€{x:,.0f}"
+    d = _lang(code)
+    return lambda x: money(x, d)
+
+
+def from_txt(code: str, x: float) -> str:
+    f = fmt_of(code)
+    if code in ("it", "en"):
+        return PR[code]["price"].format(basic=f(x))
+    u = _lang(code)["ui"]
+    return f'{u["from"].replace("{p}", f(x))} {u["excl_vat"]}'
+
+
+applica(T, fmt_of)
+
+
+def configs_table(code: str) -> str:
+    t, f = PR[code], fmt_of(code)
+    groups = [("basic", "std", "plus"), tuple(c[0] for c in CONFIGS if c[0].startswith("pro_")),
+              tuple(c[0] for c in CONFIGS if c[0].startswith("ult_"))]
+    by = {c[0]: c for c in CONFIGS}
+    rows = []
+    for title, keys in zip(t["sec"], groups):
+        rows.append(f'<tr class="sec"><th colspan="3">{esc(title)}</th></tr>')
+        for k in keys:
+            _, n, b, h, pr, lp = by[k]
+            rows.append(f'<tr id="g1p-{k}"><td><strong>{esc(n)}</strong></td><td>{esc(contenuto(code, b, h))}</td>'
+                        f'<td class="p"><s title="{esc(t["was"])}">{esc(f(lp))}</s>{esc(f(pr))}</td></tr>')
+    c = t["cols"]
+    return (f'<p>{esc(t["cfg_intro"])}</p><div class="hm-wrap"><table class="hm-table g1p-cfg"><thead><tr>'
+            f'<th>{esc(c[0])}</th><th>{esc(c[1])}</th><th>{esc(c[2])}</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table></div><p class="g1p-notes">' + esc(t["price_note"]) + "</p>")
+
+
+def was_html(code: str) -> str:
+    return f'<span class="g1p-was">{esc(PR[code]["was"])} <s>{esc(fmt_of(code)(CONFIGS[0][5]))}</s></span>'
+
+
 def dec(x: str, code: str) -> str:
     return x if code == "en" else re.sub(r"(\d)\.(\d)", r"\1,\2", x)
 
@@ -99,7 +149,7 @@ def spec_rows(code: str) -> list[tuple]:
     t = T[code]
     s, v = t["s"], t["v"]
     ap = lambda x: v["approx"].format(x=dec(x, code))  # noqa: E731
-    yes, none, price = v["yes"], "—", t["price"]
+    yes, none = v["yes"], "—"
     jr = f'{v["waist"]} Z ±155° · {v["knee"]} 0–165° · {v["hip"]} P ±154°, R −30…+170°, Y ±158°'
     wr = dec("92.5", code)
     same = lambda k, x: (s[k], x, x)  # noqa: E731
@@ -128,7 +178,7 @@ def spec_rows(code: str) -> list[tuple]:
         same("battery_life", ap("2 h")), same("ota", yes),
         (s["sdk"], none, yes),
         (s["warranty"], v["months"].format(n=8), v["months"].format(n=18)),
-        same("price", price),
+        (s["price"], from_txt(code, P_BASIC), from_txt(code, P_STD)),
     ]
 
 
@@ -170,10 +220,14 @@ def sources_html(code: str) -> str:
 def json_ld(code: str, crumbs: list[tuple[str, str]]) -> list[dict]:
     t = T[code]
     own = f"{SITE}/{page_path(code)}"
-    # Nessun "offers": il prezzo e' su richiesta (niente prezzo nei risultati Google ne' nel merchant feed).
-    product = {"@context": "https://schema.org", "@type": "Product", "name": NAME, "sku": "unitree-g1-plus", "mpn": "unitree-g1-plus",
+    # Offerta "da": G1+ (versione base) fino alla versione piu' completa; prezzi IVA esclusa
+    product = {"@context": "https://schema.org", "@type": "Product", "name": NAME, "sku": "G1-PLUS", "mpn": "G1-PLUS",
                "brand": {"@type": "Brand", "name": "Unitree"}, "image": [f"{SITE}/{IMG}", f"{SITE}/{IMG2}"],
-               "description": t["desc"], "url": own, "category": "Business & Industrial > Robotics"}
+               "description": t["desc"], "url": own, "category": "Business & Industrial > Robotics",
+               "offers": {"@type": "AggregateOffer", "url": own, "priceCurrency": "EUR", "lowPrice": f"{P_BASIC:.2f}",
+                          "highPrice": f"{P_TOP:.2f}", "offerCount": len(CONFIGS),
+                          "availability": "https://schema.org/BackOrder", "itemCondition": "https://schema.org/NewCondition",
+                          "seller": {"@type": "Organization", "name": "Abra Robotics"}}}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs + [(NAME, own)], 1)]}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -269,7 +323,7 @@ def product_page(code: str) -> str:
           <p class="product-desc">{esc(t['lead'])}</p>
           <div class="buy-box">
             <div class="buy-box-head">
-              <div class="buy-box-price"><span class="buy-box-amount" style="font-size:1.5rem;">{esc(t['price'])}</span><span class="buy-box-sub">G1+ · G1+ EDU</span></div>
+              <div class="buy-box-price">{was_html(code)}<span class="buy-box-amount" style="font-size:1.5rem;">{esc(from_txt(code, P_BASIC))}</span><span class="buy-box-sub">G1+ → G1+ EDU Ultimate I ({esc(fmt_of(code)(P_TOP))})</span></div>
             </div>
             <ul class="buy-box-perks">
               {perks}
@@ -286,7 +340,7 @@ def product_page(code: str) -> str:
     </div>
   </section>
 
-{section(t['upg_h2'], upgrades(code), 'aggiornamenti')}{section(t['specs_h2'], '<p>' + esc(t['specs_intro']) + '</p>' + specs_table(code), 'specs')}{section(t['family_h2'], '<p>' + esc(t['family_text']) + f' <a href="{fam}">{esc(t["family_link"])} →</a></p>')}
+{section(PR[code]['cfg_h2'], configs_table(code), 'versioni')}{section(t['upg_h2'], upgrades(code), 'aggiornamenti')}{section(t['specs_h2'], '<p>' + esc(t['specs_intro']) + '</p>' + specs_table(code), 'specs')}{section(t['family_h2'], '<p>' + esc(t['family_text']) + f' <a href="{fam}">{esc(t["family_link"])} →</a></p>')}
 <section class="section hm-faq" id="faq"><div class="container"><h2>{esc(L(code, 'faq_h2'))}</h2>{faq_html(code)}</div></section>
 <section class="section hm-src" style="padding-top:0"><div class="container"><h2>{esc(L(code, 'sources_h2'))}</h2>{sources_html(code)}</div></section>
 
@@ -340,12 +394,12 @@ def lang_page(code: str) -> str:
 <div class="hero-meta">
 {keys}
 </div>
-<p class="g1p-price"><strong>{esc(t['price'])}</strong> · G1+ / G1+ EDU</p>
+<p class="g1p-price">{was_html(code)}<strong>{esc(from_txt(code, P_BASIC))}</strong> · G1+ → G1+ EDU Ultimate I ({esc(fmt_of(code)(P_TOP))})</p>
 <p>{esc(t['price_note'])} <a href="#quote">{esc(u['quote_title'])} →</a></p>
 <p class="g1p-note">{t['not_edu_plus'].format(edu_plus=edu_plus)}</p>
 </div>
 </section>
-{section(t['upg_h2'], upgrades(code) + media, 'upgrades')}{section(t['specs_h2'], '<p>' + esc(t['specs_intro']) + '</p>' + specs_table(code), 'specs')}{section(t['family_h2'], '<p>' + esc(t['family_text']) + f' <a href="unitree-g1.html">{esc(t["family_link"])} →</a></p>')}{cta_html}
+{section(PR[code]['cfg_h2'], configs_table(code), 'versions')}{section(t['upg_h2'], upgrades(code) + media, 'upgrades')}{section(t['specs_h2'], '<p>' + esc(t['specs_intro']) + '</p>' + specs_table(code), 'specs')}{section(t['family_h2'], '<p>' + esc(t['family_text']) + f' <a href="unitree-g1.html">{esc(t["family_link"])} →</a></p>')}{cta_html}
 <section class="section hm-faq" id="faq"><div class="container"><h2>{esc(u['faq'])}</h2>{faq_html(code)}</div></section>
 <section class="section hm-src" style="padding-top:0"><div class="container"><h2>{esc(u['sources'])}</h2>{sources_html(code)}</div></section>
 """

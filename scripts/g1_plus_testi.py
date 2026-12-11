@@ -3,7 +3,7 @@
 
 Fonte UNICA dei dati tecnici: pagina ufficiale Unitree https://www.unitree.com/G1plus/
 (versione inglese: https://www.unitree.com/G1pl/). Nessun dato da rivenditori o altre fonti.
-Prezzo: SEMPRE su richiesta (nessuna cifra, nemmeno quella in dollari della pagina Unitree).
+Prezzi e versioni: scripts/g1_plus_prezzi.py (titolo, description, nota e FAQ sul prezzo vengono sostituiti da li).
 """
 
 SOURCE = "https://www.unitree.com/G1plus/"
