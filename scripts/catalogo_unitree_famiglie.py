@@ -64,7 +64,7 @@ def domande(minimi: dict[str, float]) -> list[tuple[str, str]]:
          f"Dipende dal modello e dalla versione. Prezzi d'ingresso del listino pubblico: {prezzi}. "
          "Tutti i prezzi sono IVA esclusa, con spedizione e dazio inclusi."),
         ("Quanto tempo serve per la consegna?",
-         "60 giorni lavorativi dalla conferma d'ordine, prima se il robot è disponibile a magazzino."),
+         "60 giorni dalla conferma d'ordine, prima se il robot è disponibile a magazzino."),
         ("Che garanzia hanno i robot Unitree comprati in Italia?",
          "Dipende dal modello: per esempio 8 mesi per il G1 e 18 mesi per il G1 EDU, 8 mesi per l'H2 e 12 mesi per "
          "l'H2 EDU. Per gli altri modelli la garanzia è indicata nell'offerta. Assistenza tecnica e ricambi originali "

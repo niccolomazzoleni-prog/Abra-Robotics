@@ -63,7 +63,7 @@ def table_html(key: str, name: str, gs: list[dict]) -> str:
         f'<tr><td><a href="prodotti/{g["slug"]}">{html.escape(g["name"])}</a>'
         + (f' <span style="color:var(--gray-500)">({g["n"]} configurazioni)</span>' if g["n"] > 1 else "")
         + f'</td><td>da {eur(g["price"], False)} €</td><td>{html.escape(uso_it(key, g["name"]))}</td>'
-        f'<td>{"pronta consegna" if g["pronta"] else "60 giorni lavorativi"}</td></tr>'
+        f'<td>{"pronta consegna" if g["pronta"] else "60 giorni"}</td></tr>'
         for g in gs)
     return (f'{MARK[0]}\n<section class="section" style="padding-top:24px"><div class="container">\n'
             f'<h2>Versioni e prezzi Unitree {name}</h2>\n'
