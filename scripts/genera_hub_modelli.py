@@ -30,7 +30,7 @@ CAL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPd
 FAMILIES = {
     "g1": {
         "name": "G1", "prefixes": ["G1", "G1-E"], "it_page": "g1.html", "en_page": "en/g1-en.html",
-        "seo_it": "Unitree G1 in Italia: prezzo da {low} € e versioni", "seo_en": "Unitree G1 price: Basic, Pro, EDU U1-U10, Ultimate",
+        "seo_it": "Unitree G1 in Italia: {base} a {low} € e versioni", "seo_en": "Unitree G1 price: Basic, Pro, EDU U1-U10, Ultimate",
         "image": "images/official/unitree-g1-02.webp", "parent_it": "umanoidi.html", "parent_en": "en/umanoidi-en.html",
         "type_it": "Robot umanoide", "type_en": "Humanoid robot",
         "source": "https://www.unitree.com/g1/",
@@ -137,7 +137,7 @@ FAMILIES = {
         "what_en": "The A2 is an industrial quadruped for inspection, surveillance and transport in plants, with long endurance and environmental protection.",
     },
     "b2": {
-        "name": "B2", "prefixes": ["B2", "B2-W", "B2W"], "seo_it": "Unitree B2 e B2-W in Italia: prezzo da {low} €", "it_page": "b2.html", "en_page": "en/b2-en.html",
+        "name": "B2", "prefixes": ["B2", "B2-W", "B2W"], "seo_it": "Unitree B2 e B2-W in Italia: {base} a {low} €", "it_page": "b2.html", "en_page": "en/b2-en.html",
         "image": "images/official/unitree-b2-montagna.webp", "parent_it": "quadrupedi.html", "parent_en": "en/quadrupedi-en.html",
         "type_it": "Quadrupede industriale pesante", "type_en": "Heavy industrial quadruped",
         "source": "https://www.unitree.com/b2/",
@@ -340,13 +340,42 @@ USO_IT = {
     "as2": [(r"AS2-W", "versione con ruote"), (r"EDU", "sviluppo software: LiDAR industriale e SDK"),
             (r"AS2-X|\bPro\b", "ispezione: LiDAR industriale, IP54, circa 4 ore di autonomia"),
             (r"\bAir\b", "dimostrazioni e primo contatto")],
-    "h2": [(r"H2-[AD]\b", "manipolazione: busto dual-arm"), (r"EDU", "ricerca e sviluppo con SDK"),
+    "h2": [(r"H2-X", "sicurezza e soccorso (umanoide con scheda propria)"), (r"H2-[AD]\b", "manipolazione: busto dual-arm"), (r"EDU", "ricerca e sviluppo con SDK"),
            (r"\bAir\b|Basic", "dimostrazioni e showroom")],
 }
 # Consegna (decisione commerciale di Gio, 09/11/2026): G1 EDU U2 in pronta consegna (mani e pinze a 60 giorni),
 # tutto il resto 60 giorni dalla conferma d'ordine, prima se a magazzino (Gio, 07/12/2026).
 PRONTA_CONSEGNA = {"G1-U2"}
 CONSEGNA_IT = "Consegna in 60 giorni dalla conferma d'ordine, prima se il prodotto è disponibile a magazzino."
+
+
+# Righe di famiglia a listino con "prezzo_da" (G1-D Standard U1–U5, Ultimate U6–U10): in tabella la fascia delle versioni.
+FASCE = {"G1D-STANDARD": "G1D-STD-", "G1D-FLAGSHIP": "G1D-ULT-"}
+
+
+def base_row(rows: list[dict]) -> dict | None:
+    """Versione meno cara con un prezzo suo (salta le righe di famiglia con la fascia)."""
+    xs = [r for r in rows if r["price"] and not r.get("range")]
+    return min(xs, key=lambda r: r["price"]) if xs else None
+
+
+def base_name(rows: list[dict], en: bool = False) -> str:
+    """Nome della versione a cui si riferisce il prezzo piu' basso: mai "da X €", sempre "<versione> X €" (regola di Nico, 12/12)."""
+    r = base_row(rows)
+    if not r:
+        return ""
+    n = nome_en(r["name"]) if en else r["name"]
+    n = re.sub(r"\s*\(.*\)", "", n)
+    n = re.sub(r"\bAIR\b", "Air", n)
+    return re.sub(r"\s+Robotic Arm$", "", n, flags=re.I)
+
+
+def prezzo_riga(r: dict, en: bool) -> str:
+    """Cella prezzo della tabella: il prezzo della versione della riga, o la fascia per le righe di famiglia."""
+    if r.get("range"):
+        lo, hi = r["range"]
+        return f"€ {eur(lo, True)} – € {eur(hi, True)}" if en else f"{eur(lo, False)} € – {eur(hi, False)} €"
+    return f"€ {eur(r['price'], True)}" if en else f"{eur(r['price'], False)} €"
 
 
 def uso_it(key: str, name: str) -> str:
@@ -371,6 +400,12 @@ def load() -> dict[str, dict]:
         name = re.sub(r"\b(standard|smart|plus|ultimate|professional)\b", lambda m: m.group(1).capitalize(), name)
         # prezzo_su_richiesta (es. G1-PLUS): nessun prezzo, riga "su richiesta" in tabella
         row = {"sku": sku, "name": name, "price": v.get("prezzo_eur"), "slug": slug, "on_request": bool(v.get("prezzo_su_richiesta"))}
+        if sku in FASCE:  # riga di famiglia (prezzo_da): fascia tra la versione meno cara e la piu' cara, mai "da X €"
+            xs = [w["prezzo_eur"] for k2, w in items.items() if k2.startswith(FASCE[sku]) and w.get("prezzo_eur")]
+            row["range"] = (min(xs), max(xs)) if xs else None
+        if sku == "H2-X":  # una riga per 15 configurazioni (Air ... EDU Revo 3 U21V): fascia dai prezzi della scheda
+            from h2x_testi import CONFIGS as H2X  # noqa: E402
+            row["range"] = (min(c[2] for c in H2X), max(c[2] for c in H2X))
         is_robot = v.get("categoria") == "UMANOIDI"
         if fam == "z1":  # bracci: i "robot" sono i bracci, non pinze/telecamere/motori
             n = v["nome"].upper()
@@ -459,6 +494,7 @@ def page(key: str, f: dict, data: dict, en: bool) -> str:
     robots, acc = data["robots"], data["acc"]
     prices = [r["price"] for r in robots if r["price"]] or [r["price"] for r in acc if r["price"]]
     low, high = (min(prices), max(prices)) if prices else (None, None)
+    base = base_name(robots or acc, en)
     head_prefix, style, body, footer = template(en)
 
     def link(slug: str) -> str:
@@ -472,17 +508,17 @@ def page(key: str, f: dict, data: dict, en: bool) -> str:
     if en:
         title = f.get("seo_en") or f"Unitree {name} price: versions and specs | Abra"
         h1 = f"Unitree {name}: price and versions in Europe"
-        desc = (f"Unitree {name} from € {eur(low, True)} excl. VAT: every version compared, what changes between them "
+        desc = (f"Unitree {name}: {base} at € {eur(low, True)} excl. VAT, every version compared, what changes between them "
                 f"and official specs. Free written quote from Abra Robotics.") if low else f"Unitree {name}: versions, official specs and quote from Abra Robotics."
         lead = f"{f['what_en']} Below: every {name} version we sell with its end-user price (excl. VAT), the official specifications and how to choose."
     else:
-        title = (f.get("seo_it") or "").replace("{low}", eur(low, False) if low else "") or (f"Unitree {name} in Italia: prezzo da {eur(low, False)} € e versioni" if low else f"Unitree {name} prezzo: versioni e specifiche | Abra")
+        title = (f.get("seo_it") or "").replace("{low}", eur(low, False) if low else "").replace("{base}", base) or (f"Unitree {name} in Italia: {base} a {eur(low, False)} € e versioni" if low else f"Unitree {name} prezzo: versioni e specifiche | Abra")
         h1 = f"Unitree {name} prezzo in Italia: listino {date.today().year}"
-        desc = (f"Unitree {name} in Italia da {eur(low, False)} € IVA esclusa: tutte le versioni a confronto, cosa cambia "
+        desc = (f"Unitree {name} in Italia: {base} a {eur(low, False)} € IVA esclusa, tutte le versioni a confronto, cosa cambia "
                 f"tra l'una e l'altra, spedizione e dazio inclusi. Preventivo gratuito.") if low else f"Unitree {name}: versioni, specifiche ufficiali e preventivo da Abra Robotics."
         # prime 2 righe: prezzo di partenza dal listino (piano Italia IT-2)
-        cheapest = next((re.sub(r"\s*\(.*\)", "", r["name"]) for r in (robots or acc) if r["price"] == low), None) if low else None
-        price_it = (f"L'Unitree {name} costa da {eur(low, False)} € IVA esclusa" + (f" nella versione {cheapest}" if cheapest else "")
+        cheapest = base or None
+        price_it = (f"L'Unitree {name} costa {eur(low, False)} € IVA esclusa" + (f" nella versione {cheapest}" if cheapest else "")
                     + ", con spedizione e dazio in Italia inclusi (listino End-User). ") if low else ""
         lead = (f"{price_it}{f['what_it']} Sotto trovi tutte le versioni a listino con prezzo, "
                 f"{'a chi servono ' if key in USO_IT else ''}e consegna, le specifiche ufficiali e come scegliere.")
@@ -500,7 +536,7 @@ def page(key: str, f: dict, data: dict, en: bool) -> str:
                                        + f'<td>{"pronta consegna" if r["sku"] in PRONTA_CONSEGNA else "60 giorni"}</td>')
     tr = "\n".join(
         f'<tr><td><a href="{link(r["slug"])}">{html.escape(nome_en(r["name"]) if en else r["name"])}</a></td>'
-        f'<td class="p">{(("on request" if en else "su richiesta") if not r["price"] else ("from € " + eur(r["price"], True)) if en else ("da " + eur(r["price"], False) + " €"))}</td>'
+        f'<td class="p">{(("on request" if en else "su richiesta") if not r["price"] else prezzo_riga(r, en))}</td>'
         f'{extra(r)}<td><a href="{link(r["slug"])}">{"Details" if en else "Scheda"} →</a></td></tr>'
         for r in rows if r["price"] or r["on_request"])
     table = f'<div class="hm-wrap"><table class="hm-table"><thead><tr>{"".join(f"<th>{h}</th>" for h in th)}</tr></thead><tbody>\n{tr}\n</tbody></table></div>'
@@ -516,7 +552,7 @@ def page(key: str, f: dict, data: dict, en: bool) -> str:
     if robots and acc:
         acc_html = (f'<section class="section" style="padding-top:0"><div class="container"><h2>{"Accessories for" if en else "Accessori per"} Unitree {html.escape(name)}</h2>'
                     '<ul class="hm-acc">' + "".join(
-                        f'<li><a href="{link(a["slug"])}">{html.escape(nome_en(a["name"]) if en else a["name"])}<span>{("from € " + eur(a["price"], True)) if en else ("da " + eur(a["price"], False) + " €")}</span></a></li>'
+                        f'<li><a href="{link(a["slug"])}">{html.escape(nome_en(a["name"]) if en else a["name"])}<span>{("€ " + eur(a["price"], True)) if en else (eur(a["price"], False) + " €")}</span></a></li>'
                         for a in acc[:24] if a["price"]) + "</ul></div></section>")
 
     srcs = [f["source"]] + ([f["source2"]] if f.get("source2") else [])
@@ -600,7 +636,7 @@ def page(key: str, f: dict, data: dict, en: bool) -> str:
 <p class="lead">{html.escape(lead)}</p>
 <div class="hero-meta">
 <div><strong>{len([r for r in rows if r['price']])}</strong><span>{T('Versions', 'Versioni a listino')}</span></div>
-{('<div><strong>' + (T('from € ' + eur(low, True), 'da ' + eur(low, False) + ' €')) + '</strong><span>' + T('excl. VAT', 'IVA esclusa') + '</span></div>') if low else ''}
+{('<div><strong>' + (T('€ ' + eur(low, True), eur(low, False) + ' €')) + '</strong><span>' + html.escape(base) + ', ' + T('excl. VAT', 'IVA esclusa') + '</span></div>') if low else ''}
 <div><strong>{T('Italy', 'Italia')}</strong><span>{T('Unitree Italy distribution chain', 'Filiera di distribuzione di <a href="catalogo-unitree.html">Unitree Italia</a>')}</span></div>
 </div>
 <div class="hm-fam">{fam_links}</div>

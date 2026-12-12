@@ -50,7 +50,8 @@ def fmt_eur_symbol(value: float) -> str:
 
 
 def fmt_da_eur(value: float) -> str:
-    return f"da € {fmt_eur(value)}"
+    # niente "da X €" (regola di Nico, 12/12): la card mostra il prezzo della versione nominata nel marker
+    return fmt_eur_symbol(value)
 
 
 def read_csv() -> list[dict[str, str]]:
@@ -101,7 +102,7 @@ def update_listino_block(content: str, sku: str, price_text: str, note: str) -> 
     def replacer(match: re.Match[str]) -> str:
         block = match.group(1)
         price_vis = price_text.replace("€ ", "") if price_text.startswith("€ ") else price_text
-        amount = f"A partire da {price_vis} €" if sku in PRICE_FROM_SKUS else f"{price_vis} €"
+        amount = f"{price_vis} €"  # mai "A partire da X €" sulle pagine (regola di Nico, 12/12)
         if "buy-box-amount" in block:
             block = re.sub(
                 r'(<span class="buy-box-amount">)[^<]*(</span>)',
@@ -184,7 +185,7 @@ def sync_html(rows: list[dict[str, str]]) -> None:
         if f"<!-- LISTINO:sku:{sku} -->" in text:
             text = update_listino_block(text, sku, fmt_eur_symbol(price), NOTE_PUBBLICO)
         elif "buy-box-amount" in text:
-            amount = f"A partire da {price_vis} €" if sku in PRICE_FROM_SKUS else f"{price_vis} €"
+            amount = f"{price_vis} €"  # mai "A partire da X €" sulle pagine (regola di Nico, 12/12)
             text = re.sub(
                 r'(<span class="buy-box-amount">)[^<]*(</span>)',
                 rf"\g<1>{amount}\g<2>",

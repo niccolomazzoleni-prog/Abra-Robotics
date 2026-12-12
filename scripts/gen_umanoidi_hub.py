@@ -110,17 +110,24 @@ def voce(k, v):
 def elenco(items, titolo="Tutte le versioni", aperto=False):
     """Serie di versioni in un riquadro espandibile: riepilogo con numero e fascia di prezzo."""
     prezzi = [v["prezzo_eur"] for _, v in items if v.get("prezzo_eur")]
-    fascia = (f"da {eur(min(prezzi), False)} €" + (f" a {eur(max(prezzi), False)} €" if max(prezzi) > min(prezzi) else "")
-              if prezzi else "prezzo su richiesta")
+    # fascia con i due estremi, o il prezzo unico; mai "da X €" da solo (regola di Nico, 12/12)
+    fascia = ((f"da {eur(min(prezzi), False)} € a {eur(max(prezzi), False)} €" if max(prezzi) > min(prezzi)
+               else f"{eur(min(prezzi), False)} €") if prezzi else "prezzo su richiesta")
     return (f'<details class="fam-box"{" open" if aperto else ""}><summary><span class="fam-box-t">{titolo}</span>'
             f'<span class="fam-box-n">{len(items)} {"versione" if len(items) == 1 else "versioni"}</span>'
             f'<span class="fam-box-p">{fascia}</span></summary>'
             '<div class="fam-rows">' + "".join(voce(k, v) for k, v in items) + "</div></details>")
 
 
+def nome_breve(v):
+    """Nome della versione senza la sigla tra parentesi: 'G1 Basic (G1 Air)' -> 'G1 Basic', 'R1 AIR' -> 'R1 Air'."""
+    return re.sub(r"\bAIR\b", "Air", v["nome"].split(" (")[0])
+
+
 def scheda(fam):
     items = prodotti(fam)
-    da = eur(items[0][1]["prezzo_eur"], dec=False)
+    da = eur(items[0][1]["prezzo_eur"], dec=False)  # versione meno cara, con il suo nome
+    base = html.escape(nome_breve(items[0][1]))
     nuovi = [(k, v) for k, v in items if novita(k)]
     nuovo = (f'<a class="fam-card-new" href="prodotti/{nuovi[0][1]['slug']}">{novita(nuovi[0][0])}: '
              f'{html.escape(nuovi[0][1]["nome"].split(" (")[0])}</a>') if nuovi else ""
@@ -128,7 +135,7 @@ def scheda(fam):
             f'<img src="{fam["img"]}" alt="{html.escape(fam["nome"])}, robot umanoide" loading="lazy"></a>'
             f'<div class="fam-card-body"><p class="fam-card-tag">{fam["tag"]}</p>'
             f'<h3><a href="#fam-{fam["id"]}">{fam["nome"]}</a></h3>{nuovo}'
-            f'<p class="fam-card-meta"><span>{len(items)} configurazioni</span><strong>da {da} €</strong></p>'
+            f'<p class="fam-card-meta"><span>{len(items)} configurazioni</span><strong>{base} {da} €</strong></p>'
             f"</div></article>")
 
 
@@ -286,7 +293,8 @@ def sostituisci(t, nome, contenuto, ancora_prima=None, ancora_dopo=None):
 def main():
     t = PAGE.read_text(encoding="utf-8")
     tot = sum(len(prodotti(f)) for f in FAMIGLIE)
-    minimo = min(v["prezzo_eur"] for f in FAMIGLIE for _, v in prodotti(f) if v.get("prezzo_eur"))
+    minimo, minimo_v = min(((v["prezzo_eur"], v) for f in FAMIGLIE for _, v in prodotti(f) if v.get("prezzo_eur")),
+                           key=lambda x: x[0])
 
     # stile della pagina
     t = sostituisci(t, "STILE", STYLE, ancora_prima="</head>")
@@ -312,7 +320,7 @@ def main():
     # consegna e assistenza; prezzo di partenza = R1 Air (umanoide completo), i busti dual-arm a parte
     r1_air = next(v["prezzo_eur"] for f in FAMIGLIE for k, v in prodotti(f) if k == "R1-AIR")
     titolo = "Robot umanoidi in vendita in Italia: Unitree G1, H2, R1"
-    desc = (f"Robot umanoidi Unitree in vendita in Italia da {eur(round(r1_air), False)} € IVA esclusa: G1, H2, R1 e dual-arm, "
+    desc = (f"Robot umanoidi Unitree in vendita in Italia: R1 Air a {eur(round(r1_air), False)} € IVA esclusa, poi G1, H2 e dual-arm, "
             "listino pubblico, consegna in 60 giorni e assistenza in Italia.")
     t = re.sub(r"<title>[^<]*</title>", f"<title>{titolo}</title>", t, count=1)
     t = re.sub(r'(<meta[^>]*property="og:title"[^>]*content=")[^"]*(")', lambda m: m.group(1) + titolo + m.group(2), t, count=1)
@@ -323,8 +331,8 @@ def main():
     t = re.sub(r"<h1>Robot umanoidi (?:Unitree in Italia|in vendita in Italia)[^<]*</h1>",
                "<h1>Robot umanoidi in vendita in Italia: Unitree G1, H2, R1 e dual-arm</h1>", t)
     t = re.sub(r'<p class="lead">(Gamma umanoide Unitree completa:|Sei famiglie di umanoidi|Robot umanoidi Unitree in vendita).*?</p>',
-               lambda m: f'<p class="lead">Robot umanoidi Unitree in vendita in Italia da {eur(round(r1_air), False)} € IVA esclusa (R1 Air), '
-               f'con spedizione e dazio inclusi; i busti dual-arm partono da {eur(round(minimo), False)} €. Consegna in 60 giorni dalla '
+               lambda m: f'<p class="lead">Robot umanoidi Unitree in vendita in Italia: l\'R1 Air costa {eur(round(r1_air), False)} € IVA esclusa, '
+               f'con spedizione e dazio inclusi; tra i busti dual-arm, l\'{nome_breve(minimo_v)} costa {eur(round(minimo), False)} €. Consegna in 60 giorni dalla '
                "conferma d'ordine (G1 EDU U2 in pronta consegna), garanzia e assistenza in Italia. Sette famiglie, dai bipedi "
                "compatti ai busti dual-arm su base mobile.</p>", t, flags=re.S)
     meta = (f'<div class="hero-meta">\n<div><strong>{len(FAMIGLIE)}</strong><span>Famiglie di umanoidi</span></div>\n'

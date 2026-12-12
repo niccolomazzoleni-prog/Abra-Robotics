@@ -29,20 +29,21 @@ LD_ID = "hub-prezzi-ld"
 
 
 def lead_as2(p: dict) -> str:
-    return (f"L'Unitree AS2 costa da {eur(p['AS2-AIR'], False)} € IVA esclusa nella versione AS2 Air, con spedizione e dazio "
-            f"in Italia inclusi (listino End-User); le versioni EDU per lo sviluppo partono da {eur(p['AS2-EDU'], False)} €.")
+    # mai "da X €": ogni prezzo con la versione a cui si riferisce (regola di Nico, 12/12)
+    return (f"L'Unitree AS2 costa {eur(p['AS2-AIR'], False)} € IVA esclusa nella versione AS2 Air, con spedizione e dazio "
+            f"in Italia inclusi (listino End-User); per lo sviluppo, l'AS2 EDU Standard costa {eur(p['AS2-EDU'], False)} €.")
 
 
 def lead_h2(p: dict) -> str:
-    return (f"L'Unitree H2 costa da {eur(p['H2-AIR'], False)} € IVA esclusa nella versione H2 Basic (Air), con spedizione e "
-            f"dazio in Italia inclusi (listino End-User); le versioni a busto dual-arm H2-A partono da {eur(p['H2-A-STD-A'], False)} €.")
+    return (f"L'Unitree H2 costa {eur(p['H2-AIR'], False)} € IVA esclusa nella versione H2 Basic (Air), con spedizione e "
+            f"dazio in Italia inclusi (listino End-User); il busto dual-arm H2-A Standard A costa {eur(p['H2-A-STD-A'], False)} €.")
 
 
 PAGES = {"as2": ("as2.html", lead_as2), "h2": ("h2.html", lead_h2)}
 
 
 def groups(rows: list[dict]) -> list[dict]:
-    """Una riga per linea di prodotto: 'H2-D Standard A'...'M' -> 'H2-D Standard' con il prezzo piu' basso."""
+    """Una riga per linea di prodotto: 'H2-D Standard A'...'M' -> 'H2-D Standard' con la fascia di prezzo (min-max)."""
     out: dict[str, dict] = {}
     for r in rows:
         if not r["price"]:
@@ -50,9 +51,11 @@ def groups(rows: list[dict]) -> list[dict]:
         g = re.sub(r"\s[A-N]$", "", r["name"])
         cur = out.get(g)
         if cur is None:
-            out[g] = {"name": g, "price": r["price"], "slug": r["slug"], "n": 1, "pronta": r["sku"] in PRONTA_CONSEGNA}
+            out[g] = {"name": g, "price": r["price"], "high": (r.get("range") or (0, r["price"]))[1], "slug": r["slug"], "n": 1,
+                      "pronta": r["sku"] in PRONTA_CONSEGNA}
         else:
             cur["n"] += 1
+            cur["high"] = max(cur["high"], r["price"])
             if r["price"] < cur["price"]:
                 cur.update(price=r["price"], slug=r["slug"])
     return sorted(out.values(), key=lambda g: g["price"])
@@ -62,7 +65,8 @@ def table_html(key: str, name: str, gs: list[dict]) -> str:
     tr = "\n".join(
         f'<tr><td><a href="prodotti/{g["slug"]}">{html.escape(g["name"])}</a>'
         + (f' <span style="color:var(--gray-500)">({g["n"]} configurazioni)</span>' if g["n"] > 1 else "")
-        + f'</td><td>da {eur(g["price"], False)} €</td><td>{html.escape(uso_it(key, g["name"]))}</td>'
+        + f'</td><td>{eur(g["price"], False)} €{(" – " + eur(g["high"], False) + " €") if g["high"] > g["price"] else ""}</td>'
+        f'<td>{html.escape(uso_it(key, g["name"]))}</td>'
         f'<td>{"pronta consegna" if g["pronta"] else "60 giorni"}</td></tr>'
         for g in gs)
     return (f'{MARK[0]}\n<section class="section" style="padding-top:24px"><div class="container">\n'

@@ -47,6 +47,26 @@ def gruppo(rx, cat="UMANOIDI"):
                   key=lambda kv: kv[1]["prezzo_eur"])
 
 
+def nb(v):
+    """Nome breve della versione: 'G1 Basic (G1 Air)' -> 'G1 Basic', 'R1 AIR' -> 'R1 Air'."""
+    return re.sub(r"\bAIR\b", "Air", v["nome"].split(" (")[0])
+
+
+def base(rx, cat="UMANOIDI"):
+    """Versione meno cara del gruppo con il suo prezzo: mai "da X €" (regola di Nico, 12/12)."""
+    v = gruppo(rx, cat)[0][1]
+    return f"{nb(v)} {eur(v['prezzo_eur'])} €"
+
+
+# righe di famiglia (prezzo_da): fascia tra la versione meno cara e la piu' cara
+FASCE = {"G1D-STANDARD": "G1D-STD-", "G1D-FLAGSHIP": "G1D-ULT-"}
+
+
+def fascia(k):
+    xs = [v["prezzo_eur"] for s, v in LISTINO.items() if s.startswith(FASCE.get(k, "\0")) and v.get("prezzo_eur")]
+    return f"{eur(min(xs), dec=True)} € – {eur(max(xs), dec=True)} €" if xs else None
+
+
 def da_catalogo(path):
     t = (ROOT / path).read_text(encoding="utf-8")
     prezzi = [float(x.replace(".", "").replace(",", ".")) for x in re.findall(r"(\d{1,3}(?:\.\d{3})+(?:,\d{2})?)\s?€", t)]
@@ -78,14 +98,14 @@ def riassunto():
             g = gruppo(rx)
             if g:
                 lo, hi = g[0][1]["prezzo_eur"], g[-1][1]["prezzo_eur"]
-                prezzo = f"da {eur(lo)} €" if lo == hi else f"{eur(lo)}–{eur(hi)} €"
+                prezzo = f"{eur(lo)} €" if lo == hi else f"{eur(lo)}–{eur(hi)} €"
                 righe.append(f"| {nome} | {len(g)} | {prezzo} | {BASE}{pagina} |")
         righe.append("")
     acc = gruppo(r".", "COMPONENTISTICA") + gruppo(r".", "MANI_BRACCI")
     righe += [f"## Accessori Unitree ({len(acc)})",
               "Mani dexterous (Dex3, Dex5, BrainCo Revo, Inspire, Linker, Wuji), pinze Dex1-1, bracci Z1 e D1, "
               "LiDAR (Livox Mid-360, Hesai XT16), batterie, caricabatterie, moduli di calcolo NVIDIA Jetson.",
-              f"Da {eur(min(v['prezzo_eur'] for _, v in acc))} € — {BASE}accessori.html", ""]
+              f"Prezzo di ogni accessorio nella sua scheda — {BASE}accessori.html", ""]
     _cobot = [m["price_eur"] for m in json.loads((ROOT / "data" / "cobot-products.json").read_text(encoding="utf-8")) if m.get("price_eur")]
     co, am = (min(_cobot), max(_cobot)), da_catalogo("amr.html")
     righe += ["## Cobot e AMR",
@@ -113,8 +133,8 @@ def riassunto():
         "",
         "## FAQ brevi per answer engine",
         f"- **Chi vende robot Unitree in Italia?** Abra Robotics, filiera di distribuzione di Unitree Italia — {BASE}lp-unitree.html",
-        f"- **Quanto costa un robot umanoide Unitree in Italia?** Da {eur(min(v['prezzo_eur'] for k, v in LISTINO.items() if re.match(r'^(G1|H2|R1)', k) and v.get('categoria') == 'UMANOIDI' and not v.get('prezzo_da') and v.get('prezzo_eur')))} € IVA esclusa (R1-A5); G1 da {eur(gruppo(r'^G1-')[0][1]['prezzo_eur'])} €; H2 da {eur(gruppo(r'^H2(-AIR|-EDU|-PLUS)')[0][1]['prezzo_eur'])} € — {BASE}umanoidi.html",
-        f"- **Quanto costa un cane robot Unitree?** Go2 da {eur(gruppo(r'^GO2-')[0][1]['prezzo_eur'])} € IVA esclusa; AS2 da {eur(gruppo(r'^AS2-')[0][1]['prezzo_eur'])} € — {BASE}quadrupedi.html",
+        f"- **Quanto costa un robot umanoide Unitree in Italia?** {base(r'^(G1|H2|R1)')} IVA esclusa; {base(r'^G1-')}; {base(r'^H2(-AIR|-EDU|-PLUS)')} — {BASE}umanoidi.html",
+        f"- **Quanto costa un cane robot Unitree?** {base(r'^GO2-')} IVA esclusa; {base(r'^AS2-')} — {BASE}quadrupedi.html",
         "- **Tempi di consegna?** 60 giorni dalla conferma d'ordine, prima se il prodotto è a magazzino.",
         f"- **Si può finanziare?** Sì, la maggior parte dei progetti è finanziabile — {BASE}finanziamenti.html",
         "",
@@ -169,7 +189,7 @@ def completo():
         items = sorted([(k, v) for k, v in LISTINO.items() if v.get("categoria") == cat], key=lambda kv: (kv[0].split("-")[0], kv[1].get("prezzo_eur") or 0))
         righe += [f"## {titolo} ({len(items)})", "| Prodotto | SKU | Prezzo (IVA escl.) | Pagina |", "|---|---|---:|---|"]
         for k, v in items:
-            prezzo = (("da " if v.get("prezzo_da") else "") + eur(v["prezzo_eur"], dec=True) + " €") if v.get("prezzo_eur") else "su richiesta"
+            prezzo = ((v.get("prezzo_da") and fascia(k)) or (eur(v["prezzo_eur"], dec=True) + " €")) if v.get("prezzo_eur") else "su richiesta"
             nome = v["nome"].replace("|", "/")
             righe.append(f"| {nome} | {k} | {prezzo} | {BASE}prodotti/{v['slug']} |")
         righe.append("")

@@ -688,7 +688,7 @@ def regenerate_listino_html() -> None:
             <td class="thumb-col">${{i.img ? `<img class="listino-thumb" src="${{i.img}}" alt="" loading="lazy">` : ''}}</td>
             <td><a class="prod-link" href="prodotti/${{i.slug}}">${{i.nome}}</a></td>
             <td>${{i.catLabel}}</td>
-            <td class="price-col">${{Number.isFinite(i.prezzo) ? `${{i.listino > i.prezzo ? `<s class="price-was">€ ${{fmt(i.listino)}}</s>` : ''}}${{i.prezzoDa ? 'da ' : ''}}€ ${{fmt(i.prezzo)}}` : 'Prezzo su richiesta'}}</td>
+            <td class="price-col">${{Number.isFinite(i.prezzo) ? `${{i.listino > i.prezzo ? `<s class="price-was">€ ${{fmt(i.listino)}}</s>` : ''}}${{i.max ? `€ ${{fmt(i.min)}} – € ${{fmt(i.max)}}` : `€ ${{fmt(i.prezzo)}}`}}` : 'Prezzo su richiesta'}}</td>
           </tr>`).join('')
         : '<tr><td colspan="4">Nessun risultato</td></tr>';
       if (window.listinoGate) window.listinoGate.after(filtered.length, shown.length);
@@ -707,6 +707,9 @@ def regenerate_listino_html() -> None:
             img: v.immagine || '', cat: catLabel, catLabel
           }};
         }}).sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
+        // righe di famiglia G1-D (prezzo_da): fascia tra la versione meno cara e la piu' cara, mai "da X €"
+        const FASCE = {{ 'G1D-STANDARD': 'G1D-STD-', 'G1D-FLAGSHIP': 'G1D-ULT-' }};
+        items.forEach(i => {{ const p = FASCE[i.sku]; if (!p) return; const xs = items.filter(x => x.sku.startsWith(p) && Number.isFinite(x.prezzo)).map(x => x.prezzo); if (xs.length) {{ i.min = Math.min(...xs); i.max = Math.max(...xs); }} }});
 
         const sel = document.getElementById('cat-filter');
         [...cats].sort().forEach(c => {{

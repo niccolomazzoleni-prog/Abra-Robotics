@@ -289,7 +289,7 @@ def write_as2() -> None:
     ]
     html = page_shell(
         title="Unitree AS2 in Italia — Air, EDU, Pro, AS2-W | Abra",
-        desc="Unitree AS2 in Italia: Air da 5.400 €, X, EDU U1–U4, Pro e AS2-W con prezzi End-User IVA esclusa. Abra Robotics, filiera Unitree Italia.",
+        desc="Unitree AS2 in Italia: Air a 5.400 €, X, EDU U1–U4, Pro e AS2-W con prezzi End-User IVA esclusa. Abra Robotics, filiera Unitree Italia.",
         canonical="https://abrarobotics.com/as2.html",
         h1="Unitree AS2 — gamma completa in Italia",
         label="Famiglia AS2 · Quadrupedi",

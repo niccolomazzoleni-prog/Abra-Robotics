@@ -98,6 +98,7 @@ HUB = {"go2": ("go2.html", "Unitree Go2"), "as2": ("as2.html", "Unitree AS2"),
 
 MIN = min(p(k) for r in ROWS for k in r[2] if k in PRICES)
 MAX = max(p(k) for r in ROWS for k in r[2] if k in PRICES)
+MIN_NAME = next(r[1] for r in ROWS if any(k in PRICES and p(k) == MIN for k in r[2]))  # versione del prezzo minimo
 
 
 def rel(path: str, en: bool) -> str:
@@ -113,8 +114,8 @@ def rel(path: str, en: bool) -> str:
 
 
 def table(en: bool) -> str:
-    th = (["Model", "Price from (excl. VAT)", "Weight", "Max speed", "Walking payload", "Endurance (unloaded)", "Protection", "Best for"]
-          if en else ["Modello", "Prezzo da (IVA escl.)", "Peso", "Velocità max", "Carico in camminata", "Autonomia (senza carico)", "Protezione", "Ideale per"])
+    th = (["Model", "Price (excl. VAT)", "Weight", "Max speed", "Walking payload", "Endurance (unloaded)", "Protection", "Best for"]
+          if en else ["Modello", "Prezzo (IVA escl.)", "Peso", "Velocità max", "Carico in camminata", "Autonomia (senza carico)", "Protezione", "Ideale per"])
     out = ['<div class="matrix-wrap"><table class="matrix q-table">',
            "<caption class=\"q-caption\">" + ("Unitree quadruped robots: list prices and official specs" if en else "Robot quadrupedi Unitree: prezzi a listino e specifiche ufficiali") + "</caption>",
            "<thead><tr>" + "".join(f'<th scope="col">{h}</th>' for h in th) + "</tr></thead><tbody>"]
@@ -127,10 +128,10 @@ def table(en: bool) -> str:
             fam_prev = fam
         con_prezzo = [k for k in keys if k in PRICES]   # es. AS2 Pro: su preventivo, non nel listino
         if con_prezzo:
-            lo = min(p(k) for k in con_prezzo)
-            price = (eur_en(lo) if en else eur_it(lo))
-            if len(con_prezzo) > 1:
-                price = ("from " if en else "da ") + price
+            lo, hi = min(p(k) for k in con_prezzo), max(p(k) for k in con_prezzo)
+            fmt = eur_en if en else eur_it
+            # piu' versioni nella riga: fascia con i due estremi, mai "da X €" (regola di Nico, 12/12)
+            price = fmt(lo) if hi == lo else f"{fmt(lo)} – {fmt(hi)}"
         else:
             price = "on request" if en else "su preventivo"
         s = s_en if en else s_it
@@ -219,7 +220,7 @@ def it_content() -> dict:
 <p class="lead">Un <strong>robot quadrupede</strong> (o <strong>cane robot</strong>) è un robot mobile a quattro zampe che cammina dove ruote e cingoli si fermano: scale, grigliati, terreni sconnessi. In Italia i quadrupedi Unitree costano da <strong>{eur_it(p("GO2-AIR"))}</strong> (Go2 Air) a oltre <strong>{eur_it(MAX // 10000 * 10000)}</strong> (B2-W con LiDAR), IVA esclusa, con spedizione e dazio inclusi. Abra Robotics è parte della filiera Unitree Italia: qui trovi i prezzi pubblici di <a href="go2.html">Go2</a>, <a href="as2.html">AS2</a>, <a href="a2.html">A2</a> e <a href="b2.html">B2</a>, le specifiche ufficiali e il modello giusto per ricerca, ispezione, sicurezza e outdoor.</p>
 <div class="hero-meta">
 <div><strong>4</strong><span>Famiglie: Go2, AS2, A2, B2</span></div>
-<div><strong>da {eur_it(MIN)}</strong><span>IVA esclusa</span></div>
+<div><strong>{eur_it(MIN)}</strong><span>{MIN_NAME}, IVA esclusa</span></div>
 <div><strong>IP67</strong><span>Fino a (A2 Pro / B2)</span></div>
 <div><strong>Italia</strong><span>Filiera Unitree Italia</span></div>
 </div>
@@ -245,10 +246,10 @@ def it_content() -> dict:
 <p class="section-sub" style="margin-left:0;">La scelta dipende da ambiente, carico, autonomia e da quanto serve programmare il robot. Quattro casi tipici:</p>
 </div>
 <div class="q-grid">
-<div class="q-card"><h3>Ricerca e didattica</h3><p>Per università, laboratori e ITS servono SDK aperto e ROS 2: <a href="go2.html">Go2 EDU</a> (da {eur_it(p("GO2-EDU-STD"))}) è la piattaforma più diffusa; <a href="as2.html">AS2 EDU</a> (da {eur_it(p("AS2-EDU"))}) aggiunge carico di ~15 kg, ~4 h di autonomia e IP54. Per iniziare con un budget ridotto: AS2 Air ({eur_it(p("AS2-AIR"))}).</p><p>Approfondisci: <a href="blog/unitree-go2-vs-go2-pro.html">Go2 vs Go2 Pro ed EDU</a> · <a href="universita-ricerca.html">Università e ricerca</a></p></div>
-<div class="q-card"><h3>Ispezioni industriali</h3><p>Giri di ispezione in impianti, cabine e capannoni: <a href="as2.html">AS2 Pro / AS2-X</a> per ambienti indoor (IP54, ~4 h); <a href="a2.html">A2</a> (da {eur_it(p("A2-STD"))}) quando servono più carico (~25 kg), oltre 5 ore di autonomia e IP56; A2 Pro con due LiDAR e componenti IP67 per ambienti gravosi.</p><p>Approfondisci: <a href="blog/robot-quadrupede-ispezione-industriale.html">quadrupede per ispezione industriale</a></p></div>
+<div class="q-card"><h3>Ricerca e didattica</h3><p>Per università, laboratori e ITS servono SDK aperto e ROS 2: <a href="go2.html">Go2 EDU</a> (Go2 EDU Standard a {eur_it(p("GO2-EDU-STD"))}) è la piattaforma più diffusa; <a href="as2.html">AS2 EDU</a> (AS2 EDU Standard a {eur_it(p("AS2-EDU"))}) aggiunge carico di ~15 kg, ~4 h di autonomia e IP54. Per iniziare con un budget ridotto: AS2 Air ({eur_it(p("AS2-AIR"))}).</p><p>Approfondisci: <a href="blog/unitree-go2-vs-go2-pro.html">Go2 vs Go2 Pro ed EDU</a> · <a href="universita-ricerca.html">Università e ricerca</a></p></div>
+<div class="q-card"><h3>Ispezioni industriali</h3><p>Giri di ispezione in impianti, cabine e capannoni: <a href="as2.html">AS2 Pro / AS2-X</a> per ambienti indoor (IP54, ~4 h); <a href="a2.html">A2</a> (A2 Standard a {eur_it(p("A2-STD"))}) quando servono più carico (~25 kg), oltre 5 ore di autonomia e IP56; A2 Pro con due LiDAR e componenti IP67 per ambienti gravosi.</p><p>Approfondisci: <a href="blog/robot-quadrupede-ispezione-industriale.html">quadrupede per ispezione industriale</a></p></div>
 <div class="q-card"><h3>Sicurezza e sorveglianza</h3><p>Pattugliamenti programmati e verifica di allarmi: AS2 Pro per aree coperte; <a href="a2.html">A2</a> e A2-W per perimetri lunghi; <a href="b2.html">B2-W</a> (con ruote, fino a ~30 km senza carico) per grandi aree esterne. Il quadrupede affianca, non sostituisce, il personale di vigilanza.</p></div>
-<div class="q-card"><h3>Outdoor e carichi pesanti</h3><p>Cantieri, terreni sconnessi, pioggia e polvere: <a href="b2.html">B2</a> (da {eur_it(p("B2"))}) porta oltre 40 kg in camminata, è IP67 e sale scale fino a 40 cm in avanti. Per attività leggere all'aperto basta spesso un A2. Serve un braccio? Il <a href="z1.html">braccio Unitree Z1</a> si monta anche su quadrupede.</p></div>
+<div class="q-card"><h3>Outdoor e carichi pesanti</h3><p>Cantieri, terreni sconnessi, pioggia e polvere: <a href="b2.html">B2</a> ({eur_it(p("B2"))}) porta oltre 40 kg in camminata, è IP67 e sale scale fino a 40 cm in avanti. Per attività leggere all'aperto basta spesso un A2. Serve un braccio? Il <a href="z1.html">braccio Unitree Z1</a> si monta anche su quadrupede.</p></div>
 </div>
 <p class="q-note">Non solo Unitree: tra i quadrupedi industriali esistono anche Boston Dynamics Spot (<a href="https://bostondynamics.com/products/spot/" rel="noopener" target="_blank">bostondynamics.com</a>) e ANYbotics ANYmal (<a href="https://www.anybotics.com/" rel="noopener" target="_blank">anybotics.com</a>), con posizionamento e prezzi diversi: confrontali sulle fonti ufficiali. Abra fornisce la gamma Unitree.</p>
 </div>
@@ -272,7 +273,7 @@ def it_content() -> dict:
         ("Cos'è un robot quadrupede?",
          "Un robot quadrupede, detto anche cane robot, è un robot mobile a quattro zampe che si muove su scale, terreni sconnessi e ostacoli dove robot a ruote o cingoli faticano. Si usa per ispezioni, sorveglianza, ricerca, didattica e trasporto di piccoli carichi."),
         ("Quanto costa un robot quadrupede Unitree?",
-         f"A listino in Italia, IVA esclusa e con spedizione e dazio inclusi: Go2 Air {eur_it(p('GO2-AIR'))}, AS2 Air {eur_it(p('AS2-AIR'))}, Go2 EDU da {eur_it(p('GO2-EDU-STD'))}, A2 da {eur_it(p('A2-STD'))}, B2 da {eur_it(p('B2'))}; la configurazione più completa (B2-W con LiDAR) costa {eur_it(p('B2W-LIDAR'))}. Ogni ordine si conferma con un preventivo aggiornato."),
+         f"A listino in Italia, IVA esclusa e con spedizione e dazio inclusi: Go2 Air {eur_it(p('GO2-AIR'))}, AS2 Air {eur_it(p('AS2-AIR'))}, Go2 EDU Standard {eur_it(p('GO2-EDU-STD'))}, A2 Standard {eur_it(p('A2-STD'))}, B2 {eur_it(p('B2'))}; la configurazione più completa (B2-W con LiDAR) costa {eur_it(p('B2W-LIDAR'))}. Ogni ordine si conferma con un preventivo aggiornato."),
         ("Che differenza c'è tra Unitree Go2 e AS2?",
          "L'AS2 è il quadrupede Unitree di nuova generazione, più grande del Go2 (circa 20 kg contro 15 kg): porta fino a circa 15 kg in camminata, arriva a circa 4 ore di autonomia e le versioni Pro, X ed EDU sono IP54. Il Go2 resta la scelta più compatta ed economica."),
         ("Quale robot quadrupede scegliere per ispezioni industriali?",
@@ -293,7 +294,7 @@ def it_content() -> dict:
 # ---------------------------------------------------------------- EN
 def en_content() -> dict:
     title = "Quadruped robot price: Unitree Go2, AS2, A2, B2 | Abra"
-    desc = (f"Unitree quadruped robot prices in Italy from {eur_en(MIN)} excl. VAT: compare Go2, AS2, A2 and B2 "
+    desc = (f"Unitree quadruped robot prices in Italy, {MIN_NAME} at {eur_en(MIN)} excl. VAT: compare Go2, AS2, A2 and B2 "
             "specs and pick the right robot dog for research or inspection.")
     hero = f"""<section class="collection-hero">
 <div class="container">
@@ -302,7 +303,7 @@ def en_content() -> dict:
 <p class="lead">A <strong>quadruped robot</strong> (or <strong>robot dog</strong>) is a four-legged mobile robot that walks where wheels and tracks stop: stairs, gratings, rough ground. In Italy, Unitree quadrupeds range from <strong>{eur_en(p("GO2-AIR"))}</strong> (Go2 Air) to over <strong>{eur_en(MAX // 10000 * 10000)}</strong> (B2-W with LiDAR), excluding VAT, with shipping and duty to Italy included. Abra Robotics is part of the Unitree Italy distribution chain: here are the public prices of <a href="go2-en.html">Go2</a>, <a href="as2-en.html">AS2</a>, <a href="a2-en.html">A2</a> and <a href="b2-en.html">B2</a>, official specs and the right model for research, inspection, security and outdoor work.</p>
 <div class="hero-meta">
 <div><strong>4</strong><span>Families: Go2, AS2, A2, B2</span></div>
-<div><strong>from {eur_en(MIN)}</strong><span>Excl. VAT</span></div>
+<div><strong>{eur_en(MIN)}</strong><span>{MIN_NAME}, excl. VAT</span></div>
 <div><strong>IP67</strong><span>Up to (A2 Pro / B2)</span></div>
 <div><strong>Italy</strong><span>Unitree Italy distribution chain</span></div>
 </div>
@@ -328,10 +329,10 @@ def en_content() -> dict:
 <p class="section-sub" style="margin-left:0;">It depends on environment, payload, endurance and how much you need to program the robot. Four typical cases:</p>
 </div>
 <div class="q-grid">
-<div class="q-card"><h3>Research and education</h3><p>Universities and labs need an open SDK and ROS 2: <a href="go2-en.html">Go2 EDU</a> (from {eur_en(p("GO2-EDU-STD"))}) is the most widespread platform; <a href="as2-en.html">AS2 EDU</a> (from {eur_en(p("AS2-EDU"))}) adds ~15 kg payload, ~4 h endurance and IP54. On a tight budget: AS2 Air ({eur_en(p("AS2-AIR"))}).</p><p>See also: <a href="universita-ricerca-en.html">Universities and research</a></p></div>
-<div class="q-card"><h3>Industrial inspection</h3><p>Inspection rounds in plants, substations and warehouses: <a href="as2-en.html">AS2 Pro / AS2-X</a> indoors (IP54, ~4 h); <a href="a2-en.html">A2</a> (from {eur_en(p("A2-STD"))}) when you need more payload (~25 kg), 5+ hours and IP56; A2 Pro with two LiDARs and IP67 core components for harsh sites.</p><p>Guide (Italian): <a href="../blog/robot-quadrupede-ispezione-industriale.html" hreflang="it">quadruped for industrial inspection</a></p></div>
+<div class="q-card"><h3>Research and education</h3><p>Universities and labs need an open SDK and ROS 2: <a href="go2-en.html">Go2 EDU</a> (Go2 EDU Standard at {eur_en(p("GO2-EDU-STD"))}) is the most widespread platform; <a href="as2-en.html">AS2 EDU</a> (AS2 EDU Standard at {eur_en(p("AS2-EDU"))}) adds ~15 kg payload, ~4 h endurance and IP54. On a tight budget: AS2 Air ({eur_en(p("AS2-AIR"))}).</p><p>See also: <a href="universita-ricerca-en.html">Universities and research</a></p></div>
+<div class="q-card"><h3>Industrial inspection</h3><p>Inspection rounds in plants, substations and warehouses: <a href="as2-en.html">AS2 Pro / AS2-X</a> indoors (IP54, ~4 h); <a href="a2-en.html">A2</a> (A2 Standard at {eur_en(p("A2-STD"))}) when you need more payload (~25 kg), 5+ hours and IP56; A2 Pro with two LiDARs and IP67 core components for harsh sites.</p><p>Guide (Italian): <a href="../blog/robot-quadrupede-ispezione-industriale.html" hreflang="it">quadruped for industrial inspection</a></p></div>
 <div class="q-card"><h3>Security and surveillance</h3><p>Scheduled patrols and alarm checks: AS2 Pro for covered areas; <a href="a2-en.html">A2</a> and A2-W for long perimeters; <a href="b2-en.html">B2-W</a> (wheeled, ~30 km unloaded) for large outdoor areas. A quadruped supports security staff rather than replacing them.</p></div>
-<div class="q-card"><h3>Outdoor and heavy payloads</h3><p>Construction sites, rough terrain, rain and dust: <a href="b2-en.html">B2</a> (from {eur_en(p("B2"))}) carries over 40 kg while walking, is IP67 and climbs steps up to 40 cm forward. For lighter outdoor tasks an A2 is often enough. Need an arm? The <a href="z1-en.html">Unitree Z1 arm</a> can also be mounted on a quadruped.</p></div>
+<div class="q-card"><h3>Outdoor and heavy payloads</h3><p>Construction sites, rough terrain, rain and dust: <a href="b2-en.html">B2</a> ({eur_en(p("B2"))}) carries over 40 kg while walking, is IP67 and climbs steps up to 40 cm forward. For lighter outdoor tasks an A2 is often enough. Need an arm? The <a href="z1-en.html">Unitree Z1 arm</a> can also be mounted on a quadruped.</p></div>
 </div>
 <p class="q-note">Beyond Unitree, industrial quadrupeds include Boston Dynamics Spot (<a href="https://bostondynamics.com/products/spot/" rel="noopener" target="_blank">bostondynamics.com</a>) and ANYbotics ANYmal (<a href="https://www.anybotics.com/" rel="noopener" target="_blank">anybotics.com</a>), with different positioning and pricing: compare them on their official sources. Abra supplies the Unitree range.</p>
 </div>
@@ -355,7 +356,7 @@ def en_content() -> dict:
         ("What is a quadruped robot?",
          "A quadruped robot, also called a robot dog, is a four-legged mobile robot that handles stairs, rough ground and obstacles where wheeled or tracked robots struggle. It is used for inspection, surveillance, research, education and carrying small payloads."),
         ("How much does a Unitree quadruped robot cost?",
-         f"List prices in Italy, excluding VAT, shipping and duty included: Go2 Air {eur_en(p('GO2-AIR'))}, AS2 Air {eur_en(p('AS2-AIR'))}, Go2 EDU from {eur_en(p('GO2-EDU-STD'))}, A2 from {eur_en(p('A2-STD'))}, B2 from {eur_en(p('B2'))}; the most complete configuration (B2-W with LiDAR) is {eur_en(p('B2W-LIDAR'))}. Every order is confirmed with an updated quote."),
+         f"List prices in Italy, excluding VAT, shipping and duty included: Go2 Air {eur_en(p('GO2-AIR'))}, AS2 Air {eur_en(p('AS2-AIR'))}, Go2 EDU Standard {eur_en(p('GO2-EDU-STD'))}, A2 Standard {eur_en(p('A2-STD'))}, B2 {eur_en(p('B2'))}; the most complete configuration (B2-W with LiDAR) is {eur_en(p('B2W-LIDAR'))}. Every order is confirmed with an updated quote."),
         ("What is the difference between Unitree Go2 and AS2?",
          "The AS2 is Unitree's new-generation quadruped, larger than the Go2 (about 20 kg vs 15 kg): it carries up to about 15 kg while walking, reaches about 4 hours of endurance and the Pro, X and EDU versions are IP54. The Go2 remains the most compact and affordable option."),
         ("Which quadruped robot is best for industrial inspection?",
@@ -396,9 +397,13 @@ def patch_cards(t: str, en: bool) -> str:
             return a
         v, lst = float(row["prezzo_eur"]), row.get("prezzo_listino_eur")
         fmt = eur_en if en else eur_card_it
-        # schede che raggruppano piu' configurazioni: prezzo "da"
-        da = ("from " if en else "da ") if row.get("prezzo_da") or slug in FROM_SLUGS else ""
-        inner = (f'<s style="font-size:0.72em;font-weight:600;color:#a3a3a3;margin-right:6px;" title="{"List price" if en else "Prezzo di listino"}">{fmt(float(lst))}</s>' if lst and float(lst) > v else "") + da + fmt(v)
+        # schede che raggruppano piu' configurazioni: fascia con i due estremi, mai "da X €" (regola di Nico, 12/12)
+        fino = ""
+        if slug in FROM_SLUGS:
+            keys = next(r[2] for r in ROWS if r[3] == slug)
+            hi = max(p(k) for k in keys if k in PRICES)
+            fino = f" – {fmt(hi)}" if hi > v else ""
+        inner = (f'<s style="font-size:0.72em;font-weight:600;color:#a3a3a3;margin-right:6px;" title="{"List price" if en else "Prezzo di listino"}">{fmt(float(lst))}</s>' if lst and float(lst) > v else "") + fmt(v) + fino
         return re.sub(r'(<span style="font-size:1\.05rem;font-weight:900;letter-spacing:-0\.02em;">).*?(</span>\s*<a class="btn)',
                       lambda mm: mm.group(1) + inner + mm.group(2), a, count=1, flags=re.S)
     t = re.sub(r'<article class="robot-card".*?</article>', fix, t, flags=re.S)

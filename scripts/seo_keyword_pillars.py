@@ -53,7 +53,7 @@ FAQ_IT_UMANOIDI = [
     ),
     (
         "Quanto costa un Unitree G1 in Italia?",
-        "Il Unitree G1 Air parte da circa 22.800 € (IVA esclusa, listino End-User). Le versioni EDU e Comp variano in base a mani, computing Jetson e garanzia. Consulta le schede prodotto o richiedi un preventivo.",
+        "Il Unitree G1 Air (G1 Basic) costa 19.809 € (IVA esclusa, listino End-User). Le versioni EDU e Comp variano in base a mani, computing Jetson e garanzia. Consulta le schede prodotto o richiedi un preventivo.",
     ),
     (
         "Quale robot umanoide Unitree scegliere?",

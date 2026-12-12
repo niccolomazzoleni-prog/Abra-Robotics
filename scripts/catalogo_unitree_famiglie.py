@@ -46,14 +46,22 @@ def eur(v: float) -> str:
     return f"{round(v):,}".replace(",", ".")
 
 
+def nome(card: str) -> str:
+    """Nome della versione dalla scheda: 'Unitree G1 Basic (G1 Air)' -> 'G1 Basic'."""
+    m = re.search(r"<h3><a[^>]*>([^<]+)</a></h3>", card)
+    n = html.unescape(m.group(1)).split(" (")[0] if m else ""
+    return re.sub(r"\bAIR\b", "Air", n.replace("Unitree ", "", 1))
+
+
 def valore(card: str) -> float | None:
     m = PREZZO.search(card)
     return float(m.group(1).replace(".", "").replace(",", ".")) if m else None
 
 
-def domande(minimi: dict[str, float]) -> list[tuple[str, str]]:
+def domande(minimi: dict[str, tuple[float, str]]) -> list[tuple[str, str]]:
+    # prezzo della versione meno cara con il suo nome, mai "da X €" (regola di Nico, 12/12)
     def da(f):
-        return f"{FAMIGLIE[f][0]} da {eur(minimi[f])} €" if f in minimi else None
+        return f"{minimi[f][1]} {eur(minimi[f][0])} €" if f in minimi else None
     prezzi = ", ".join(x for x in (da("R1"), da("Go2"), da("AS2"), da("G1"), da("H2"), da("B2")) if x)
     return [
         ("Chi vende Unitree in Italia?",
@@ -102,10 +110,11 @@ def main() -> None:
         rob = robot.get(fam, [])
         prezzi = [v for v in map(valore, rob) if v]
         if prezzi:
-            minimi[fam] = min(prezzi)
+            minimi[fam] = min((valore(c), nome(c)) for c in rob if valore(c))
         n, acc = len(rob), len(carte[fam]) - len(rob)
         if n:
-            fascia = f'{n} {"versione" if n == 1 else "versioni"}, ' + (f"da {eur(min(prezzi))} €" if prezzi else "prezzo su richiesta")
+            fascia = f'{n} {"versione" if n == 1 else "versioni"}, ' + ((f"da {eur(min(prezzi))} € a {eur(max(prezzi))} €" if max(prezzi) > min(prezzi) else f"{eur(min(prezzi))} €")
+                                                                       if prezzi else "prezzo su richiesta")
             fascia += f", più {acc} tra ricambi e accessori" if acc else ""
         else:
             fascia = f"{acc} prodotti"

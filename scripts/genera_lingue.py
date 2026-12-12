@@ -2,7 +2,7 @@
 """Pagine Unitree nelle lingue europee (DE, FR, NL, DA, SV, NO, FI), generate dal listino pubblico.
 
 Per ogni lingua in data/lingue/<codice>.json:
-- /<codice>/index.html       pagina paese: modelli con prezzo "da", servizio, consegna e dazi per stato, incentivi per stato
+- /<codice>/index.html       pagina paese: modelli con il prezzo della versione base nominata, servizio, consegna e dazi per stato, incentivi per stato
 - /<codice>/unitree-<fam>.html pagina modello: versioni e prezzi (listino), scelta, specifiche ufficiali, guida, FAQ
 Prezzi e versioni: SOLO listini/pubblico/end-user.json (EUR, IVA esclusa). Testi: SOLO dal file della lingua.
 Header/menu/footer dalla versione inglese (il supporto per queste lingue e' in inglese).
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from genera_hub_modelli import CAL, FAMILIES, HUB_CSS, SITE, load, template  # noqa: E402
+from genera_hub_modelli import CAL, FAMILIES, HUB_CSS, SITE, base_name, load, template  # noqa: E402
 from nomi_en import nome_en  # noqa: E402
 from g1_plus_testi import T as G1P  # noqa: E402
 from lingue_chrome import localize_chrome  # noqa: E402
@@ -73,6 +73,13 @@ def money(x: float, d: dict) -> str:
     """Prezzo nel formato della lingua: price_format = {"thousands": ".", "pattern": "{n} €"}."""
     n = f"{x:,.0f}".replace(",", d["price_format"]["thousands"])
     return d["price_format"]["pattern"].replace("{n}", n)
+
+
+def money_row(r: dict, d: dict) -> str:
+    """Prezzo della riga: quello della versione, o la fascia per le righe che raggruppano piu' versioni (mai "da X €")."""
+    if r.get("range"):
+        return f"{money(r['range'][0], d)} – {money(r['range'][1], d)}"
+    return money(r["price"], d)
 
 
 def fam_url(code: str, key: str) -> str:
@@ -213,12 +220,13 @@ def family_page(d: dict, key: str, data: dict, all_langs: list[dict]) -> str:
     rows = robots or acc
     prices = [r["price"] for r in rows if r["price"]]
     low, high = (min(prices), max(prices)) if prices else (None, None)
-    fill = lambda s: s.replace("{name}", name).replace("{low}", money(low, d) if low else "").replace("{high}", money(high, d) if high else "")  # noqa: E731
+    base = base_name(rows, en=True)  # {base}: versione a cui si riferisce {low} (regola di Nico: mai "da X €")
+    fill = lambda s: s.replace("{name}", name).replace("{base}", base).replace("{low}", money(low, d) if low else "").replace("{high}", money(high, d) if high else "")  # noqa: E731
     title, desc = fill(F["seo_title"]), fill(F["description"])
 
     tr = "\n".join(
         f'<tr><td><a href="{link_product(r["slug"], code)}">{esc(nome_en(r["name"]))}</a></td>'
-        f'<td class="p">{esc(u["from"].replace("{p}", money(r["price"], d)) if r["price"] else (u.get("on_request") or G1P[code]["on_request"]))}</td>'
+        f'<td class="p">{esc(u["from"].replace("{p}", money_row(r, d)) if r["price"] else (u.get("on_request") or G1P[code]["on_request"]))}</td>'
         f'<td><a href="{link_product(r["slug"], code)}">{esc(u["table_link"])} →</a></td></tr>'
         for r in rows if r["price"] or r.get("on_request"))
     table = (f'<div class="hm-wrap"><table class="hm-table"><thead><tr><th>{esc(u["table_version"])}</th><th>{esc(u["table_price"])}</th><th></th></tr></thead>'
@@ -260,7 +268,7 @@ def family_page(d: dict, key: str, data: dict, all_langs: list[dict]) -> str:
 <p class="lead">{para(fill(F['lead']))}</p>
 <div class="hero-meta">
 <div><strong>{len(prices)}</strong><span>{esc(u['versions_count'])}</span></div>
-{('<div><strong>' + esc(u['from'].replace('{p}', money(low, d))) + '</strong><span>' + esc(u['excl_vat']) + '</span></div>') if low else ''}
+{('<div><strong>' + esc(u['from'].replace('{p}', money(low, d))) + '</strong><span>' + esc(base + ', ' + u['excl_vat']) + '</span></div>') if low else ''}
 <div><strong>EN</strong><span>{esc(u['support_badge'])}</span></div>
 </div>
 <div class="hm-fam">{fam_links}</div>
@@ -314,7 +322,7 @@ def landing_page(d: dict, data: dict, all_langs: list[dict]) -> str:
         rows = data[k]["robots"] or data[k]["acc"]
         prices = [r["price"] for r in rows if r["price"]]
         low = min(prices) if prices else None
-        price = esc(u["from"].replace("{p}", money(low, d))) + " " + esc(u["excl_vat"]) if low else ""
+        price = esc(base_name(rows, en=True) + " " + u["from"].replace("{p}", money(low, d))) + " " + esc(u["excl_vat"]) if low else ""
         href = f'../{FAMILIES[k]["en_page"]}' if d.get("landing_only") else f"unitree-{k}.html"
         F = d.get("families", {}).get(k) or {"name": FAMILIES[k].get("name_en", FAMILIES[k]["name"]), "type": FAMILIES[k]["type_en"]}
         cards.append(f'<a href="{href}"><strong>Unitree {esc(F["name"])}</strong><span>{esc(F["type"])}</span><span>{price}</span></a>')
