@@ -146,7 +146,11 @@ def main() -> None:
     lp.write_text(json.dumps(listino, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    gc.PRICE_FROM_SKUS.update(k for k, d in PRODOTTI.items() if len(d["versioni"]) > 1)  # "a partire da" solo con piu versioni
+    # piu' versioni: il prezzo mostrato e' quello della versione base, che si nomina (mai "a partire da")
+    for k, d in PRODOTTI.items():
+        if len(d["versioni"]) > 1:
+            gc.PRICE_FROM_SKUS.add(k)
+            gc.PRICE_BASE_NAME[k] = min((v for v in d["versioni"] if not v[0].startswith("Set accessori")), key=lambda v: v[2])[0]
     for sku, d in PRODOTTI.items():
         gc.FILENAME_MAP[sku] = d["slug"]
         e = listino[sku]

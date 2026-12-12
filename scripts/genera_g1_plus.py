@@ -113,7 +113,7 @@ def from_txt(code: str, x: float) -> str:
     if code in ("it", "en"):
         return PR[code]["price"].format(basic=f(x))
     u = _lang(code)["ui"]
-    return f'{u["from"].replace("{p}", f(x))} {u["excl_vat"]}'
+    return f'{f(x)} {u["excl_vat"]}'  # mai "da X €": il prezzo e' quello del G1+ base, nominato accanto
 
 
 applica(T, fmt_of)

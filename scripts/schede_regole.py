@@ -30,6 +30,18 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+# Schede con piu' versioni e un solo prezzo (quello della versione base): ovunque si mostri quel prezzo
+# (description, card "Altri prodotti") si dice di quale versione e', mai "da X €" (regola di Nico).
+# Usata da seo_schede_prezzo.py e genera_correlati.py.
+VERSIONE_PREZZO = {
+    "unitree-h2-x.html": "H2-X Air",
+    "unitree-r1-7a.html": "R1-7a Standard",
+    "unitree-d2.html": "D2 Standard",
+    "unitree-g1-d-standard.html": "G1-D Standard A",
+    "unitree-g1-d-flagship.html": "G1-D Ultimate A",
+}
+
+
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "listini" / "pubblico" / "catalogo-manifest.json"
 

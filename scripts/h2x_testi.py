@@ -54,11 +54,11 @@ CONFIGS = [("air", "H2-X Air", MSRP_AIR, MAP_AIR), ("edu", "H2-X EDU", MSRP_EDU,
 
 T = {
 "it": {
-    "title": "Unitree H2-X prezzo: da {air}, 15 configurazioni",
-    "desc": "Umanoide Unitree da 173 cm per sicurezza e soccorso, fino a 8 ore di autonomia (circa 4 in camminata), 15 configurazioni da Air a Revo 3 U21V. Da {air} IVA esclusa.",
+    "title": "Unitree H2-X prezzo: H2-X Air {air}, 15 configurazioni",
+    "desc": "Umanoide Unitree da 173 cm per sicurezza e soccorso, fino a 8 ore di autonomia (circa 4 in camminata), 15 configurazioni da Air a Revo 3 U21V. H2-X Air a {air} IVA esclusa.",
     "subtitle": "Robot umanoide a grandezza naturale · sicurezza e soccorso · fino a 8 h di autonomia",
     "label": "Umanoidi · H2-X",
-    "price_label": "da {p} IVA esclusa",
+    "price_label": "H2-X Air {p} IVA esclusa",
     "price_col": "Prezzo (IVA esclusa)",
     "form_h2": "Richiedi il preventivo dell'H2-X",
     "form_sub": "Indicaci la configurazione (da Air a Revo 3 U21V) e l'uso previsto: rispondiamo con un preventivo scritto.",
@@ -120,7 +120,7 @@ T = {
     "family_text": "Se non ti servono l'autonomia lunga e l'impiego di vigilanza, l'H2 Air, l'H2 EDU, le versioni a due braccia H2-A e H2-D e l'H2 Plus coprono dimostrazioni, ricerca e manipolazione.",
     "family_link": "Tutte le versioni e i prezzi dell'H2",
     "faq": [
-        ("Quanto costa l'Unitree H2-X?", "Da {air} IVA esclusa per l'H2-X Air. L'H2-X EDU con l'SDK costa {edu}; con le mani si va da {dex1} (pinze Dex1-1 Plus) a {u21v} (BrainCo Revo 3 U21V). Il prezzo finale si conferma nel preventivo scritto."),
+        ("Quanto costa l'Unitree H2-X?", "L'H2-X Air costa {air} IVA esclusa. L'H2-X EDU con l'SDK costa {edu}; con le mani si va da {dex1} (pinze Dex1-1 Plus) a {u21v} (BrainCo Revo 3 U21V). Il prezzo finale si conferma nel preventivo scritto."),
         ("Che differenza c'è tra H2-X e H2?", "L'H2-X è più compatto (circa 173 cm e 65+ kg, contro 182 cm e circa 70 kg dell'H2) e ha due batterie da 20 Ah sostituibili a caldo: circa 8 ore da fermo e circa 4 in camminata continua, contro le circa 3 ore dell'H2. Ha più coppia alle braccia (150 contro 120 N·m), un display LED nella testa e la ricarica magnetica."),
         ("Quanto dura la batteria dell'H2-X?", "Unitree dichiara circa 8 ore da fermo e circa 4 ore in camminata continua, con due batterie da 20 Ah (1,152 kWh) sostituibili a caldo e la ricarica magnetica del corpo."),
         ("Quale configurazione dell'H2-X scegliere?", "Air per dimostrazioni e uso da telecomando; EDU per sviluppare software con l'SDK. Le mani si scelgono in base al compito: pinze Dex1-1 per prese semplici, Revo 2 e Dex3-1 per la manipolazione di base, Inspire DFQ, Inspire E2, Dex5-1 e Wuji Hand 2 per la presa fine a cinque dita, Revo 3 U21, U21T tattili e U21V visuo-tattili per la ricerca sulla destrezza."),
@@ -137,11 +137,11 @@ T = {
     "src": ("Pagina ufficiale Unitree H2-X", "Video ufficiale Unitree H2-X (YouTube)"),
 },
 "en": {
-    "title": "Unitree H2-X price: from {air}, 15 configurations",
-    "desc": "Unitree full-size humanoid for security and rescue, up to 8 hours of runtime (about 4 walking), 15 configurations from Air to Revo 3 U21V. From {air} excl. VAT.",
+    "title": "Unitree H2-X price: H2-X Air {air}, 15 configurations",
+    "desc": "Unitree full-size humanoid for security and rescue, up to 8 hours of runtime (about 4 walking), 15 configurations from Air to Revo 3 U21V. H2-X Air at {air} excl. VAT.",
     "subtitle": "Full-size humanoid robot · security and rescue · up to 8 h runtime",
     "label": "Humanoids · H2-X",
-    "price_label": "from {p} excl. VAT",
+    "price_label": "H2-X Air {p} excl. VAT",
     "price_col": "Price (excl. VAT)",
     "form_h2": "Request an H2-X quote",
     "form_sub": "Tell us the configuration (from Air to Revo 3 U21V) and the intended use: we reply with a written quote.",
@@ -203,7 +203,7 @@ T = {
     "family_text": "If you do not need the long endurance or the security use, the H2 Air, H2 EDU, the dual-arm H2-A and H2-D and the H2 Plus cover demonstrations, research and manipulation.",
     "family_link": "All H2 versions and prices",
     "faq": [
-        ("How much does the Unitree H2-X cost?", "From {air} excl. VAT for the H2-X Air. The H2-X EDU with the SDK costs {edu}; with hands it ranges from {dex1} (Dex1-1 Plus grippers) to {u21v} (BrainCo Revo 3 U21V). The final price is confirmed in the written quote."),
+        ("How much does the Unitree H2-X cost?", "The H2-X Air costs {air} excl. VAT. The H2-X EDU with the SDK costs {edu}; with hands it ranges from {dex1} (Dex1-1 Plus grippers) to {u21v} (BrainCo Revo 3 U21V). The final price is confirmed in the written quote."),
         ("What is the difference between the H2-X and the H2?", "The H2-X is more compact (about 173 cm and 65+ kg, against 182 cm and about 70 kg for the H2) and has two hot-swappable 20 Ah batteries: about 8 hours standing and about 4 in continuous walking, against about 3 hours for the H2. It has more arm torque (150 vs 120 N·m), an LED display in the head and magnetic charging."),
         ("How long does the H2-X battery last?", "Unitree states about 8 hours standing and about 4 hours in continuous walking, with two hot-swappable 20 Ah batteries (1.152 kWh) and magnetic body charging."),
         ("Which H2-X configuration should I choose?", "Air for demonstrations and remote-controlled use; EDU to develop software with the SDK. Choose the hands for the task: Dex1-1 grippers for simple grasps, Revo 2 and Dex3-1 for basic manipulation, Inspire DFQ, Inspire E2, Dex5-1 and Wuji Hand 2 for fine five-finger grasping, Revo 3 U21, tactile U21T and visuo-tactile U21V for dexterity research."),
@@ -220,7 +220,7 @@ T = {
     "src": ("Official Unitree H2-X page", "Official Unitree H2-X video (YouTube)"),
 },
 "de": {
-    "title": "Unitree H2-X kaufen: Preis ab {air}, 15 Konfigurationen",
+    "title": "Unitree H2-X kaufen: H2-X Air {air}, 15 Konfigurationen",
     "desc": "Unitree H2-X, Humanoide (173 cm) für Sicherheit und Rettung, bis zu 8 h Laufzeit: 15 Konfigurationen von {air} (Air) bis {u21v} (Revo 3 U21V) zzgl. MwSt.",
     "lead": "Der H2-X ist Unitrees neuer Humanoide in voller Größe, vorgestellt im Oktober 2026 mit dem Video „Kung Fu Legend: Guardian“: rund 173 cm, 65+ kg, 31 Freiheitsgrade, zwei im Betrieb wechselbare Akkus und rund 8 Stunden Laufzeit im Stehen und rund 4 beim Dauergehen, für Sicherheit und Rettung. Bei Abra Robotics gibt es ihn in fünfzehn Konfigurationen, vom H2-X Air bis zum H2-X EDU Revo 3 U21V.",
     "key": [("Höhe", "ca. 173 cm"), ("Gewicht", "65+ kg"), ("Freiheitsgrade", "31"), ("Laufzeit", "8 h im Stehen, 4 h beim Gehen")],
@@ -279,7 +279,7 @@ T = {
     "family_text": "Wenn Sie die lange Ausdauer und den Sicherheitseinsatz nicht brauchen, decken H2 Air, H2 EDU, die Zweiarm-Versionen H2-A und H2-D und der H2 Plus Vorführungen, Forschung und Manipulation ab.",
     "family_link": "Alle H2-Versionen und Preise",
     "faq": [
-        ("Was kostet der Unitree H2-X?", "Ab {air} zzgl. MwSt. für den H2-X Air. Der H2-X EDU mit SDK kostet {edu}; mit Händen reicht die Spanne von {dex1} (Greifer Dex1-1 Plus) bis {u21v} (BrainCo Revo 3 U21V). Der Endpreis wird im schriftlichen Angebot bestätigt."),
+        ("Was kostet der Unitree H2-X?", "Der H2-X Air kostet {air} zzgl. MwSt. Der H2-X EDU mit SDK kostet {edu}; mit Händen reicht die Spanne von {dex1} (Greifer Dex1-1 Plus) bis {u21v} (BrainCo Revo 3 U21V). Der Endpreis wird im schriftlichen Angebot bestätigt."),
         ("Was unterscheidet den H2-X vom H2?", "Der H2-X ist kompakter (rund 173 cm und 65+ kg gegenüber 182 cm und rund 70 kg beim H2) und hat zwei im Betrieb wechselbare 20-Ah-Akkus: rund 8 Stunden im Stehen und rund 4 beim Dauergehen, gegenüber rund 3 Stunden beim H2. Er hat mehr Drehmoment in den Armen (150 statt 120 N·m), ein LED-Display im Kopf und magnetisches Laden."),
         ("Wie lange hält der Akku des H2-X?", "Unitree gibt rund 8 Stunden im Stehen und rund 4 Stunden beim Dauergehen an, mit zwei im Betrieb wechselbaren 20-Ah-Akkus (1,152 kWh) und magnetischem Laden am Körper."),
         ("Welche H2-X-Konfiguration passt?", "Air für Vorführungen und ferngesteuerten Einsatz; EDU für eigene Software mit dem SDK. Die Hände wählen Sie nach Aufgabe: Greifer Dex1-1 für einfache Griffe, Revo 2 und Dex3-1 für einfache Manipulation, Inspire DFQ, Inspire E2, Dex5-1 und Wuji Hand 2 für feines Greifen mit fünf Fingern, Revo 3 U21, die taktile U21T und die visuell-taktile U21V für Forschung zur Geschicklichkeit."),
@@ -296,7 +296,7 @@ T = {
     "src": ("Offizielle Unitree-Seite zum H2-X", "Offizielles Unitree-Video zum H2-X (YouTube)"),
 },
 "fr": {
-    "title": "Unitree H2-X prix : dès {air}, 15 configurations",
+    "title": "Unitree H2-X prix : H2-X Air {air}, 15 configurations",
     "desc": "Unitree H2-X, humanoïde de 173 cm pour la sécurité et le secours, jusqu'à 8 h d'autonomie : 15 configurations de {air} (Air) à {u21v} (Revo 3 U21V) HT.",
     "lead": "Le H2-X est le nouvel humanoïde grandeur nature d'Unitree, présenté en octobre 2026 avec la vidéo « Kung Fu Legend: Guardian » : environ 173 cm, 65+ kg, 31 degrés de liberté, deux batteries remplaçables à chaud et environ 8 heures d'autonomie à l'arrêt et environ 4 en marche continue, pour la sécurité et le secours. Chez Abra Robotics, il est proposé en quinze configurations, du H2-X Air au H2-X EDU Revo 3 U21V.",
     "key": [("Hauteur", "environ 173 cm"), ("Poids", "65+ kg"), ("Degrés de liberté", "31"), ("Autonomie", "8 h à l'arrêt, 4 h en marche")],
@@ -355,7 +355,7 @@ T = {
     "family_text": "Si vous n'avez pas besoin de la longue autonomie ni de l'usage en sécurité, le H2 Air, le H2 EDU, les versions à deux bras H2-A et H2-D et le H2 Plus couvrent démonstrations, recherche et manipulation.",
     "family_link": "Toutes les versions et tous les prix du H2",
     "faq": [
-        ("Combien coûte l'Unitree H2-X ?", "À partir de {air} HT pour le H2-X Air. Le H2-X EDU avec le SDK coûte {edu} ; avec des mains, on va de {dex1} (pinces Dex1-1 Plus) à {u21v} (BrainCo Revo 3 U21V). Le prix final est confirmé dans le devis écrit."),
+        ("Combien coûte l'Unitree H2-X ?", "Le H2-X Air coûte {air} HT. Le H2-X EDU avec le SDK coûte {edu} ; avec des mains, on va de {dex1} (pinces Dex1-1 Plus) à {u21v} (BrainCo Revo 3 U21V). Le prix final est confirmé dans le devis écrit."),
         ("Quelle différence entre le H2-X et le H2 ?", "Le H2-X est plus compact (environ 173 cm et 65+ kg, contre 182 cm et environ 70 kg pour le H2) et dispose de deux batteries de 20 Ah remplaçables à chaud : environ 8 heures à l'arrêt et environ 4 en marche continue, contre environ 3 heures pour le H2. Il a plus de couple aux bras (150 contre 120 N·m), un écran LED dans la tête et la recharge magnétique."),
         ("Quelle est l'autonomie de la batterie du H2-X ?", "Unitree annonce environ 8 heures à l'arrêt et environ 4 heures en marche continue, avec deux batteries de 20 Ah (1,152 kWh) remplaçables à chaud et une recharge magnétique du corps."),
         ("Quelle configuration du H2-X choisir ?", "Air pour les démonstrations et l'usage télécommandé ; EDU pour développer du logiciel avec le SDK. Les mains se choisissent selon la tâche : pinces Dex1-1 pour les prises simples, Revo 2 et Dex3-1 pour la manipulation de base, Inspire DFQ, Inspire E2, Dex5-1 et Wuji Hand 2 pour la préhension fine à cinq doigts, Revo 3 U21, U21T tactiles et U21V visuo-tactiles pour la recherche sur la dextérité."),
@@ -372,7 +372,7 @@ T = {
     "src": ("Page officielle Unitree H2-X", "Vidéo officielle Unitree H2-X (YouTube)"),
 },
 "nl": {
-    "title": "Unitree H2-X prijs: vanaf {air}, 15 configuraties",
+    "title": "Unitree H2-X prijs: H2-X Air {air}, 15 configuraties",
     "desc": "Unitree H2-X, humanoïde van 173 cm voor beveiliging en redding, tot tot tot tot 8 uur gebruiksduur: 15 configuraties van {air} (Air) tot {u21v} (Revo 3 U21V) excl. btw.",
     "lead": "De H2-X is de nieuwe humanoïde op ware grootte van Unitree, gepresenteerd in oktober 2026 met de video „Kung Fu Legend: Guardian”: circa 173 cm, 65+ kg, 31 vrijheidsgraden, twee hot-swap accu's en circa 8 uur gebruiksduur stilstaand en circa 4 bij continu lopen, voor beveiliging en redding. Bij Abra Robotics is hij er in vijftien configuraties, van de H2-X Air tot de H2-X EDU Revo 3 U21V.",
     "key": [("Hoogte", "circa 173 cm"), ("Gewicht", "65+ kg"), ("Vrijheidsgraden", "31"), ("Gebruiksduur", "8 u stilstaand, 4 u lopend")],
@@ -431,7 +431,7 @@ T = {
     "family_text": "Hebt u het lange uithoudingsvermogen en de beveiligingsinzet niet nodig, dan dekken de H2 Air, H2 EDU, de tweearmige H2-A en H2-D en de H2 Plus demonstraties, onderzoek en manipulatie.",
     "family_link": "Alle H2-versies en prijzen",
     "faq": [
-        ("Wat kost de Unitree H2-X?", "Vanaf {air} excl. btw voor de H2-X Air. De H2-X EDU met de SDK kost {edu}; met handen loopt het van {dex1} (grijpers Dex1-1 Plus) tot {u21v} (BrainCo Revo 3 U21V). De eindprijs wordt bevestigd in de schriftelijke offerte."),
+        ("Wat kost de Unitree H2-X?", "De H2-X Air kost {air} excl. btw. De H2-X EDU met de SDK kost {edu}; met handen loopt het van {dex1} (grijpers Dex1-1 Plus) tot {u21v} (BrainCo Revo 3 U21V). De eindprijs wordt bevestigd in de schriftelijke offerte."),
         ("Wat is het verschil tussen de H2-X en de H2?", "De H2-X is compacter (circa 173 cm en 65+ kg, tegenover 182 cm en circa 70 kg bij de H2) en heeft twee hot-swap accu's van 20 Ah: circa 8 uur stilstaand en circa 4 bij continu lopen, tegenover circa 3 uur bij de H2. Hij heeft meer koppel in de armen (150 tegenover 120 N·m), een LED-display in het hoofd en magnetisch laden."),
         ("Hoe lang gaat de accu van de H2-X mee?", "Unitree geeft circa 8 uur stilstaand en circa 4 uur bij continu lopen op, met twee hot-swap accu's van 20 Ah (1,152 kWh) en magnetisch laden van het lichaam."),
         ("Welke H2-X-configuratie kiezen?", "Air voor demonstraties en gebruik met afstandsbediening; EDU om software te ontwikkelen met de SDK. De handen kiest u op basis van de taak: grijpers Dex1-1 voor eenvoudige grepen, Revo 2 en Dex3-1 voor basismanipulatie, Inspire DFQ, Inspire E2, Dex5-1 en Wuji Hand 2 voor fijn grijpen met vijf vingers, Revo 3 U21, tactiele U21T en visueel-tactiele U21V voor onderzoek naar behendigheid."),
@@ -448,7 +448,7 @@ T = {
     "src": ("Officiële Unitree H2-X-pagina", "Officiële Unitree H2-X-video (YouTube)"),
 },
 "da": {
-    "title": "Unitree H2-X pris: fra {air}, 15 konfigurationer",
+    "title": "Unitree H2-X pris: H2-X Air {air}, 15 konfigurationer",
     "desc": "Unitree H2-X, humanoid på 173 cm til sikkerhed og redning, op til 8 t driftstid: 15 konfigurationer fra {air} (Air) til {u21v} (Revo 3 U21V) ekskl. moms.",
     "lead": "H2-X er Unitrees nye humanoid i fuld størrelse, præsenteret i oktober 2026 med videoen »Kung Fu Legend: Guardian«: ca. 173 cm, 65+ kg, 31 frihedsgrader, to batterier, der kan skiftes under drift, og ca. 8 timers driftstid stående og ca. 4 ved kontinuerlig gang, til sikkerhed og redning. Hos Abra Robotics fås den i femten konfigurationer, fra H2-X Air til H2-X EDU Revo 3 U21V.",
     "key": [("Højde", "ca. 173 cm"), ("Vægt", "65+ kg"), ("Frihedsgrader", "31"), ("Driftstid", "8 t stående, 4 t gående")],
@@ -507,7 +507,7 @@ T = {
     "family_text": "Har du ikke brug for den lange udholdenhed og sikkerhedsanvendelsen, dækker H2 Air, H2 EDU, de toarmede H2-A og H2-D og H2 Plus demonstrationer, forskning og manipulation.",
     "family_link": "Alle H2-versioner og priser",
     "faq": [
-        ("Hvad koster Unitree H2-X?", "Fra {air} ekskl. moms for H2-X Air. H2-X EDU med SDK koster {edu}; med hænder går det fra {dex1} (Dex1-1 Plus-gribere) til {u21v} (BrainCo Revo 3 U21V). Den endelige pris bekræftes i det skriftlige tilbud."),
+        ("Hvad koster Unitree H2-X?", "H2-X Air koster {air} ekskl. moms. H2-X EDU med SDK koster {edu}; med hænder går det fra {dex1} (Dex1-1 Plus-gribere) til {u21v} (BrainCo Revo 3 U21V). Den endelige pris bekræftes i det skriftlige tilbud."),
         ("Hvad er forskellen på H2-X og H2?", "H2-X er mere kompakt (ca. 173 cm og 65+ kg mod 182 cm og ca. 70 kg for H2) og har to 20 Ah-batterier, der kan skiftes under drift: ca. 8 timer stående og ca. 4 ved kontinuerlig gang, mod ca. 3 timer for H2. Den har mere moment i armene (150 mod 120 N·m), et LED-display i hovedet og magnetisk opladning."),
         ("Hvor længe holder batteriet i H2-X?", "Unitree oplyser ca. 8 timer stående og ca. 4 timer ved kontinuerlig gang, med to 20 Ah-batterier (1,152 kWh), der kan skiftes under drift, og magnetisk opladning af kroppen."),
         ("Hvilken H2-X-konfiguration skal jeg vælge?", "Air til demonstrationer og brug med fjernbetjening; EDU til softwareudvikling med SDK. Hænderne vælges efter opgaven: Dex1-1-gribere til enkle greb, Revo 2 og Dex3-1 til grundlæggende manipulation, Inspire DFQ, Inspire E2, Dex5-1 og Wuji Hand 2 til fine greb med fem fingre, Revo 3 U21, taktile U21T og visuelt-taktile U21V til forskning i fingerfærdighed."),
@@ -524,7 +524,7 @@ T = {
     "src": ("Officiel Unitree H2-X-side", "Officiel Unitree H2-X-video (YouTube)"),
 },
 "sv": {
-    "title": "Unitree H2-X pris: från {air}, 15 konfigurationer",
+    "title": "Unitree H2-X pris: H2-X Air {air}, 15 konfigurationer",
     "desc": "Unitree H2-X, humanoid på 173 cm för säkerhet och räddning, upp till 8 h drifttid: 15 konfigurationer från {air} (Air) till {u21v} (Revo 3 U21V) exkl. moms.",
     "lead": "H2-X är Unitrees nya humanoid i full storlek, presenterad i oktober 2026 med videon ”Kung Fu Legend: Guardian”: cirka 173 cm, 65+ kg, 31 frihetsgrader, två batterier som byts under drift och cirka 8 timmars drifttid stående och cirka 4 vid kontinuerlig gång, för säkerhet och räddning. Hos Abra Robotics finns den i femton konfigurationer, från H2-X Air till H2-X EDU Revo 3 U21V.",
     "key": [("Höjd", "cirka 173 cm"), ("Vikt", "65+ kg"), ("Frihetsgrader", "31"), ("Drifttid", "8 h stående, 4 h gående")],
@@ -583,7 +583,7 @@ T = {
     "family_text": "Om du inte behöver den långa uthålligheten och säkerhetsanvändningen täcker H2 Air, H2 EDU, de tvåarmade H2-A och H2-D och H2 Plus demonstrationer, forskning och manipulation.",
     "family_link": "Alla H2-versioner och priser",
     "faq": [
-        ("Vad kostar Unitree H2-X?", "Från {air} exkl. moms för H2-X Air. H2-X EDU med SDK kostar {edu}; med händer går det från {dex1} (Dex1-1 Plus-gripdon) till {u21v} (BrainCo Revo 3 U21V). Slutpriset bekräftas i den skriftliga offerten."),
+        ("Vad kostar Unitree H2-X?", "H2-X Air kostar {air} exkl. moms. H2-X EDU med SDK kostar {edu}; med händer går det från {dex1} (Dex1-1 Plus-gripdon) till {u21v} (BrainCo Revo 3 U21V). Slutpriset bekräftas i den skriftliga offerten."),
         ("Vad är skillnaden mellan H2-X och H2?", "H2-X är mer kompakt (cirka 173 cm och 65+ kg mot 182 cm och cirka 70 kg för H2) och har två 20 Ah-batterier som byts under drift: cirka 8 timmar stående och cirka 4 vid kontinuerlig gång, mot cirka 3 timmar för H2. Den har mer vridmoment i armarna (150 mot 120 N·m), en LED-display i huvudet och magnetisk laddning."),
         ("Hur länge räcker batteriet i H2-X?", "Unitree uppger cirka 8 timmar stående och cirka 4 timmar vid kontinuerlig gång, med två 20 Ah-batterier (1,152 kWh) som byts under drift och magnetisk laddning av kroppen."),
         ("Vilken H2-X-konfiguration ska jag välja?", "Air för demonstrationer och användning med fjärrkontroll; EDU för att utveckla mjukvara med SDK. Händerna väljs efter uppgiften: Dex1-1-gripdon för enkla grepp, Revo 2 och Dex3-1 för grundläggande manipulation, Inspire DFQ, Inspire E2, Dex5-1 och Wuji Hand 2 för fina grepp med fem fingrar, Revo 3 U21, taktila U21T och visuellt-taktila U21V för forskning om fingerfärdighet."),
@@ -600,7 +600,7 @@ T = {
     "src": ("Officiell Unitree H2-X-sida", "Officiell Unitree H2-X-video (YouTube)"),
 },
 "no": {
-    "title": "Unitree H2-X pris: fra {air}, 15 konfigurasjoner",
+    "title": "Unitree H2-X pris: H2-X Air {air}, 15 konfigurasjoner",
     "desc": "Unitree H2-X, humanoid på 173 cm for sikkerhet og redning, opptil 8 t driftstid: 15 konfigurasjoner fra {air} (Air) til {u21v} (Revo 3 U21V) eks. mva.",
     "lead": "H2-X er Unitrees nye humanoid i full størrelse, presentert i oktober 2026 med videoen «Kung Fu Legend: Guardian»: rundt 173 cm, 65+ kg, 31 frihetsgrader, to batterier som kan byttes under drift og rundt 8 timers driftstid stående og rundt 4 ved kontinuerlig gange, for sikkerhet og redning. Hos Abra Robotics finnes den i femten konfigurasjoner, fra H2-X Air til H2-X EDU Revo 3 U21V.",
     "key": [("Høyde", "rundt 173 cm"), ("Vekt", "65+ kg"), ("Frihetsgrader", "31"), ("Driftstid", "8 t stående, 4 t gående")],
@@ -659,7 +659,7 @@ T = {
     "family_text": "Trenger du ikke den lange utholdenheten og sikkerhetsbruken, dekker H2 Air, H2 EDU, de toarmede H2-A og H2-D og H2 Plus demonstrasjoner, forskning og manipulasjon.",
     "family_link": "Alle H2-versjoner og priser",
     "faq": [
-        ("Hva koster Unitree H2-X?", "Fra {air} eks. mva. for H2-X Air. H2-X EDU med SDK koster {edu}; med hender går det fra {dex1} (Dex1-1 Plus-gripere) til {u21v} (BrainCo Revo 3 U21V). Endelig pris bekreftes i det skriftlige tilbudet."),
+        ("Hva koster Unitree H2-X?", "H2-X Air koster {air} eks. mva. H2-X EDU med SDK koster {edu}; med hender går det fra {dex1} (Dex1-1 Plus-gripere) til {u21v} (BrainCo Revo 3 U21V). Endelig pris bekreftes i det skriftlige tilbudet."),
         ("Hva er forskjellen på H2-X og H2?", "H2-X er mer kompakt (rundt 173 cm og 65+ kg mot 182 cm og rundt 70 kg for H2) og har to 20 Ah-batterier som kan byttes under drift: rundt 8 timer stående og rundt 4 ved kontinuerlig gange, mot rundt 3 timer for H2. Den har mer dreiemoment i armene (150 mot 120 N·m), en LED-skjerm i hodet og magnetisk lading."),
         ("Hvor lenge varer batteriet i H2-X?", "Unitree oppgir rundt 8 timer stående og rundt 4 timer ved kontinuerlig gange, med to 20 Ah-batterier (1,152 kWh) som kan byttes under drift, og magnetisk lading av kroppen."),
         ("Hvilken H2-X-konfigurasjon bør jeg velge?", "Air for demonstrasjoner og bruk med fjernkontroll; EDU for å utvikle programvare med SDK. Hendene velges etter oppgaven: Dex1-1-gripere for enkle grep, Revo 2 og Dex3-1 for grunnleggende manipulasjon, Inspire DFQ, Inspire E2, Dex5-1 og Wuji Hand 2 for fine grep med fem fingre, Revo 3 U21, taktile U21T og visuelt-taktile U21V for forskning på fingerferdighet."),
@@ -676,7 +676,7 @@ T = {
     "src": ("Offisiell Unitree H2-X-side", "Offisiell Unitree H2-X-video (YouTube)"),
 },
 "fi": {
-    "title": "Unitree H2-X hinta: alkaen {air}, 15 kokoonpanoa",
+    "title": "Unitree H2-X hinta: H2-X Air {air}, 15 kokoonpanoa",
     "desc": "Unitree H2-X, 173 cm humanoidi vartiointiin ja pelastukseen, jopa 8 h käyttöaika: 15 kokoonpanoa {air} (Air) – {u21v} (Revo 3 U21V), alv 0 %.",
     "lead": "H2-X on Unitreen uusi täysikokoinen humanoidi, joka esiteltiin lokakuussa 2026 videolla ”Kung Fu Legend: Guardian”: noin 173 cm, 65+ kg, 31 vapausastetta, kaksi käytön aikana vaihdettavaa akkua ja noin 8 tunnin käyttöaika paikallaan ja noin 4 jatkuvassa kävelyssä, turvallisuus- ja pelastustyöhön. Abra Roboticsilta sitä saa viitenätoista kokoonpanona, H2-X Airista H2-X EDU Revo 3 U21V -versioon.",
     "key": [("Korkeus", "noin 173 cm"), ("Paino", "65+ kg"), ("Vapausasteet", "31"), ("Käyttöaika", "8 h paikallaan, 4 h kävellen")],
@@ -735,7 +735,7 @@ T = {
     "family_text": "Jos et tarvitse pitkää kestävyyttä tai vartiointikäyttöä, H2 Air, H2 EDU, kaksikätiset H2-A ja H2-D sekä H2 Plus kattavat esittelyt, tutkimuksen ja manipuloinnin.",
     "family_link": "Kaikki H2-versiot ja hinnat",
     "faq": [
-        ("Paljonko Unitree H2-X maksaa?", "H2-X Air alkaen {air} ilman arvonlisäveroa. SDK:lla varustettu H2-X EDU maksaa {edu}; käsien kanssa hinta on {dex1} (Dex1-1 Plus -tarttujat) – {u21v} (BrainCo Revo 3 U21V). Lopullinen hinta vahvistetaan kirjallisessa tarjouksessa."),
+        ("Paljonko Unitree H2-X maksaa?", "H2-X Air maksaa {air} ilman arvonlisäveroa. SDK:lla varustettu H2-X EDU maksaa {edu}; käsien kanssa hinta on {dex1} (Dex1-1 Plus -tarttujat) – {u21v} (BrainCo Revo 3 U21V). Lopullinen hinta vahvistetaan kirjallisessa tarjouksessa."),
         ("Mikä ero on H2-X:llä ja H2:lla?", "H2-X on kompaktimpi (noin 173 cm ja 65+ kg, kun H2 on 182 cm ja noin 70 kg) ja siinä on kaksi käytön aikana vaihdettavaa 20 Ah:n akkua: noin 8 tuntia paikallaan ja noin 4 jatkuvassa kävelyssä, kun H2:lla noin 3 tuntia. Käsivarsissa on enemmän vääntöä (150 vs. 120 N·m), päässä on LED-näyttö ja lataus on magneettinen."),
         ("Kuinka kauan H2-X:n akku kestää?", "Unitree ilmoittaa noin 8 tuntia paikallaan ja noin 4 tuntia jatkuvassa kävelyssä, kun käytössä on kaksi käytön aikana vaihdettavaa 20 Ah:n akkua (1,152 kWh) ja rungon magneettinen lataus."),
         ("Mikä H2-X-kokoonpano kannattaa valita?", "Air esittelyihin ja kauko-ohjattuun käyttöön; EDU ohjelmistokehitykseen SDK:lla. Kädet valitaan tehtävän mukaan: Dex1-1-tarttujat yksinkertaisiin otteisiin, Revo 2 ja Dex3-1 perusmanipulointiin, Inspire DFQ, Inspire E2, Dex5-1 ja Wuji Hand 2 tarkkoihin viiden sormen otteisiin, Revo 3 U21, tuntoaistilliset U21T ja näkö- ja tuntoaistilliset U21V näppäryystutkimukseen."),
@@ -752,7 +752,7 @@ T = {
     "src": ("Unitreen virallinen H2-X-sivu", "Unitreen virallinen H2-X-video (YouTube)"),
 },
 "es": {
-    "title": "Unitree H2-X precio: desde {air}, 15 configuraciones",
+    "title": "Unitree H2-X precio: H2-X Air {air}, 15 configuraciones",
     "desc": "Unitree H2-X, humanoide de 173 cm para seguridad y rescate, hasta 8 h de autonomía: 15 configuraciones de {air} (Air) a {u21v} (Revo 3 U21V) sin IVA.",
     "lead": "El H2-X es el nuevo humanoide de tamaño real de Unitree, presentado en octubre de 2026 con el vídeo «Kung Fu Legend: Guardian»: unos 173 cm, 65+ kg, 31 grados de libertad, dos baterías intercambiables en caliente y unas 8 horas de autonomía en reposo y unas 4 caminando de forma continua, para seguridad y rescate. En Abra Robotics se ofrece en quince configuraciones, del H2-X Air al H2-X EDU Revo 3 U21V.",
     "key": [("Altura", "unos 173 cm"), ("Peso", "65+ kg"), ("Grados de libertad", "31"), ("Autonomía", "8 h en reposo, 4 h caminando")],
@@ -811,7 +811,7 @@ T = {
     "family_text": "Si no necesitas la autonomía larga ni el uso en seguridad, el H2 Air, el H2 EDU, las versiones de dos brazos H2-A y H2-D y el H2 Plus cubren demostraciones, investigación y manipulación.",
     "family_link": "Todas las versiones y precios del H2",
     "faq": [
-        ("¿Cuánto cuesta el Unitree H2-X?", "Desde {air} sin IVA para el H2-X Air. El H2-X EDU con el SDK cuesta {edu}; con manos va de {dex1} (pinzas Dex1-1 Plus) a {u21v} (BrainCo Revo 3 U21V). El precio final se confirma en el presupuesto por escrito."),
+        ("¿Cuánto cuesta el Unitree H2-X?", "El H2-X Air cuesta {air} sin IVA. El H2-X EDU con el SDK cuesta {edu}; con manos va de {dex1} (pinzas Dex1-1 Plus) a {u21v} (BrainCo Revo 3 U21V). El precio final se confirma en el presupuesto por escrito."),
         ("¿Qué diferencia hay entre el H2-X y el H2?", "El H2-X es más compacto (unos 173 cm y 65+ kg, frente a 182 cm y unos 70 kg del H2) y tiene dos baterías de 20 Ah intercambiables en caliente: unas 8 horas en reposo y unas 4 caminando de forma continua, frente a unas 3 horas del H2. Tiene más par en los brazos (150 frente a 120 N·m), una pantalla LED en la cabeza y carga magnética."),
         ("¿Cuánto dura la batería del H2-X?", "Unitree declara unas 8 horas en reposo y unas 4 horas caminando de forma continua, con dos baterías de 20 Ah (1,152 kWh) intercambiables en caliente y carga magnética del cuerpo."),
         ("¿Qué configuración del H2-X elegir?", "Air para demostraciones y uso con mando; EDU para desarrollar software con el SDK. Las manos se eligen según la tarea: pinzas Dex1-1 para agarres simples, Revo 2 y Dex3-1 para manipulación básica, Inspire DFQ, Inspire E2, Dex5-1 y Wuji Hand 2 para el agarre fino con cinco dedos, Revo 3 U21, U21T táctiles y U21V visotáctiles para investigación en destreza."),
@@ -828,7 +828,7 @@ T = {
     "src": ("Página oficial de Unitree H2-X", "Vídeo oficial de Unitree H2-X (YouTube)"),
 },
 "pl": {
-    "title": "Unitree H2-X cena: od {air}, 15 konfiguracji",
+    "title": "Unitree H2-X cena: H2-X Air {air}, 15 konfiguracji",
     "desc": "Unitree H2-X, humanoid 173 cm do ochrony i ratownictwa, do 8 h pracy: 15 konfiguracji od {air} (Air) do {u21v} (Revo 3 U21V) netto, bez VAT.",
     "lead": "H2-X to nowy humanoid Unitree w pełnym rozmiarze, zaprezentowany w październiku 2026 r. w filmie „Kung Fu Legend: Guardian”: ok. 173 cm, 65+ kg, 31 stopni swobody, dwa akumulatory wymieniane w trakcie pracy i ok. 8 godzin pracy w bezruchu i ok. 4 w ciągłym marszu, do ochrony i ratownictwa. W Abra Robotics jest dostępny w piętnastu konfiguracjach, od H2-X Air do H2-X EDU Revo 3 U21V.",
     "key": [("Wysokość", "ok. 173 cm"), ("Masa", "65+ kg"), ("Stopnie swobody", "31"), ("Czas pracy", "8 h w bezruchu, 4 h w marszu")],
@@ -887,7 +887,7 @@ T = {
     "family_text": "Jeśli nie potrzebujesz długiego czasu pracy ani zastosowań w ochronie, H2 Air, H2 EDU, dwuramienne H2-A i H2-D oraz H2 Plus obejmują pokazy, badania i manipulację.",
     "family_link": "Wszystkie wersje i ceny H2",
     "faq": [
-        ("Ile kosztuje Unitree H2-X?", "Od {air} netto za H2-X Air. H2-X EDU z SDK kosztuje {edu}; z dłońmi ceny wynoszą od {dex1} (chwytaki Dex1-1 Plus) do {u21v} (BrainCo Revo 3 U21V). Cena końcowa jest potwierdzana w pisemnej ofercie."),
+        ("Ile kosztuje Unitree H2-X?", "H2-X Air kosztuje {air} netto. H2-X EDU z SDK kosztuje {edu}; z dłońmi ceny wynoszą od {dex1} (chwytaki Dex1-1 Plus) do {u21v} (BrainCo Revo 3 U21V). Cena końcowa jest potwierdzana w pisemnej ofercie."),
         ("Czym różni się H2-X od H2?", "H2-X jest bardziej kompaktowy (ok. 173 cm i 65+ kg wobec 182 cm i ok. 70 kg H2) i ma dwa akumulatory 20 Ah wymieniane w trakcie pracy: ok. 8 godzin w bezruchu i ok. 4 w ciągłym marszu, wobec ok. 3 godzin H2. Ma większy moment w ramionach (150 wobec 120 N·m), wyświetlacz LED w głowie i ładowanie magnetyczne."),
         ("Jak długo działa akumulator H2-X?", "Unitree podaje ok. 8 godzin w bezruchu i ok. 4 godzin w ciągłym marszu, przy dwóch akumulatorach 20 Ah (1,152 kWh) wymienianych w trakcie pracy i magnetycznym ładowaniu korpusu."),
         ("Którą konfigurację H2-X wybrać?", "Air do pokazów i pracy z pilotem; EDU do tworzenia oprogramowania z SDK. Dłonie dobiera się do zadania: chwytaki Dex1-1 do prostych chwytów, Revo 2 i Dex3-1 do podstawowej manipulacji, Inspire DFQ, Inspire E2, Dex5-1 i Wuji Hand 2 do precyzyjnego chwytu pięcioma palcami, Revo 3 U21, dotykowe U21T i wizyjno-dotykowe U21V do badań nad zręcznością."),
@@ -904,7 +904,7 @@ T = {
     "src": ("Oficjalna strona Unitree H2-X", "Oficjalny film Unitree H2-X (YouTube)"),
 },
 "cs": {
-    "title": "Unitree H2-X cena: od {air}, 15 konfigurací",
+    "title": "Unitree H2-X cena: H2-X Air {air}, 15 konfigurací",
     "desc": "Unitree H2-X, humanoid 173 cm pro ostrahu a záchranu, až 8 h provozu: 15 konfigurací od {air} (Air) do {u21v} (Revo 3 U21V) bez DPH.",
     "lead": "H2-X je nový humanoid Unitree v plné velikosti, představený v říjnu 2026 videem „Kung Fu Legend: Guardian“: zhruba 173 cm, 65+ kg, 31 stupňů volnosti, dvě baterie vyměnitelné za provozu a zhruba 8 hodin provozu v klidu a zhruba 4 při nepřetržité chůzi, pro ostrahu a záchranu. V Abra Robotics je k dispozici v patnácti konfiguracích, od H2-X Air po H2-X EDU Revo 3 U21V.",
     "key": [("Výška", "zhruba 173 cm"), ("Hmotnost", "65+ kg"), ("Stupně volnosti", "31"), ("Výdrž", "8 h v klidu, 4 h při chůzi")],
@@ -963,7 +963,7 @@ T = {
     "family_text": "Pokud nepotřebujete dlouhou výdrž ani nasazení v ostraze, pokryjí ukázky, výzkum a manipulaci H2 Air, H2 EDU, dvouramenné H2-A a H2-D a H2 Plus.",
     "family_link": "Všechny verze a ceny H2",
     "faq": [
-        ("Kolik stojí Unitree H2-X?", "Od {air} bez DPH za H2-X Air. H2-X EDU se SDK stojí {edu}; s rukama se cena pohybuje od {dex1} (chapadla Dex1-1 Plus) do {u21v} (BrainCo Revo 3 U21V). Konečná cena se potvrzuje v písemné nabídce."),
+        ("Kolik stojí Unitree H2-X?", "H2-X Air stojí {air} bez DPH. H2-X EDU se SDK stojí {edu}; s rukama se cena pohybuje od {dex1} (chapadla Dex1-1 Plus) do {u21v} (BrainCo Revo 3 U21V). Konečná cena se potvrzuje v písemné nabídce."),
         ("Jaký je rozdíl mezi H2-X a H2?", "H2-X je kompaktnější (zhruba 173 cm a 65+ kg oproti 182 cm a zhruba 70 kg u H2) a má dvě baterie 20 Ah vyměnitelné za provozu: zhruba 8 hodin v klidu a zhruba 4 při nepřetržité chůzi oproti zhruba 3 hodinám u H2. Má větší moment v pažích (150 oproti 120 N·m), LED displej v hlavě a magnetické nabíjení."),
         ("Jak dlouho vydrží baterie H2-X?", "Unitree uvádí zhruba 8 hodin v klidu a zhruba 4 hodiny při nepřetržité chůzi, se dvěma bateriemi 20 Ah (1,152 kWh) vyměnitelnými za provozu a magnetickým nabíjením těla."),
         ("Kterou konfiguraci H2-X zvolit?", "Air pro ukázky a ovládání ovladačem; EDU pro vývoj softwaru se SDK. Ruce se volí podle úkolu: chapadla Dex1-1 pro jednoduché úchopy, Revo 2 a Dex3-1 pro základní manipulaci, Inspire DFQ, Inspire E2, Dex5-1 a Wuji Hand 2 pro jemný úchop pěti prsty, Revo 3 U21, hmatové U21T a vizuálně-hmatové U21V pro výzkum obratnosti."),

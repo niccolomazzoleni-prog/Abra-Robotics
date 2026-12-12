@@ -337,7 +337,7 @@ def lang_page(code: str) -> str:
     media = '<div class="h2x-media">' + "".join(f'<img src="../{p}" alt="{esc(t["alts"][k])}" loading="lazy">'
                                                 for k, p in GALLERY if k in ("main", "batt", "run")) + "</div>"
     cta_html = cta(d).replace('<section class="section section-cta">', '<section class="section section-cta" id="quote">', 1)
-    price_from = f'{u["from"].replace("{p}", P["air"])} {u["excl_vat"]}'
+    price_from = f'H2-X Air {P["air"]} {u["excl_vat"]}'  # mai "da X €": si nomina la versione del prezzo
     top = CONFIGS[-1]
     main = f"""<!-- HERO -->
 <section class="collection-hero">

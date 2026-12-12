@@ -89,6 +89,8 @@ def product_family(sku: str, nome: str) -> str:
 
 
 PRICE_FROM_SKUS = {"R1-D", "H2-X"}
+# SKU con piu' versioni: il prezzo mostrato e' quello della versione base, che si nomina (mai "a partire da")
+PRICE_BASE_NAME: dict[str, str] = {"H2-X": "H2-X Air"}
 
 # Ricambi su ordinazione: niente "Disponibile" ne' tempi di consegna fissi, JSON-LD BackOrder
 ON_ORDER_SKUS = {
@@ -250,8 +252,9 @@ def buy_area(price: float | None, has_price: bool, sku: str = "", listino: float
           </div>"""
     vis = fmt_eur(price)
     was, badge = discount_parts(price, listino)
-    amount = f"A partire da {vis} €" if sku in PRICE_FROM_SKUS else f"{vis} €"
-    sub = "Prezzo indicativo · IVA esclusa" if sku in PRICE_FROM_SKUS else "Prezzo chiavi in mano · IVA esclusa"
+    amount = f"{vis} €"  # mai "a partire da": con piu' versioni si nomina la versione base nel sottotitolo
+    base = PRICE_BASE_NAME.get(sku, "versione base")
+    sub = f"{base} · prezzo indicativo · IVA esclusa" if sku in PRICE_FROM_SKUS else "Prezzo chiavi in mano · IVA esclusa"
     stock = "" if on_order else '              <span class="buy-box-stock"><span class="dot"></span> Disponibile</span>\n'
     return f"""          <div class="buy-box">
             <div class="buy-box-head">
@@ -371,8 +374,9 @@ def generate_page(row: dict, manifest: dict) -> str | None:
     desc = entry.get("descrizione", "")
     metadesc = f"{title}: {desc[:120]}…" if len(desc) > 120 else f"{title}. {desc}"
     if price and pub:
-        price_txt = f"a partire da {fmt_eur(price)} €" if sku in PRICE_FROM_SKUS else f"da {fmt_eur(price)} €"
-        metadesc = f"{title} {price_txt}. {entry.get('sottotitolo', '')}"
+        price_txt = (f"{PRICE_BASE_NAME.get(sku, 'versione base')} a {fmt_eur(price)} €" if sku in PRICE_FROM_SKUS
+                     else f"prezzo {fmt_eur(price)} €")
+        metadesc = f"{title}: {price_txt}. {entry.get('sottotitolo', '')}"
 
     html = TEMPLATE
     repl = {
@@ -476,7 +480,7 @@ def regenerate_catalogo_html(rows: list[dict], manifest: dict) -> None:
           <div class="cat-body">
             <p class="cat-family">{family}</p>
             <h3><a href="prodotti/{fn}">{titolo}</a></h3>
-            <p class="cat-price">{(was + ("A partire da " if sku in PRICE_FROM_SKUS else "") + fmt_eur(price) + " €") if price else "Prezzo su richiesta"}</p>
+            <p class="cat-price">{(was + (PRICE_BASE_NAME.get(sku, "") + " " if sku in PRICE_FROM_SKUS else "") + fmt_eur(price) + " €") if price else "Prezzo su richiesta"}</p>
             <a href="prodotti/{fn}" class="btn btn-secondary btn-sm">Scheda prodotto</a>
           </div>
         </article>""")

@@ -9,8 +9,9 @@ Per ogni scheda Unitree italiana (prodotti/unitree-*.html) e inglese
   "Unitree Go2 Pro quadruped robot: price | Abra Robotics"; entro 60 caratteri se possibile
   (poi 65): prima si toglie la parte tra parentesi del nome, poi "Abra Robotics" diventa "Abra".
   Mai duplicati: chi collide passa alla forma successiva, altrimenti resta il title attuale;
-- meta description (e og) con il prezzo mostrato in pagina: "da X € IVA esclusa" /
-  "from €X excl. VAT", 120-158 caratteri;
+- meta description (e og, twitter) con il prezzo mostrato in pagina: "prezzo X € IVA esclusa" /
+  "price: €X excl. VAT", 120-158 caratteri. Mai "da X €" / "from €X" (regola di Nico): nelle schede
+  con piu' versioni (VERSIONE_PREZZO) si nomina la versione a cui si riferisce il prezzo e il title resta senza cifra;
 - breadcrumb visibile e BreadcrumbList: Home > categoria > Unitree <famiglia> > prodotto;
 - Product JSON-LD: mpn = sku e politica resi (solo i fatti di politica-resi.html).
 Cobot e AMR: solo title "prezzo/price". Idempotente.
@@ -26,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from seo_title_desc import seo_desc  # noqa: E402
-from schede_regole import NOINDEX_IT, categoria_title  # noqa: E402
+from schede_regole import NOINDEX_IT, VERSIONE_PREZZO, categoria_title  # noqa: E402
 
 SITE = "https://abrarobotics.com/"
 MAX_TITLE = 60
@@ -218,8 +219,16 @@ def strip_price_sentences(desc: str, name: str) -> str:
 DESC_IT = {"unitree-g1.html": "Tutte le versioni G1 con prezzo e consegna nel listino pubblico; assistenza in Italia."}
 
 
-def new_desc(desc: str, name: str, price: float, en: bool) -> str:
-    head = f"{name} price: from €{fmt_en(price)} excl. VAT." if en else f"{name}: prezzo da {fmt_it(price)} € IVA esclusa."
+# Schede con piu' versioni (schede_regole.VERSIONE_PREZZO): la description dice di quale versione e' il
+# prezzo, il title non porta cifre (il prezzo della versione base non e' "il prezzo" del modello).
+
+
+def new_desc(desc: str, name: str, price: float, en: bool, versione: str | None = None) -> str:
+    if versione:
+        head = (f"{name} price: {versione} at €{fmt_en(price)} excl. VAT." if en
+                else f"{name}: {versione} a {fmt_it(price)} € IVA esclusa.")
+    else:
+        head = f"{name} price: €{fmt_en(price)} excl. VAT." if en else f"{name}: prezzo {fmt_it(price)} € IVA esclusa."
     rest = strip_price_sentences(desc, name)
     text = seo_desc((head + " " + rest).strip())
     if len(text) < 120 and "Abra Robotics" not in text:
@@ -343,6 +352,8 @@ def main() -> None:
             continue
         # prezzo nel title solo per le schede presenti nel listino pubblico (prezzo verificato)
         price = page_price(s, product_of(s), en) if f.name.startswith("unitree-") and f.name.replace("-en.html", ".html") in LISTINO_SLUGS else None
+        if f.name.replace("-en.html", ".html") in VERSIONE_PREZZO:
+            price = None
         cands = unitree_titles(name, f.name, en, price) if f.name.startswith("unitree-") else [price_title(name, en)]
         plan[f] = (en, name, cands)
     # mai title duplicati: si parte dai title delle schede che non si toccano; chi collide passa
@@ -376,9 +387,12 @@ def main() -> None:
         p = page_price(s, prod, en)
         dm = re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"', s) or re.search(r'<meta[^>]*content="([^"]*)"[^>]*name="description"', s)
         if p and dm:
-            nd = new_desc(DESC_IT.get(f.name) if not en and f.name in DESC_IT else H.unescape(dm.group(1)), name, p, en)
-            if nd != H.unescape(dm.group(1)):
-                s = set_meta(set_meta(s, "description", nd), "og:description", nd)
+            nd = new_desc(DESC_IT.get(f.name) if not en and f.name in DESC_IT else H.unescape(dm.group(1)), name, p, en,
+                          VERSIONE_PREZZO.get(f.name.replace("-en.html", ".html")))
+            tw = (re.search(r'<meta[^>]*name="twitter:description"[^>]*content="([^"]*)"', s)
+                  or re.search(r'<meta[^>]*content="([^"]*)"[^>]*name="twitter:description"', s))
+            if nd != H.unescape(dm.group(1)) or (tw and H.unescape(tw.group(1)) != nd):
+                s = set_meta(set_meta(set_meta(s, "description", nd), "og:description", nd), "twitter:description", nd)
                 stats["desc"] += 1
         if f.name.startswith("unitree-"):
             b = rebuild_breadcrumb(s, rel, family_of(f.name), en, name)

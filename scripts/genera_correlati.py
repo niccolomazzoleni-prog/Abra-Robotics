@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from miniature import HEIGHT, WIDTH, thumb_src  # noqa: E402
+from schede_regole import VERSIONE_PREZZO  # noqa: E402
 PROD = ROOT / "prodotti"
 START, END = "<!-- CORRELATI -->", "<!-- /CORRELATI -->"
 MAX_LINKS = 8
@@ -104,7 +105,9 @@ def card(x: dict) -> str:
     img = thumb_src(x.get("img") or "", "../")
     media = (f'<span class="rel-media"><img src="{html.escape(img)}" alt="{name}" width="{WIDTH}" height="{HEIGHT}" '
              f'loading="lazy" decoding="async"></span>') if img else '<span class="rel-media"></span>'
-    price = f'<span class="rel-price">da {eur(x["price"])} €</span>' if x["price"] else ""
+    # mai "da X €": nelle schede con piu' versioni il prezzo porta il nome della versione base
+    ver = VERSIONE_PREZZO.get(x["slug"])
+    price = (f'<span class="rel-price">{html.escape(ver) + " " if ver else ""}{eur(x["price"])} €</span>') if x["price"] else ""
     return (f'<li><a class="rel-card" href="{x["slug"]}">{media}<span class="rel-body">'
             + (f'<span class="rel-tag">{tag}</span>' if tag else "") + f'<span class="rel-name">{name}</span>{price}</span></a></li>')
 
