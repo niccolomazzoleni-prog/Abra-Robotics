@@ -21,6 +21,13 @@ from software_testi import HS, SDK, UI
 
 NAME = "Humanoid Studio"
 LANGS = [c for c in gf.LANGS if c in HS]
+
+# Pulsanti, «Lingue» e «Domande frequenti» delle altre lingue: gli stessi testi di Fleet Control e delle schede robot
+for _c in LANGS:
+    if _c not in ("it", "en"):
+        _u = gf.lang_d(_c)["ui"]
+        for _k, _v in (("btn1", _u["btn_call"]), ("btn2", _u["btn_assess"]), ("langs_label", _u["languages"]), ("faq_h2", _u["faq"])):
+            HS[_c].setdefault(_k, _v)
 OG = "images/software/hs/hs-og.jpg"
 
 HS_EXTRA = """/* Humanoid Studio: hero con la schermata dello Studio */
