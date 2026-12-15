@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>Pagina non trovata | Abra Robotics</title>
+<link rel="icon" href="/favicon.ico"/>
+<link href="/style.css" rel="stylesheet"/>
+<script>
+// Pagine tolte il 15/12/2026 (AMR, cobot Fairino, altri marchi, articoli cobot/AMR): porta alla pagina più vicina.
+(function () {
+  var p = location.pathname.toLowerCase();
+  var lang = (p.match(/^\/(en|de|fr|es|nl|da|fi|cs|pl|sv|no)\//) || [])[1];
+  var t = null;
+  if (/\/blog\/(cobot-cosa-sono|cobot-saldatura-prezzo|palletizzazione-cobot-costi|amr-robot-vs-agv|umanoidi-vs-robotica-tradizionale)(-en)?\.html$/.test(p)) {
+    t = !lang ? "/blog.html" : lang === "en" ? "/en/index-en.html" : "/" + lang + "/";
+  } else if (/(engineai|limx-oli|limx-tron|robotera|ubtech|xsquare)/.test(p)) {
+    t = lang === "en" ? "/en/umanoidi-en.html" : "/umanoidi.html";
+  } else if (/(astrall|galileo-x|genisom|mirrorme|sevnce)/.test(p)) {
+    t = lang === "en" ? "/en/quadrupedi-en.html" : "/quadrupedi.html";
+  } else if (/(amr|cobot|fairino|rayple|rokae|yunji|catalogo-amr|catalogo-cobot)/.test(p)) {
+    t = lang === "en" ? "/en/manifattura-logistica-en.html" : "/manifattura-logistica.html";
+  } else if (/(index-zenixa|restyle-preview)\.html$/.test(p)) {
+    t = "/";
+  }
+  if (t && t !== location.pathname) location.replace(t);
+})();
+</script>
+<style>
+.nf{min-height:70vh;display:flex;align-items:center;justify-content:center;padding:120px 24px 80px;text-align:center}
+.nf h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 12px}
+.nf p{color:#555;margin:0 0 28px}
+.nf nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.nf nav a{border:1px solid #000;border-radius:999px;padding:10px 18px;color:#000;text-decoration:none}
+.nf nav a:first-child{background:#000;color:#fff}
+</style>
+</head>
+<body>
+<main class="nf">
+<div>
+<h1>Pagina non trovata</h1>
+<p>La pagina che cerchi non esiste più o è stata spostata. / This page no longer exists.</p>
+<nav>
+<a href="/">Home</a>
+<a href="/umanoidi.html">Robot umanoidi</a>
+<a href="/quadrupedi.html">Robot quadrupedi</a>
+<a href="/catalogo-unitree.html">Catalogo Unitree</a>
+<a href="/contatti.html">Contatti</a>
+<a href="/en/index-en.html">English</a>
+</nav>
+</div>
+</main>
+</body>
+</html>

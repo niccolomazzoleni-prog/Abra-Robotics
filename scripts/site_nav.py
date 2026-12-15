@@ -28,8 +28,6 @@ def render_site_nav(prefix: str = "") -> str:
         <div class="nav-item-dropdown">
           <button class="nav-dropdown-trigger" type="button">Prodotti <span class="nav-caret">▾</span></button>
           <div class="nav-dropdown-panel">
-            <a href="{p}cobot.html">Cobot</a>
-            <a href="{p}amr.html">AMR</a>
             <a href="{p}quadrupedi.html">Quadrupedi</a>
             <a href="{p}umanoidi.html">Umanoidi</a>
             <a href="{p}accessori.html">Accessori</a>
@@ -64,8 +62,6 @@ def render_site_nav(prefix: str = "") -> str:
     <div class="mobile-dropdown">
       <button class="mobile-dropdown-trigger" type="button">Prodotti <span class="nav-caret">▾</span></button>
       <div class="mobile-dropdown-panel">
-        <a href="{p}cobot.html">Cobot</a>
-        <a href="{p}amr.html">AMR</a>
         <a href="{p}quadrupedi.html">Quadrupedi</a>
         <a href="{p}umanoidi.html">Umanoidi</a>
         <a href="{p}accessori.html">Accessori</a>
@@ -107,8 +103,6 @@ def render_site_footer(prefix: str = "") -> str:
 </div>
 <div class="footer-nav">
 <span class="footer-heading">Prodotti</span>
-<a href="{p}cobot.html">Cobot</a>
-<a href="{p}amr.html">AMR</a>
 <a href="{p}quadrupedi.html">Quadrupedi</a>
 <a href="{p}umanoidi.html">Umanoidi</a>
 <a href="{p}accessori.html">Accessori</a>
