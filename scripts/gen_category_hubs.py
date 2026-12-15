@@ -1,4 +1,4 @@
-"""Rifà le pagine categoria (quadrupedi, cobot, AMR, accessori) sul modello di umanoidi.html.
+"""Rifà le pagine categoria (quadrupedi, accessori) sul modello di umanoidi.html.
 
 Struttura di ogni pagina, come Umanoidi:
   hero corto (titolo, una frase, numeri senza prezzi "da")
@@ -41,36 +41,6 @@ PAGES = {
                  claim="Quadrupede industriale per ispezioni e trasporto: circa 25 kg di carico, IP56 o IP67, oltre 5 ore di autonomia."),
             dict(id="b2", name="Unitree B2", page="b2.html", sel='[data-family="b2"]', listino=r"^B2W?-",
                  claim="Per carichi pesanti e lavoro all'aperto: oltre 40 kg in camminata, IP67, sale le scale."),
-        ]),
-    "amr.html": dict(
-        noun="Quale AMR ti serve?",
-        lead="Robot mobili autonomi per spostare tote, carrelli e pallet tra i reparti, da 200 a 1.500 kg. "
-             "Prezzi End-User, IVA esclusa.",
-        grid="filters", unit=("modello", "modelli"),
-        move_up=[],
-        families=[
-            dict(id="leggeri", name="AMR leggeri", page=None, sel='[data-family="leggeri"]',
-                 claim="AutoXing e Youibot fino a 300 kg: tote, cassette e piccoli carrelli tra postazioni vicine."),
-            dict(id="mir", name="MiR", page=None, sel='[data-family="mir"]',
-                 claim="La gamma Mobile Industrial Robots da 250 a 1.350 kg, con moduli shelf, hook e pallet e la flotta MiR Fleet."),
-            dict(id="pesanti", name="Carichi pesanti", page=None, sel='[data-family="latent"],[data-family="muletti"]',
-                 claim="AMR latenti e transpallet autonomi fino a 1.500 kg per pallet e semilavorati pesanti."),
-            dict(id="mobile-cobot", name="Manipolatori mobili", page=None, sel='[data-family="mobile-cobot"]',
-                 claim="Base AMR con cobot a bordo: il robot si sposta e carica o scarica il pezzo da solo."),
-        ]),
-    "cobot.html": dict(
-        noun="Quale cobot ti serve?",
-        lead="Cobot Fairino da 3 a 30 kg, celle di palletizzazione e pinze OnRobot e Robotiq. "
-             "Prezzi End-User, IVA esclusa.",
-        grid="blocks", unit=("modello", "modelli"),
-        move_up=[],
-        families=[
-            dict(id="cobot", name="Cobot Fairino FR", page=None, sel="#cobot",
-                 claim="Bracci a 6 assi da 3 a 30 kg, con controller. La pinza si sceglie a parte."),
-            dict(id="palletizzazione", name="Palletizzazione", page=None, sel="#palletizzazione",
-                 claim="Workstation modulari e celle chiavi in mano con cobot integrato, per il fine linea."),
-            dict(id="pinze", name="Pinze e gripper", page=None, sel="#pinze", img="images/manifattura/fairino-cobot.webp",
-                 claim="Pinze a dita e ventose OnRobot e Robotiq da montare sui cobot, scelte sul pezzo da afferrare."),
         ]),
     "accessori.html": dict(
         noun="Quale accessorio ti serve?",

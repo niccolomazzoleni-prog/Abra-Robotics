@@ -75,7 +75,7 @@ def da_catalogo(path):
 
 def riassunto():
     righe = [
-        "# Abra Robotics — robot Unitree, cobot e AMR in Italia (llms.txt)",
+        "# Abra Robotics — robot Unitree in Italia (llms.txt)",
         f"> Aggiornato: {OGGI}. Generato automaticamente dal listino pubblico.",
         "> Parte della filiera di distribuzione di Unitree Italia: vendita, configurazione, formazione e assistenza tecnica.",
         "> Sede Portogruaro (VE). P.IVA IT04800170278. Contatto: info@abrarobotics.com · WhatsApp +39 340 859 2926 · https://abrarobotics.com/",
@@ -106,11 +106,7 @@ def riassunto():
               "Mani dexterous (Dex3, Dex5, BrainCo Revo, Inspire, Linker, Wuji), pinze Dex1-1, bracci Z1 e D1, "
               "LiDAR (Livox Mid-360, Hesai XT16), batterie, caricabatterie, moduli di calcolo NVIDIA Jetson.",
               f"Prezzo di ogni accessorio nella sua scheda — {BASE}accessori.html", ""]
-    _cobot = [m["price_eur"] for m in json.loads((ROOT / "data" / "cobot-products.json").read_text(encoding="utf-8")) if m.get("price_eur")]
-    co, am = (min(_cobot), max(_cobot)), da_catalogo("amr.html")
-    righe += ["## Cobot e AMR",
-              f"- Cobot Fairino (bracci collaborativi e celle chiavi in mano): da {eur(co[0])} € — {BASE}cobot.html",
-              f"- AMR per logistica e intralogistica: da {eur(am[0])} € — {BASE}amr.html",
+    righe += ["## Progetti di automazione",
               f"- Progetti di automazione, assessment e POC: {BASE}assessment.html · {BASE}manifattura-logistica.html", ""]
     righe += ["## Certificazioni e conformità",
               "- Supporto alla marcatura CE di celle robotizzate e macchine integrate, con organismi di certificazione accreditati.",
@@ -142,7 +138,7 @@ def riassunto():
         "- Legal: Abra Robotics di Niccolò Mazzoleni",
         "- Address: Viale Trieste 105, 30026 Portogruaro (VE), Italia",
         "- Email: info@abrarobotics.com",
-        "- Role: filiera di distribuzione di Unitree Italia + integrazione robotica (cobot Fairino, AMR)",
+        "- Role: filiera di distribuzione di Unitree Italia + software e integrazione robotica",
         "",
     ]
     righe += guide()

@@ -209,8 +209,6 @@ HTML = f'''<!DOCTYPE html>
       </div>
       <div class="footer-nav">
         <span class="footer-heading">Prodotti</span>
-        <a href="manifattura-logistica.html#cobot">Cobot</a>
-        <a href="amr.html">AMR</a>
         <a href="quadrupedi.html">Quadrupedi</a>
         <a href="umanoidi.html">Umanoidi</a>
         <a href="accessori.html">Accessori</a>

@@ -21,7 +21,6 @@ STATIC_PAGES = [
     "cookie-policy.html",
     "note-legali.html",
     "condizioni-di-vendita.html",
-    "lp-amr.html",
     "lp-quadrupedi.html",
     "lp-umanoidi.html",
     "r1-d.html",
