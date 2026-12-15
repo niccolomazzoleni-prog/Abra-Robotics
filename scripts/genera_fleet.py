@@ -10,7 +10,8 @@ registrazioni della console in videos/software/fleet-console-*.mp4. Schede, sele
 la demo si apre con demo-modal.js. Le funzioni di pagina (it_chrome, lang_chrome, schede, demo) servono anche a genera_hs.py.
 Video: videos/software/abra-fleet-control.mp4 (in inglese, per tutte le lingue), poster in images/software/.
 Grafica (dic 2026): stessa pagina in tutte le lingue, hero scura con l'A2, bande scure e chiare, griglie a filo.
-Font solo Barlow (testo, SemiBold per i titoli) e Michroma (solo etichette brevi in maiuscolo).
+Caratteri del sito, come in home (Gio, 15/12/2026): Geist per testo e titoli, Geist Mono per il codice, da fonts/geist.css.
+Etichette brevi in maiuscolo spaziato, in Geist.
 Idempotente. Uso: python3 scripts/genera_fleet.py
 """
 from __future__ import annotations
@@ -38,18 +39,18 @@ HREFLANG = {"no": "nb"}
 NAME = "Abra Fleet Control"
 IT_TEMPLATE = "tecnologia/cell-simulator.html"   # nav e footer v13 delle pagine IT (humanoid-studio.html ora e' generata)
 
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Michroma&amp;display=swap" '
-         'rel="stylesheet"/>')
-PRECONNECT = '<link rel="preconnect" href="https://fonts.googleapis.com"/>\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>'
+FONTS = ('<link href="../fonts/geist.css" rel="stylesheet"/>\n'
+         '<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>')
 
 CSS_BASE = """<style id="fleet-css">
-html:root{--font:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--font);--mono:var(--font)}
+html:root{--font:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--font);--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 body{font-family:var(--font)}
+.consent-banner,.consent-banner *{font-family:var(--font)!important}   /* consent.js imposta Satoshi */
 .fc{--ink:#141a22;--muted:#5a6472;--line:#d9dee5;--navy:#0f1b2d;--dark:#090a0d;--gold:#f2c200;--grey:#f3f5f7;--soft:#b9c0ca;--hair:#262a31;
-font-family:'Barlow',-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);-webkit-font-smoothing:antialiased}
+font-family:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);-webkit-font-smoothing:antialiased}
 .fc *,.fc *::before,.fc *::after{box-sizing:border-box}
 .fc .fc-wrap{max-width:1180px;margin:0 auto;padding:0 40px}
-.fc .fc-label{font-family:'Michroma',sans-serif;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;line-height:1.7}
+.fc .fc-label{font-family:'Geist',sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.7}
 .fc p{margin:0 0 14px}
 .fc :is(p,li,td){font-weight:400}
 /* style.css forza text-transform:none !important dentro main/section: :not(#_) da' la specificita' per vincere */
@@ -71,11 +72,11 @@ section.fc-hero.fc-langhero{padding-top:113px}
 .fc .fc-langs a{color:#8a929e;text-decoration:none;padding:2px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .fc .fc-langs a:hover{color:#fff}.fc .fc-langs a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
 .fc .fc-kicker{color:var(--gold);margin:84px 0 22px}
-.fc-hero .fc .fc-h1,.fc .fc-h1{font-family:'Barlow',sans-serif;font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-.012em;margin:0 0 24px;max-width:700px;color:#fff;text-wrap:balance}
+.fc-hero .fc .fc-h1,.fc .fc-h1{font-family:'Geist',sans-serif;font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-.012em;margin:0 0 24px;max-width:700px;color:#fff;text-wrap:balance}
 .fc-hero .fc .fc-lead,.fc .fc-lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:600px;margin:0 0 30px}
 .fc-hero .fc .fc-chip,.fc .fc-chip{display:inline-block;margin:0 0 34px;padding:11px 18px 11px 16px;border-left:3px solid var(--gold);background:rgba(255,255,255,.05);font-size:16px;font-weight:500;line-height:1.4;color:#fff;max-width:600px}
 .fc .fc-btns{display:flex;flex-wrap:wrap;gap:12px}
-.fc .fc-btn{display:inline-flex;align-items:center;gap:12px;font-family:'Barlow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.09em;text-transform:uppercase;line-height:1.2;text-decoration:none;padding:15px 24px;border:1px solid transparent;border-radius:2px;transition:background .15s,border-color .15s,color .15s}
+.fc .fc-btn{display:inline-flex;align-items:center;gap:12px;font-family:'Geist',sans-serif;font-weight:600;font-size:14px;letter-spacing:.09em;text-transform:uppercase;line-height:1.2;text-decoration:none;padding:15px 24px;border:1px solid transparent;border-radius:2px;transition:background .15s,border-color .15s,color .15s}
 .fc .fc-btn::after{content:"\\2192";letter-spacing:0;font-weight:500}
 .fc .fc-btn-gold{background:var(--gold);color:#090a0d}.fc .fc-btn-gold:hover{background:#ffd52e;color:#090a0d}
 .fc .fc-btn-line{border-color:#4a5160;color:#fff;background:transparent}.fc .fc-btn-line:hover{border-color:#fff;color:#fff}
@@ -88,7 +89,7 @@ section.fc-hero.fc-langhero{padding-top:113px}
 .fc .fc-num::after{content:"";flex:1;height:1px;background:var(--line)}
 .fc .fc-dark .fc-num{color:#8a929e}.fc .fc-dark .fc-num::after{background:var(--hair)}
 .fc .fc-head{max-width:820px;margin:0 0 48px}
-.fc .fc-h2{font-family:'Barlow',sans-serif;font-weight:600;font-size:clamp(30px,3.2vw,44px);line-height:1.08;letter-spacing:-.008em;margin:0;color:inherit;text-wrap:balance}
+.fc .fc-h2{font-family:'Geist',sans-serif;font-weight:600;font-size:clamp(30px,3.2vw,44px);line-height:1.08;letter-spacing:-.008em;margin:0;color:inherit;text-wrap:balance}
 .fc .fc-dark .fc-h2{color:#fff}
 .fc .fc-intro{font-size:19px;line-height:1.55;color:#3a4350;margin:20px 0 0}
 .fc .fc-dark .fc-intro{color:var(--soft)}
@@ -108,12 +109,12 @@ section.fc-hero.fc-langhero{padding-top:113px}
 .fc .fc-steps strong{display:block;font-size:20px;font-weight:600;line-height:1.25;margin:0 0 10px}
 .fc .fc-steps p{font-size:15.5px;line-height:1.6;color:#3a4350;margin:0}
 .fc .fc-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin:88px 0 0;padding:44px 0 0;border-top:2px solid var(--navy)}
-.fc .fc-h3{font-family:'Barlow',sans-serif;font-weight:600;font-size:27px;line-height:1.15;margin:0 0 16px;color:inherit}
+.fc .fc-h3{font-family:'Geist',sans-serif;font-weight:600;font-size:27px;line-height:1.15;margin:0 0 16px;color:inherit}
 .fc .fc-split p{font-size:16.5px;color:#3a4350}
 .fc .fc-split .fc-small{font-size:14px;color:var(--muted)}
 .fc .fc-tablewrap{overflow-x:auto}
 .fc .fc-table{width:100%;border-collapse:collapse;font-size:15.5px;margin:0}
-.fc .fc-table th{font-family:'Michroma',sans-serif;font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 14px 0;border-bottom:2px solid var(--navy);white-space:nowrap;background:none}
+.fc .fc-table th{font-family:'Geist',sans-serif;font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 14px 0;border-bottom:2px solid var(--navy);white-space:nowrap;background:none}
 .fc .fc-table td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink);background:none}
 .fc .fc-table td:first-child{font-weight:600;white-space:nowrap}
 .fc .fc-table td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -123,7 +124,7 @@ section.fc-hero.fc-langhero{padding-top:113px}
 .fc .fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .fc .fc-cell{background:#fff;padding:34px 32px 38px;margin:0}
 .fc .fc-cell::before{content:"";display:block;width:10px;height:10px;background:var(--gold);margin:0 0 26px}
-.fc .fc-cell h3{font-family:'Barlow',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.fc .fc-cell h3{font-family:'Geist',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
 .fc .fc-cell p{font-size:15.5px;line-height:1.6;color:#3a4350;margin:0}
 /* prezzi */
 .fc .fc-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
@@ -136,7 +137,7 @@ section.fc-hero.fc-langhero{padding-top:113px}
 /* dove lavora */
 .fc .fc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .fc .fc-col{border-top:2px solid var(--navy);padding:24px 0 0}
-.fc .fc-col h3{font-family:'Barlow',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.fc .fc-col h3{font-family:'Geist',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
 .fc .fc-col p{font-size:16px;color:#3a4350;margin:0}
 /* robot compatibili + come si parte */
 .fc .fc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
@@ -160,7 +161,7 @@ section.fc-hero.fc-langhero{padding-top:113px}
 /* invito finale */
 .fc .fc-cta{background:var(--dark);color:#fff;padding:104px 0;border-top:1px solid var(--hair)}
 .fc .fc-cta-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end}
-.fc .fc-cta .fc-label{font-size:11px;color:var(--gold);margin:0 0 20px}
+.fc .fc-cta .fc-label{font-size:12px;color:var(--gold);margin:0 0 20px}
 .fc .fc-cta .fc-h2{font-size:clamp(32px,3.8vw,52px);line-height:1.05}
 .fc .fc-cta p{font-size:18px;color:var(--soft);margin:0 0 28px}
 @media (max-width:1100px){
@@ -187,7 +188,7 @@ section.fc-hero.fc-langhero{padding-top:101px}
 .fc .fc-top{flex-direction:column;align-items:flex-start;font-size:13px}
 .fc .fc-langs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
 .fc .fc-langs::-webkit-scrollbar{display:none}
-.fc .fc-kicker{margin:48px 0 16px;font-size:10px}
+.fc .fc-kicker{margin:48px 0 16px;font-size:11px}
 .fc .fc-lead,.fc-hero .fc .fc-lead{font-size:17.5px}
 .fc .fc-head{margin-bottom:36px}
 .fc .fc-intro{font-size:17.5px}
@@ -257,7 +258,7 @@ PS_CSS = """/* schede: console, schermate, selettore dei robot */
 .fc .ps-calc .ps-y{font-size:16px;color:var(--soft);margin:8px 0 0}
 /* codice */
 .fc .ps-code{position:relative;border:1px solid var(--hair);background:#0b0d11;margin:0}
-.fc .ps-code pre{margin:0;padding:28px 26px 26px;overflow-x:auto;font:14.5px/1.7 'Noto Sans Mono',ui-monospace,Menlo,Consolas,monospace;color:#e6e9ee;white-space:pre;background:none;border:0}
+.fc .ps-code pre{margin:0;padding:28px 26px 26px;overflow-x:auto;font:14.5px/1.7 'Geist Mono',ui-monospace,Menlo,Consolas,monospace;color:#e6e9ee;white-space:pre;background:none;border:0}
 .fc .ps-code .k{color:#8fb4ff}.fc .ps-code .s{color:#9fd8a8}.fc .ps-code .c{color:#7c8594}
 .fc .ps-copy{position:absolute;top:12px;right:12px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--hair);padding:8px 12px;cursor:pointer;border-radius:2px}
 .fc .ps-copy:hover{border-color:#8a929e}
@@ -596,6 +597,7 @@ def it_chrome(title: str, desc: str, own: str, image: str, lds: list[dict], css:
     links = tpl[tpl.index('<link href="../favicon.ico"'): tpl.index('<script type="application/ld+json">')]
     links, n_font = re.subn(r'<link href="https://fonts\.googleapis\.com/css2\?family=Geist[^>]*>', fonts, links, count=1)
     assert n_font == 1, "link ai font Geist non trovato nel modello"
+    links = re.sub(r'<link rel="preconnect" href="https://fonts\.g(?:oogleapis|static)\.com"[^>]*>\n?', "", links)   # font ospitati sul sito
     org = tpl[tpl.index('<script type="application/ld+json">'): tpl.index("</script>", tpl.index('<script type="application/ld+json">')) + 9]
     assert '"Organization"' in org, "il primo JSON-LD del modello non e' Organization"
     nav = tpl[tpl.index("<body>"): tpl.index('<div class="hero-inner">')]
@@ -660,7 +662,7 @@ def lang_chrome(code: str, title: str, desc: str, own: str, image: str, lds: lis
     assert n_pre == 2, "preload Satoshi cambiati in genera_lingue.head()"
     css_link = '<link href="../style.css" rel="stylesheet"/>'
     assert css_link in head, "link a style.css cambiato in genera_lingue.head()"
-    head = head.replace(css_link, PRECONNECT + "\n" + fonts + "\n" + css_link, 1).replace("</head>", css + "\n</head>", 1)
+    head = head.replace(css_link, fonts + "\n" + css_link, 1).replace("</head>", css + "\n</head>", 1)
     _, _, body, footer = chrome(d)
     end = '\n<script defer src="../script.js"></script>\n' + SCRIPTS.format(p="../") + "</body>\n</html>\n"
     return f"<!-- generato da scripts/{gen} -->\n" + head, body, footer + end
