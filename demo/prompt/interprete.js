@@ -33,13 +33,13 @@ export function interpreta(testo) {
 
   // processo
   const CNC = /\b(cnc|tornio|torni|fresa|fresatrice|asserviment\w*|macchina utensile|macchine utensili|lathe|centro di lavoro)\b/;
-  const PAL = /pallet|bancal|scatol|cartoni|cartone|sacchi|sacco|\bcasse\b|\bcassa\b|catasta/;
-  const DEB = /billett|grezz|pressa|pezzi tondi|pezzo tondo|\bcarico\b|\bscarico\b|\bmacchina\b/;
+  // solo parole che nominano il processo: «scatola», «cassetta» o «carico» da sole non bastano
+  // (una frase come «prendi viti da una cassetta» non deve diventare una pallettizzazione)
+  const PAL = /pallet|bancal|catasta|impil/;
   let processo = null;
   if (/pallettiz|palletiz/.test(t)) processo = "pallet";
   else if (CNC.test(t)) processo = "cnc";
   else if (PAL.test(t)) processo = "pallet";
-  else if (DEB.test(t)) processo = "cnc";
 
   const c = {}; // campi letti dal testo
   // robot

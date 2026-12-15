@@ -117,6 +117,17 @@
     '.vs-prompt textarea:focus{outline:2px solid #2bc4a8;outline-offset:1px;border-color:#2bc4a8}',
     '.vs-prompt textarea::placeholder{color:#8d8d8d}',
     '.vs-prompt .vs-btn{flex:none;min-height:44px;padding:0 16px}',
+    '.vs-prompt textarea[readonly]{cursor:default;color:#e6e6e6}',
+    '.vs-prompt textarea[readonly]:focus{outline:0;border-color:#3a3a3a}',
+    // domande contestuali (cfg.domande): scelte precise che compongono la richiesta
+    '.vs-domande{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:12px 0 0}',
+    '.vs-dom{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:14px;line-height:1.2;color:#9a9a9a}',
+    '.vs-dom select{width:100%;min-height:42px;padding:0 30px 0 12px;border-radius:12px;border:1px solid #3a3a3a;background:#000 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 6%22%3E%3Cpath d=%22M1 1l4 4 4-4%22 fill=%22none%22 stroke=%22%23b4b4b4%22 stroke-width=%221.6%22/%3E%3C/svg%3E") right 12px center/10px no-repeat;color:#fff;font:400 15px/1.2 ' + SANS + ';-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis}',
+    '.vs-dom select:hover{border-color:#8d8d8d}',
+    '.vs-dom select:focus-visible{outline:2px solid #2bc4a8;outline-offset:1px;border-color:#2bc4a8}',
+    '.vs-dom option{background:#0a0a0a;color:#fff}',
+    '.vs-altro{display:block;margin:12px 0 0;font-size:15px;line-height:1.4;color:#c4c4c4;text-decoration:underline;text-decoration-color:#4a4a4a;text-underline-offset:3px}',
+    '.vs-altro:hover{color:#fff;text-decoration-color:#fff}',
     '.vs-compatta .vs-azioni{gap:6px}',
     '.vs-compatta .vs-azioni .vs-btn{min-height:44px;padding-top:6px;padding-bottom:6px}',
     '.vs-compatta .vs-stato span{min-height:0}',
@@ -413,10 +424,11 @@
     if (cfg.passi) card.classList.add('vs-compatta');
     var cresci = function () { if (elIn) { elIn.style.height = 'auto'; elIn.style.height = Math.min(elIn.scrollHeight + 2, 132) + 'px'; } };
     if (cfg.prompt) {
-      var wrap = document.createElement('div');
+      var wrap = document.createElement('div'), sola = !!cfg.prompt.solaLettura;   // sola lettura: la frase la compongono le domande
       wrap.innerHTML = '<form class="vs-prompt"><textarea rows="3" maxlength="240" spellcheck="false" autocomplete="off"></textarea>' +
-        '<button type="submit" class="vs-btn vs-prim">Invia</button></form><p class="vs-aiuto"></p>';
+        (sola ? '' : '<button type="submit" class="vs-btn vs-prim">Invia</button>') + '</form><p class="vs-aiuto"></p>';
       elIn = wrap.querySelector('textarea');
+      elIn.readOnly = sola;
       elIn.placeholder = cfg.prompt.segnaposto || '';
       elIn.setAttribute('aria-label', cfg.prompt.etichetta || 'La tua richiesta');
       wrap.querySelector('.vs-aiuto').textContent = cfg.prompt.aiuto || '';
@@ -431,6 +443,43 @@
       wrap.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); invio(); });
       elIn.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); invio(); } });
       while (wrap.firstChild) azioni.parentNode.insertBefore(wrap.firstChild, azioni);
+    }
+    // domande contestuali: cfg.domande = { lista() → [{id, etichetta, valore, opzioni:[[valore, testo]]}], cambia(id, valore), altro:{testo, url} }
+    var elDom = null, domChiave = '';
+    if (cfg.domande) {
+      elDom = document.createElement('div');
+      elDom.className = 'vs-domande';
+      azioni.parentNode.insertBefore(elDom, azioni.nextSibling);
+      if (cfg.domande.altro) {
+        var altro = document.createElement('a');
+        altro.className = 'vs-altro'; altro.target = '_blank'; altro.rel = 'noopener';
+        altro.href = cfg.domande.altro.url; altro.textContent = cfg.domande.altro.testo;
+        altro.setAttribute('data-cta', 'whatsapp');
+        azioni.parentNode.insertBefore(altro, elDom.nextSibling);
+      }
+    }
+    function aggiornaDomande() {
+      if (!elDom) return;
+      var lista = cfg.domande.lista() || [];
+      var k = lista.map(function (d) { return d.id; }).join('|');
+      if (k !== domChiave) {   // cambio di processo: domande nuove
+        domChiave = k; elDom.textContent = '';
+        lista.forEach(function (d) {
+          var lab = document.createElement('label');
+          lab.className = 'vs-dom';
+          lab.innerHTML = '<span></span><select></select>';
+          lab.firstChild.textContent = d.etichetta;
+          var s = lab.lastChild;
+          s.setAttribute('data-id', d.id);
+          d.opzioni.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; s.appendChild(op); });
+          s.addEventListener('change', function () { try { cfg.domande.cambia(d.id, s.value); } catch (e) { /* l'app non è ancora pronta */ } setTimeout(sicuro, 60); });
+          elDom.appendChild(lab);
+        });
+      }
+      lista.forEach(function (d) {
+        var s = elDom.querySelector('select[data-id="' + d.id + '"]');
+        if (s && document.activeElement !== s && s.value !== String(d.valore)) s.value = String(d.valore);
+      });
     }
     if (cfg.passi) {
       var ol = document.createElement('ol');
@@ -561,6 +610,7 @@
       var c = cfg.citazione ? cfg.citazione() : '';
       if (c !== ultimaCit) { ultimaCit = c; elCit.hidden = !c; elCit.textContent = c ? '\u201c' + c + '\u201d' : ''; }
       aggiornaExtra();
+      aggiornaDomande();
       aggiornaBlocchi();
       if (cfg.ogni) cfg.ogni();   // es. la telecamera deve seguire sempre il robot
     }

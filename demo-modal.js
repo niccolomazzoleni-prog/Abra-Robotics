@@ -33,7 +33,7 @@
     modal.className = 'demo-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    var en = document.documentElement.lang === 'en';
+    var en = inglese();
     modal.innerHTML = '<div class="dm-box"><div class="dm-bar"><b></b>' +
       '<a target="_blank" rel="noopener">' + (en ? 'Open in a new tab' : 'Apri in una nuova scheda') + ' ↗</a>' +
       '<button type="button">' + (en ? 'Close' : 'Chiudi') + ' ✕</button></div>' +
@@ -73,10 +73,11 @@
     bar.classList.toggle('dm-ind', n <= 0);
     bar.firstChild.style.width = n > 0 ? n + '%' : '';
     bar.setAttribute('aria-valuenow', n);
-    pct.textContent = n > 0 && n < 92 ? (en() ? 'Downloading 3D models · ' : 'Scarico i modelli 3D · ') + n + '%' : (en() ? 'Preparing the scene' : 'Preparo la scena');   // l'ultimo 8% è la scena che si prepara
+    pct.textContent = n > 0 && n < 92 ? (inglese() ? 'Downloading 3D models · ' : 'Scarico i modelli 3D · ') + n + '%' : (inglese() ? 'Preparing the scene' : 'Preparo la scena');   // l'ultimo 8% è la scena che si prepara
     safety = setTimeout(function () { veil.classList.add('dm-via'); }, 45000);   // se la demo non risponde il velo non resta
   }
-  function en() { return document.documentElement.lang === 'en'; }
+  // italiano solo sulle pagine italiane; in tutte le altre lingue del sito il riquadro parla inglese
+  function inglese() { return (document.documentElement.lang || 'it').slice(0, 2) !== 'it'; }
 
   function open(href, name) {
     if (!modal) build();
