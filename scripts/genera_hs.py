@@ -5,7 +5,7 @@
 - altre lingue: <codice>/humanoid-studio.html, quando hanno i testi in software_testi.HS
 
 Testi: scripts/software_testi.py (HS, UI, SDK). Schermate dello Studio in images/software/hs/ (anonime, robot simulati).
-Struttura, CSS e funzioni di pagina da genera_fleet.py; carattere Noto Sans come lo schermo dello Studio,
+Struttura, CSS e funzioni di pagina da genera_fleet.py; caratteri del sito come in home (Geist, Geist Mono per il codice),
 etichette in tondo, colore d'accento blu (niente maiuscoletto oro: quello resta a Fleet Control).
 Schede e copia del codice: prodotti-software.js; demo: demo-modal.js. Prezzi: non pubblici, non vanno in pagina.
 
@@ -22,8 +22,6 @@ from software_testi import HS, SDK, UI
 NAME = "Humanoid Studio"
 LANGS = [c for c in gf.LANGS if c in HS]
 OG = "images/software/hs/hs-og.jpg"
-HS_FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;family=Noto+Sans+Mono:wght@400;500&amp;display=swap" '
-            'rel="stylesheet"/>')
 
 HS_EXTRA = """/* Humanoid Studio: hero con la schermata dello Studio */
 .fc .hs-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
@@ -62,25 +60,23 @@ def hs_css() -> str:
     c = gf.CSS_BASE.replace("</style>", gf.PS_CSS + HS_EXTRA + "</style>")
     reps = [
         ('<style id="fleet-css">', '<style id="hs-css">'),
-        ("'Barlow'", "'Noto Sans'"),
-        (".fc .fc-label{font-family:'Michroma',sans-serif;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;line-height:1.7}",
-         ".fc .fc-label{font-family:inherit;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.5}"),
+        (".fc .fc-label{font-family:'Geist',sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.7}",
+         ".fc .fc-label{font-family:inherit;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.5}"),
         (".fc .fc-label:not(#_),.fc .fc-btn:not(#_),.fc .fc-table th:not(#_){text-transform:uppercase!important}\n", ""),
         ("font-size:14px;letter-spacing:.09em;text-transform:uppercase;", "font-size:15px;letter-spacing:0;text-transform:none;"),
         ("--gold:#f2c200", "--gold:#2f6fe4"),
         (".fc .fc-btn-gold{background:var(--gold);color:#090a0d}.fc .fc-btn-gold:hover{background:#ffd52e;color:#090a0d}",
          ".fc .fc-btn-gold{background:var(--gold);color:#fff}.fc .fc-btn-gold:hover{background:#2559c4;color:#fff}"),
         (".fc .fc-kicker{color:var(--gold);", ".fc .fc-kicker{color:var(--soft);"),
-        (".fc .fc-kicker{margin:48px 0 16px;font-size:10px}", ".fc .fc-kicker{margin:48px 0 16px}"),
-        (".fc .fc-cta .fc-label{font-size:11px;color:var(--gold);", ".fc .fc-cta .fc-label{color:var(--soft);"),
+        (".fc .fc-kicker{margin:48px 0 16px;font-size:11px}", ".fc .fc-kicker{margin:48px 0 16px}"),
+        (".fc .fc-cta .fc-label{font-size:12px;color:var(--gold);", ".fc .fc-cta .fc-label{color:var(--soft);"),
         ("url(../HERO_IMG) no-repeat calc(50% + 430px) 50%/auto 100%", "none"),
         ("background:var(--gold);color:#090a0d;display:flex", "background:var(--gold);color:#fff;display:flex"),
-        ("'Michroma',sans-serif", "'Noto Sans',sans-serif"),
     ]
     for a, b in reps:
         assert a in c, f"CSS di genera_fleet cambiato: {a[:60]}"
         c = c.replace(a, b)
-    assert "HERO_IMG" not in c and "Michroma" not in c and "Barlow" not in c
+    assert "HERO_IMG" not in c and "Noto" not in c
     return c
 
 
@@ -226,7 +222,7 @@ def alts() -> str:
 def it_page(css: str) -> str:
     code, h = "it", HS["it"]
     crumbs = [("Home", f"{gf.SITE}/"), ("Tecnologia", f"{gf.SITE}/tecnologia.html")]
-    head, nav, footer = gf.it_chrome(h["title"], h["desc"], own(code), OG, json_ld(code, crumbs), css, HS_FONTS, alts())
+    head, nav, footer = gf.it_chrome(h["title"], h["desc"], own(code), OG, json_ld(code, crumbs), css, alts=alts())
     btns = gf.buttons([(h["btn1"], gf.CAL, True), (h["btn2"], "../index.html?percorso=poc#contatti", False)])
     crumb_html = (f'<a href="../index.html">Home</a><span>/</span><a href="../tecnologia.html">{esc(h["crumb"])}</a>'
                   f'<span>/</span><b>{NAME}</b>')
@@ -237,7 +233,7 @@ def it_page(css: str) -> str:
 def lang_page(code: str, css: str) -> str:
     h, u = HS[code], gf.lang_d(code)["ui"]
     crumbs = [("Home", f"{gf.SITE}/en/index-en.html")] if code == "en" else [(u["home"], f"{gf.SITE}/{code}/")]
-    head, body, footer = gf.lang_chrome(code, h["title"], h["desc"], own(code), OG, json_ld(code, crumbs), css, alts(), HS_FONTS, "genera_hs.py")
+    head, body, footer = gf.lang_chrome(code, h["title"], h["desc"], own(code), OG, json_ld(code, crumbs), css, alts(), gen="genera_hs.py")
     assess = "assessment-en.html" if code == "en" else "../en/assessment-en.html"
     home = "index-en.html" if code == "en" else "./"
     btns = gf.buttons([(h["btn1"], gf.CAL, True), (h["btn2"], assess, False)])

@@ -44,9 +44,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <link href="../images/favicon-32x32.png" rel="icon" type="image/png" sizes="32x32"/>
 <link href="../images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="../llms.txt" rel="alternate" type="text/plain" title="LLM site summary"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;family=Noto+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="../fonts/geist.css" rel="stylesheet"/>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <script>(function(){var t;try{t=localStorage.getItem('abra-theme')}catch(e){}if(t==='light')document.documentElement.setAttribute('data-theme','light')})();</script>
 <link rel="stylesheet" href="../assets/abra-v13.css"/>
 <script type="application/ld+json">{
@@ -73,13 +72,14 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abrarobotics.com/"}, {"@type": "ListItem", "position": 2, "name": "Tecnologia", "item": "https://abrarobotics.com/tecnologia.html"}, {"@type": "ListItem", "position": 3, "name": "Humanoid Studio", "item": "https://abrarobotics.com/tecnologia/humanoid-studio.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che cos'è Humanoid Studio?", "acceptedAnswer": {"@type": "Answer", "text": "È il software di Abra Robotics per programmare i robot umanoidi Unitree: si configura il robot, si descrive il compito, lo si prova e misura in simulazione, si addestra la policy e poi lo stesso programma passa al robot reale."}}, {"@type": "Question", "name": "Quali robot e mani supporta?", "acceptedAnswer": {"@type": "Answer", "text": "Gli umanoidi Unitree G1, G1-D, H2 e R1, con le mani Dex3-1, Dex1-1, Inspire e BrainCo. Per l'H2-X sono già disponibili il modello 3D e i sensori; il controllo completo è in arrivo."}}, {"@type": "Question", "name": "Serve saper programmare?", "acceptedAnswer": {"@type": "Answer", "text": "No. Il compito si compone a blocchi o si descrive a parole. Per chi sviluppa c'è la libreria Python, con gli stessi passi del programma a blocchi, e gli strumenti MCP."}}, {"@type": "Question", "name": "Si possono addestrare nuovi comportamenti?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Lo Studio addestra le policy con reinforcement learning in simulazione, con migliaia di robot in parallelo sulla GPU. Ogni nuova policy viene misurata e si installa solo se supera la prova."}}, {"@type": "Question", "name": "Una simulazione è affidabile?", "acceptedAnswer": {"@type": "Answer", "text": "La simulazione individua presto i limiti strutturali del robot, come carico utile, equilibrio e movimento. Non sostituisce il test reale: per questo ogni progetto prosegue con la validazione nell'ambiente del cliente."}}, {"@type": "Question", "name": "Funziona sul robot reale?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Lo Studio comunica con il robot reale attraverso il software che gira sul robot: programma, percorso o policy passano dalla simulazione al robot, con conferma di ogni comando, limiti di velocità e distanza e arresto sempre disponibile."}}, {"@type": "Question", "name": "Humanoid Studio è incluso in Abra Fleet Control?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sono due prodotti distinti, che si acquistano separatamente e si possono usare insieme."}}, {"@type": "Question", "name": "È un componente di sicurezza?", "acceptedAnswer": {"@type": "Answer", "text": "No. Humanoid Studio è software applicativo e non sostituisce le misure di sicurezza del robot e dell'impianto, che restano da valutare per ogni applicazione."}}]}</script>
 <style id="hs-css">
-html:root{--font:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--font);--mono:var(--font)}
+html:root{--font:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--font);--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 body{font-family:var(--font)}
+.consent-banner,.consent-banner *{font-family:var(--font)!important}   /* consent.js imposta Satoshi */
 .fc{--ink:#141a22;--muted:#5a6472;--line:#d9dee5;--navy:#0f1b2d;--dark:#090a0d;--gold:#2f6fe4;--grey:#f3f5f7;--soft:#b9c0ca;--hair:#262a31;
-font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);-webkit-font-smoothing:antialiased}
+font-family:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);-webkit-font-smoothing:antialiased}
 .fc *,.fc *::before,.fc *::after{box-sizing:border-box}
 .fc .fc-wrap{max-width:1180px;margin:0 auto;padding:0 40px}
-.fc .fc-label{font-family:inherit;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.5}
+.fc .fc-label{font-family:inherit;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.5}
 .fc p{margin:0 0 14px}
 .fc :is(p,li,td){font-weight:400}
 /* style.css forza text-transform:none !important dentro main/section: :not(#_) da' la specificita' per vincere */
@@ -100,11 +100,11 @@ section.fc-hero.fc-langhero{padding-top:113px}
 .fc .fc-langs a{color:#8a929e;text-decoration:none;padding:2px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .fc .fc-langs a:hover{color:#fff}.fc .fc-langs a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
 .fc .fc-kicker{color:var(--soft);margin:84px 0 22px}
-.fc-hero .fc .fc-h1,.fc .fc-h1{font-family:'Noto Sans',sans-serif;font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-.012em;margin:0 0 24px;max-width:700px;color:#fff;text-wrap:balance}
+.fc-hero .fc .fc-h1,.fc .fc-h1{font-family:'Geist',sans-serif;font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-.012em;margin:0 0 24px;max-width:700px;color:#fff;text-wrap:balance}
 .fc-hero .fc .fc-lead,.fc .fc-lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:600px;margin:0 0 30px}
 .fc-hero .fc .fc-chip,.fc .fc-chip{display:inline-block;margin:0 0 34px;padding:11px 18px 11px 16px;border-left:3px solid var(--gold);background:rgba(255,255,255,.05);font-size:16px;font-weight:500;line-height:1.4;color:#fff;max-width:600px}
 .fc .fc-btns{display:flex;flex-wrap:wrap;gap:12px}
-.fc .fc-btn{display:inline-flex;align-items:center;gap:12px;font-family:'Noto Sans',sans-serif;font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;line-height:1.2;text-decoration:none;padding:15px 24px;border:1px solid transparent;border-radius:2px;transition:background .15s,border-color .15s,color .15s}
+.fc .fc-btn{display:inline-flex;align-items:center;gap:12px;font-family:'Geist',sans-serif;font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;line-height:1.2;text-decoration:none;padding:15px 24px;border:1px solid transparent;border-radius:2px;transition:background .15s,border-color .15s,color .15s}
 .fc .fc-btn::after{content:"\2192";letter-spacing:0;font-weight:500}
 .fc .fc-btn-gold{background:var(--gold);color:#fff}.fc .fc-btn-gold:hover{background:#2559c4;color:#fff}
 .fc .fc-btn-line{border-color:#4a5160;color:#fff;background:transparent}.fc .fc-btn-line:hover{border-color:#fff;color:#fff}
@@ -117,7 +117,7 @@ section.fc-hero.fc-langhero{padding-top:113px}
 .fc .fc-num::after{content:"";flex:1;height:1px;background:var(--line)}
 .fc .fc-dark .fc-num{color:#8a929e}.fc .fc-dark .fc-num::after{background:var(--hair)}
 .fc .fc-head{max-width:820px;margin:0 0 48px}
-.fc .fc-h2{font-family:'Noto Sans',sans-serif;font-weight:600;font-size:clamp(30px,3.2vw,44px);line-height:1.08;letter-spacing:-.008em;margin:0;color:inherit;text-wrap:balance}
+.fc .fc-h2{font-family:'Geist',sans-serif;font-weight:600;font-size:clamp(30px,3.2vw,44px);line-height:1.08;letter-spacing:-.008em;margin:0;color:inherit;text-wrap:balance}
 .fc .fc-dark .fc-h2{color:#fff}
 .fc .fc-intro{font-size:19px;line-height:1.55;color:#3a4350;margin:20px 0 0}
 .fc .fc-dark .fc-intro{color:var(--soft)}
@@ -137,12 +137,12 @@ section.fc-hero.fc-langhero{padding-top:113px}
 .fc .fc-steps strong{display:block;font-size:20px;font-weight:600;line-height:1.25;margin:0 0 10px}
 .fc .fc-steps p{font-size:15.5px;line-height:1.6;color:#3a4350;margin:0}
 .fc .fc-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin:88px 0 0;padding:44px 0 0;border-top:2px solid var(--navy)}
-.fc .fc-h3{font-family:'Noto Sans',sans-serif;font-weight:600;font-size:27px;line-height:1.15;margin:0 0 16px;color:inherit}
+.fc .fc-h3{font-family:'Geist',sans-serif;font-weight:600;font-size:27px;line-height:1.15;margin:0 0 16px;color:inherit}
 .fc .fc-split p{font-size:16.5px;color:#3a4350}
 .fc .fc-split .fc-small{font-size:14px;color:var(--muted)}
 .fc .fc-tablewrap{overflow-x:auto}
 .fc .fc-table{width:100%;border-collapse:collapse;font-size:15.5px;margin:0}
-.fc .fc-table th{font-family:'Noto Sans',sans-serif;font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 14px 0;border-bottom:2px solid var(--navy);white-space:nowrap;background:none}
+.fc .fc-table th{font-family:'Geist',sans-serif;font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 14px 0;border-bottom:2px solid var(--navy);white-space:nowrap;background:none}
 .fc .fc-table td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink);background:none}
 .fc .fc-table td:first-child{font-weight:600;white-space:nowrap}
 .fc .fc-table td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -152,7 +152,7 @@ section.fc-hero.fc-langhero{padding-top:113px}
 .fc .fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .fc .fc-cell{background:#fff;padding:34px 32px 38px;margin:0}
 .fc .fc-cell::before{content:"";display:block;width:10px;height:10px;background:var(--gold);margin:0 0 26px}
-.fc .fc-cell h3{font-family:'Noto Sans',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.fc .fc-cell h3{font-family:'Geist',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
 .fc .fc-cell p{font-size:15.5px;line-height:1.6;color:#3a4350;margin:0}
 /* prezzi */
 .fc .fc-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
@@ -165,7 +165,7 @@ section.fc-hero.fc-langhero{padding-top:113px}
 /* dove lavora */
 .fc .fc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .fc .fc-col{border-top:2px solid var(--navy);padding:24px 0 0}
-.fc .fc-col h3{font-family:'Noto Sans',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.fc .fc-col h3{font-family:'Geist',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
 .fc .fc-col p{font-size:16px;color:#3a4350;margin:0}
 /* robot compatibili + come si parte */
 .fc .fc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
@@ -283,7 +283,7 @@ section.fc-hero.fc-langhero{padding-top:101px}
 .fc .ps-calc .ps-y{font-size:16px;color:var(--soft);margin:8px 0 0}
 /* codice */
 .fc .ps-code{position:relative;border:1px solid var(--hair);background:#0b0d11;margin:0}
-.fc .ps-code pre{margin:0;padding:28px 26px 26px;overflow-x:auto;font:14.5px/1.7 'Noto Sans Mono',ui-monospace,Menlo,Consolas,monospace;color:#e6e9ee;white-space:pre;background:none;border:0}
+.fc .ps-code pre{margin:0;padding:28px 26px 26px;overflow-x:auto;font:14.5px/1.7 'Geist Mono',ui-monospace,Menlo,Consolas,monospace;color:#e6e9ee;white-space:pre;background:none;border:0}
 .fc .ps-code .k{color:#8fb4ff}.fc .ps-code .s{color:#9fd8a8}.fc .ps-code .c{color:#7c8594}
 .fc .ps-copy{position:absolute;top:12px;right:12px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--hair);padding:8px 12px;cursor:pointer;border-radius:2px}
 .fc .ps-copy:hover{border-color:#8a929e}
