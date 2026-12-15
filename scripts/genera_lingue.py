@@ -393,6 +393,12 @@ def main() -> None:
         for k in FAMILY_KEYS:
             (out / f"unitree-{k}.html").write_text(localize_chrome(family_page(d, k, data[k], all_langs), d["code"]), encoding="utf-8")
         print(f"{d['code']}: 1 pagina paese + {len(FAMILY_KEYS)} pagine modello")
+    # riquadro «guarda anche l'AS2» sotto la hero delle pagine Go2 (scripts/hub_as2_box.py)
+    import hub_as2_box
+    hub_as2_box.main()
+    # sezione «Guide e articoli» prima delle FAQ (scripts/hub_guide.py)
+    import hub_guide
+    hub_guide.main()
     if bad:
         sys.exit(1)
 
