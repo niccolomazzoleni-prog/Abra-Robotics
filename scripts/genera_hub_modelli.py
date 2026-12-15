@@ -794,6 +794,10 @@ def main() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "genera_video.py")], check=False)
     # blocco «in breve» sotto la hero degli hub IT (scripts/hub_in_breve.py)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "hub_in_breve.py")], check=True)
+    # riquadro «guarda anche l'AS2» sotto la hero delle pagine Go2 (scripts/hub_as2_box.py)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "hub_as2_box.py")], check=True)
+    # sezione «Guide e articoli» prima delle FAQ (scripts/hub_guide.py)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "hub_guide.py")], check=True)
 
 
 if __name__ == "__main__":
