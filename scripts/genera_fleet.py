@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Pagina Abra Fleet Control (software di gestione flotta per quadrupedi Unitree) in tutte le lingue del sito.
 
-- IT: tecnologia/fleet-control.html   (nav e footer v13 da tecnologia/humanoid-studio.html)
+- IT: tecnologia/fleet-control.html   (nav e footer v13 da tecnologia/cell-simulator.html)
 - EN: en/fleet-control-en.html        (nav e footer inglesi di genera_lingue.py)
 - DE FR ES NL PL CS SV DA NO FI: <codice>/fleet-control.html (nav e footer di genera_lingue.py)
 Testi e prezzi: scripts/fleet_testi.py (prezzi: EXTRA-FLEET-12M del listino Brain, scale personalizzate da 2.400 €).
+Console, moduli, demo e calcolo del canone (dic 2026): scripts/software_testi.py (FX); immagini in images/software/fleet/,
+registrazioni della console in videos/software/fleet-console-*.mp4. Schede, selettore e calcolo: prodotti-software.js;
+la demo si apre con demo-modal.js. Le funzioni di pagina (it_chrome, lang_chrome, schede, demo) servono anche a genera_hs.py.
 Video: videos/software/abra-fleet-control.mp4 (in inglese, per tutte le lingue), poster in images/software/.
 Grafica (dic 2026): stessa pagina in tutte le lingue, hero scura con l'A2, bande scure e chiare, griglie a filo.
 Font solo Barlow (testo, SemiBold per i titoli) e Michroma (solo etichette brevi in maiuscolo).
@@ -22,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fleet_testi import LANGS, NORM, PRICES, PT, STAIRS, T  # noqa: E402
+from software_testi import FX, UI  # noqa: E402
 from genera_hub_modelli import CAL, SITE  # noqa: E402
 from genera_lingue import chrome, head as lang_head, money  # noqa: E402
 
@@ -32,12 +36,13 @@ UPLOAD = "2026-12-02T12:00:00+01:00"
 DURATION = "PT2M27S"
 HREFLANG = {"no": "nb"}
 NAME = "Abra Fleet Control"
+IT_TEMPLATE = "tecnologia/cell-simulator.html"   # nav e footer v13 delle pagine IT (humanoid-studio.html ora e' generata)
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Michroma&amp;display=swap" '
          'rel="stylesheet"/>')
 PRECONNECT = '<link rel="preconnect" href="https://fonts.googleapis.com"/>\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>'
 
-FLEET_CSS = """<style id="fleet-css">
+CSS_BASE = """<style id="fleet-css">
 html:root{--font:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--font);--mono:var(--font)}
 body{font-family:var(--font)}
 .fc{--ink:#141a22;--muted:#5a6472;--line:#d9dee5;--navy:#0f1b2d;--dark:#090a0d;--gold:#f2c200;--grey:#f3f5f7;--soft:#b9c0ca;--hair:#262a31;
@@ -197,7 +202,79 @@ section.fc-hero.fc-langhero{padding-top:101px}
 .fc .fc-btns{flex-direction:column;align-items:stretch}
 .fc .fc-btn{justify-content:center}
 }
-</style>""".replace("HERO_IMG", HERO_IMG)
+</style>"""
+
+# Componenti interattivi (schede, selettore dei robot, demo, calcolo del canone, codice): JS in prodotti-software.js
+PS_CSS = """/* schede: console, schermate, selettore dei robot */
+.fc .ps-tablist{display:flex;gap:0 4px;border-bottom:1px solid var(--line);margin:0 0 32px;overflow-x:auto;scrollbar-width:none}
+.fc .ps-tablist::-webkit-scrollbar{display:none}
+.fc .ps-tab{flex:none;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin:0 0 -1px;padding:12px 16px 14px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;color:var(--muted);cursor:pointer;text-align:left;letter-spacing:0;text-transform:none}
+.fc .ps-tab:hover{color:var(--ink)}
+.fc .ps-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.fc .ps-tab:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.fc .ps-tab small{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.fc .ps-panel{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:44px;align-items:start}
+.fc .ps-panel[hidden]{display:none}
+.fc .ps-media{margin:0;border:1px solid var(--line);background:#0b0d11;overflow:hidden;aspect-ratio:var(--ps-ar,16/10)}
+.fc .ps-media img,.fc .ps-media video{display:block;width:100%;height:100%;object-fit:contain}
+.fc .ps-cap h3{font-family:inherit;font-size:22px;font-weight:600;line-height:1.25;margin:4px 0 12px;color:inherit}
+.fc .ps-cap p{font-size:16px;line-height:1.6;color:#3a4350;margin:0 0 16px}
+.fc .ps-more{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding:0 0 2px}
+.fc .ps-more::after{content:"\\2192"}
+.fc .ps-more:hover{border-color:var(--ink)}
+.fc .ps-soon{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--ink);background:var(--grey);border:1px solid var(--line);padding:2px 8px;margin:0 0 0 10px;vertical-align:3px}
+.fc .fc-dark .ps-tablist{border-color:var(--hair)}
+.fc .fc-dark .ps-tab{color:#8a929e}.fc .fc-dark .ps-tab:hover,.fc .fc-dark .ps-tab[aria-selected="true"]{color:#fff}
+.fc .fc-dark .ps-media{border-color:var(--hair)}
+.fc .fc-dark .ps-cap p{color:var(--soft)}
+.fc .ps-side{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:48px;align-items:start}
+.fc .ps-side .ps-tablist{flex-direction:column;border-bottom:0;border-left:1px solid var(--line);margin:0;overflow:visible;gap:0}
+.fc .ps-side .ps-tab{border-bottom:0;border-left:2px solid transparent;margin:0 0 0 -1px;padding:14px 18px}
+.fc .ps-side .ps-tab[aria-selected="true"]{border-left-color:var(--gold);background:var(--grey)}
+.fc .ps-side .ps-panel{grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:40px}
+.fc .ps-side .ps-media{background:#fff}
+.fc .ps-stack .ps-panel{grid-template-columns:1fr;gap:24px}
+.fc .ps-stack .ps-media{background:#eef0f3}
+.fc .ps-note{font-size:14px;line-height:1.55;color:var(--muted);margin:22px 0 0}
+.fc .fc-dark .ps-note{color:#8a929e}
+/* demo nel browser */
+.fc .ps-demo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.fc .ps-shot{position:relative;display:block;border:1px solid var(--hair);overflow:hidden;background:#000}
+.fc .ps-shot img{display:block;width:100%;height:auto;transition:transform .4s ease,opacity .2s}
+.fc .ps-shot:hover img{transform:scale(1.02);opacity:.88}
+.fc .ps-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--gold);color:#090a0d;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.fc .ps-play svg{width:28px;height:28px;margin-left:4px}
+.fc .ps-demo .fc-h2{margin:0 0 18px}
+.fc .ps-demo .fc-intro{margin:0 0 28px}
+/* calcolo del canone */
+.fc .ps-calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center;margin:40px 0 0;padding:32px 0 0;border-top:1px solid var(--hair)}
+.fc .ps-calc h3{font-family:inherit;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 14px;color:#fff}
+.fc .ps-calc label{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin:0 0 10px}
+.fc .ps-calc label b{color:#fff;font-weight:600;font-size:18px}
+.fc .ps-calc input[type=range]{width:100%;margin:0;accent-color:var(--gold);cursor:pointer}
+.fc .ps-calc output{display:block;font-size:clamp(26px,2.6vw,36px);font-weight:600;line-height:1.15;color:#fff}
+.fc .ps-calc output span{color:var(--gold)}
+.fc .ps-calc .ps-y{font-size:16px;color:var(--soft);margin:8px 0 0}
+/* codice */
+.fc .ps-code{position:relative;border:1px solid var(--hair);background:#0b0d11;margin:0}
+.fc .ps-code pre{margin:0;padding:28px 26px 26px;overflow-x:auto;font:14.5px/1.7 'Noto Sans Mono',ui-monospace,Menlo,Consolas,monospace;color:#e6e9ee;white-space:pre;background:none;border:0}
+.fc .ps-code .k{color:#8fb4ff}.fc .ps-code .s{color:#9fd8a8}.fc .ps-code .c{color:#7c8594}
+.fc .ps-copy{position:absolute;top:12px;right:12px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--hair);padding:8px 12px;cursor:pointer;border-radius:2px}
+.fc .ps-copy:hover{border-color:#8a929e}
+@media (max-width:1100px){
+.fc .ps-panel,.fc .ps-side .ps-panel{grid-template-columns:1fr;gap:24px}
+.fc .ps-side{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:32px}
+}
+@media (max-width:860px){
+.fc .ps-side{grid-template-columns:1fr;gap:20px}
+.fc .ps-side .ps-tablist{flex-direction:row;border-left:0;border-bottom:1px solid var(--line);overflow-x:auto}
+.fc .ps-side .ps-tab{border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px}
+.fc .ps-side .ps-tab[aria-selected="true"]{border-bottom-color:var(--gold);background:none}
+.fc .ps-demo,.fc .ps-calc{grid-template-columns:1fr;gap:28px}
+}
+"""
+FLEET_CSS = CSS_BASE.replace("</style>", PS_CSS + "</style>").replace("HERO_IMG", HERO_IMG)
+SCRIPTS = '<script defer src="{p}prodotti-software.js"></script>\n<script defer src="{p}demo-modal.js"></script>\n'
 
 
 def esc(s: str) -> str:
@@ -268,16 +345,76 @@ def names() -> dict[str, str]:
     return out
 
 
-def alternates() -> str:
-    rows = [(HREFLANG.get(c, c), f"{SITE}/{page_path(c)}") for c in LANGS] + [("x-default", f"{SITE}/{page_path('it')}")]
+def alternates(pp=page_path, langs=LANGS) -> str:
+    rows = [(HREFLANG.get(c, c), f"{SITE}/{pp(c)}") for c in langs] + [("x-default", f"{SITE}/{pp('it')}")]
     return "\n".join(f'<link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in rows)
 
 
-def lang_bar(code: str, label: str) -> str:
-    n, own = names(), page_path(code)
-    items = "".join(f'<a href="{rel(own, page_path(c))}" hreflang="{HREFLANG.get(c, c)}"{" aria-current=\"page\"" if c == code else ""}>{esc(n[c])}</a>'
-                    for c in LANGS)
+def lang_bar(code: str, label: str, pp=page_path, langs=LANGS) -> str:
+    n, own = names(), pp(code)
+    items = "".join(f'<a href="{rel(own, pp(c))}" hreflang="{HREFLANG.get(c, c)}"{" aria-current=\"page\"" if c == code else ""}>{esc(n[c])}</a>'
+                    for c in langs)
     return f'<nav class="fc-langs" aria-label="{esc(label)}">{items}</nav>'
+
+
+# ---------- componenti interattivi (anche per genera_hs.py) ----------
+
+def robot_url(code: str, key: str) -> str | None:
+    """Pagina del robot (dalla radice del sito) nella lingua della pagina; None se in quella lingua non c'e'."""
+    if code == "it":
+        return {"b2w": "prodotti/unitree-b2w.html", "h2-x": "prodotti/unitree-h2-x.html", "acc": "accessori.html"}.get(key, f"{key}.html")
+    if code == "en":
+        return {"b2w": "prodotti/unitree-b2w-en.html", "h2-x": None, "acc": "en/accessori-en.html"}.get(key, f"en/{key}-en.html")
+    return {"b2w": f"{code}/unitree-b2.html", "acc": "en/accessori-en.html"}.get(key, f"{code}/unitree-{key}.html")
+
+
+def img_tag(src: str, alt: str, w: int, h: int, lazy: bool = True) -> str:
+    lz = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+    return f'<img src="{src}" alt="{esc(alt)}" width="{w}" height="{h}"{lz} decoding="async"/>'
+
+
+def vid_tag(src: str, poster: str, label: str, w: int = 1280, h: int = 720) -> str:
+    """Video muto in loop: prodotti-software.js lo carica e lo avvia solo quando la scheda e' aperta e visibile."""
+    return (f'<video muted loop playsinline preload="none" poster="{poster}" data-src="{src}" width="{w}" height="{h}" '
+            f'aria-label="{esc(label)}"></video>')
+
+
+def tabs_html(uid: str, label: str, items: list[dict], kind: str = "top", ar: str = "16/10") -> str:
+    """Schede accessibili. items: dict(tab, sub, media, h3, p, more=(href, testo), soon).
+    kind: top (schede sopra, immagine e testo affiancati), side (elenco a lato), stack (elenco a lato, immagine sopra il testo)."""
+    tl, ps = [], []
+    for i, it in enumerate(items):
+        tid, pid, on = f"{uid}-t{i}", f"{uid}-p{i}", i == 0
+        sub = f"<small>{esc(it['sub'])}</small>" if it.get("sub") else ""
+        sel = 'aria-selected="true"' if on else 'aria-selected="false" tabindex="-1"'
+        tl.append(f'<button type="button" class="ps-tab" role="tab" id="{tid}" aria-controls="{pid}" {sel}>{esc(it["tab"])}{sub}</button>')
+        soon = f'<span class="ps-soon">{esc(it["soon"])}</span>' if it.get("soon") else ""
+        more = f'<a class="ps-more" href="{it["more"][0]}">{esc(it["more"][1])}</a>' if it.get("more") else ""
+        h3 = f"<h3>{esc(it['h3'])}{soon}</h3>" if it.get("h3") else ""
+        ps.append(f'<div class="ps-panel" role="tabpanel" id="{pid}" aria-labelledby="{tid}"{"" if on else " hidden"}>'
+                  f'<figure class="ps-media">{it["media"]}</figure><div class="ps-cap">{h3}<p>{esc(it["p"])}</p>{more}</div></div>')
+    cls = {"top": "ps-tabs", "side": "ps-tabs ps-side", "stack": "ps-tabs ps-side ps-stack"}[kind]
+    return (f'<div class="{cls}" data-ps-tabs style="--ps-ar:{ar}"><div class="ps-tablist" role="tablist" aria-label="{esc(label)}">{"".join(tl)}</div>'
+            f'<div class="ps-panels">{"".join(ps)}</div></div>')
+
+
+PLAY = '<span class="ps-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>'
+
+
+def demo_html(n: int, h2: str, p: str, btn: str, title: str, href: str, poster: str, pw: int, ph: int, note: str = "") -> str:
+    """Demo nel browser: il clic apre la dashboard in un riquadro (demo-modal.js); su schermi stretti apre la pagina della demo."""
+    a = lambda inner, cls: f'<a class="{cls}" href="{href}" data-demo="{esc(title)}" target="_blank" rel="noopener">{inner}</a>'  # noqa: E731
+    nt = f'<p class="ps-note">{esc(note)}</p>' if note else ""
+    return (f'<div class="fc-num fc-label" aria-hidden="true">{n:02d}</div><div class="ps-demo">'
+            + a(img_tag(poster, title, pw, ph) + PLAY, "ps-shot")
+            + f'<div><h2 class="fc-h2">{esc(h2)}</h2><p class="fc-intro">{esc(p)}</p><div class="fc-btns">'
+            + a(esc(btn), "fc-btn fc-btn-gold") + f"</div>{nt}</div></div>")
+
+
+def steps_html(items: list[tuple[str, str]]) -> str:
+    k = len(items)
+    return '<ol class="fc-steps">' + "".join(f'<li><span class="fc-label">{i:02d} / {k:02d}</span><strong>{esc(a)}</strong><p>{esc(b)}</p></li>'
+                                             for i, (a, b) in enumerate(items, 1)) + "</ol>"
 
 
 # ---------- blocchi comuni (uguali in tutte le lingue) ----------
@@ -359,21 +496,69 @@ def cta_html(code: str, btns: str, anchor: str = "") -> str:
             f'<div><p>{esc(t["cta_p"])}</p>{btns}</div></div></section>\n')
 
 
+CONSOLE_MEDIA = [("video", "slam"), ("video", "vista-3d"), ("video", "missione"), ("img", "sensori"), ("img", "comandi"), ("img", "diagnosi")]
+MODULES = [("go2", "fleet-modulo-go2-braccio"), ("as2", "fleet-modulo-as2-lidar"), ("a2", "fleet-modulo-a2-trasporto"),
+           ("b2", "fleet-modulo-b2-termocamera"), ("b2w", "fleet-modulo-b2w-braccio")]
+
+
+def console_html(code: str) -> str:
+    """La console reale: tre registrazioni (mappa, vista 3D, missioni) e tre schermate (sensori, comandi, diagnosi)."""
+    x, pre = FX[code], rel(page_path(code), "x")[:-1]
+    items = []
+    for (kind, name), (tab, h3, p) in zip(CONSOLE_MEDIA, x["console"]):
+        if kind == "video":
+            media = vid_tag(f"{pre}videos/software/fleet-console-{name}.mp4", f"{pre}images/software/fleet/fleet-console-{name}.webp", f"{NAME}: {h3}")
+        else:
+            media = img_tag(f"{pre}images/software/fleet/fleet-{name}.webp", f"{NAME}: {h3}", 1600, 956)
+        items.append(dict(tab=tab, h3=h3, p=p, media=media))
+    return tabs_html("console", x["console_h2"], items, "top", "1600/956") + f'<p class="ps-note">{esc(x["console_note"])}</p>'
+
+
+def modules_html(code: str) -> str:
+    """Selettore robot e moduli: render del digital twin e link alla pagina del robot nella stessa lingua."""
+    x, own, pre = FX[code], page_path(code), rel(page_path(code), "x")[:-1]
+    items = []
+    for (key, img), (name, sub, p) in zip(MODULES, x["modules"]):
+        h3 = f"Unitree {name} {sub}"
+        url = robot_url(code, key)
+        items.append(dict(tab=name, sub=sub, h3=h3, p=p, media=img_tag(f"{pre}images/software/fleet/{img}.webp", h3, 900, 810),
+                          more=(rel(own, url), UI[code]["robot_link"]) if url else None))
+    return tabs_html("moduli", x["modules_h2"], items, "side", "900/810") + f'<p class="ps-note">{esc(x["modules_note"])}</p>'
+
+
+def calc_html(code: str) -> str:
+    """Calcolo del canone: N robot x prezzo al mese, con il formato dei prezzi della lingua (prefisso, separatore, suffisso)."""
+    x, sample = FX[code], fmt(code, 1111)
+    m = re.search(r"1(\D?)111", sample)
+    pre, sep, post = sample[: m.start()], m.group(1), sample[m.end():]
+    return (f'<div class="ps-calc" data-ps-calc="{PRICES["fleet_m"]}" data-pre="{esc(pre)}" data-sep="{esc(sep)}" data-post="{esc(post)}">'
+            f'<div><h3>{esc(x["calc_h"])}</h3><label for="ps-n">{esc(x["calc_l"])} <b data-n>1</b></label>'
+            f'<input id="ps-n" type="range" min="1" max="20" step="1" value="1"/></div>'
+            f'<div><output for="ps-n"><span data-m>{esc(fmt(code, PRICES["fleet_m"]))}</span> {esc(x["calc_m"])}</output>'
+            f'<p class="ps-y"><span data-y>{esc(fmt(code, PRICES["fleet_y"]))}</span> {esc(x["calc_y"])}</p></div></div>')
+
+
 def sections(code: str, btns: str, faq_h2: str, ids: dict[str, str], related: str = "", faq_last: bool = True) -> str:
     """Corpo della pagina, uguale in tutte le lingue; cambiano solo ancore, link correlati e posizione delle domande."""
-    t, p = T[code], pt(code)
+    t, p, x, u = T[code], pt(code), FX[code], UI[code]
+    pre = rel(page_path(code), "x")[:-1]
     two = (f'<section class="fc-band fc-grey"><div class="fc-wrap fc-two">'
-           f'<div>{sec_head(6, t["models_h2"])}<p class="fc-text">{esc(t["models"])}</p></div>'
-           f'<div>{sec_head(7, t["start_h2"])}<p class="fc-text">{esc(t["start"])}</p>{related}</div></div></section>\n')
+           f'<div>{sec_head(9, t["start_h2"])}<p class="fc-text">{esc(t["start"])}</p></div>'
+           f'<div>{sec_head(10, x["combo_h2"])}<p class="fc-text">{esc(x["combo_p"])}</p>{related}</div></div></section>\n')
     norm = '<div class="fc-box">' + "".join(f"<p>{esc(x)}</p>" for x in NORM[code][1:4]) + "</div>"
+    demo = demo_html(4, x["demo_h2"], x["demo_p"], x["demo_btn"], x["demo_title"], f"{pre}demo/cane/?vista=semplice",
+                     f"{pre}demo/cane/copertina.jpg", 1600, 900, u["demo_note"])
     out = (band(sec_head(1, t["video_h2"]) + video_html(code), "dark", "video", "fc-first")
-           + band(sec_head(2, t["stairs_h2"], t["stairs_lead"]) + twin_html(code), "", "digital-twin")
+           + band(sec_head(2, x["console_h2"], x["console_intro"]) + console_html(code), "", "console")
            + band(sec_head(3, t["what_h2"]) + grid_html(t["what"]), "grey", ids["what"])
-           + band(sec_head(4, p["price_h2"]) + prices_html(code), "dark", ids["price"])
-           + band(sec_head(5, t["where_h2"]) + cols_html(t["where"]))
+           + band(demo, "dark", "demo")
+           + band(sec_head(5, x["modules_h2"], t["models"]) + modules_html(code), "", "robot")
+           + band(sec_head(6, t["stairs_h2"], t["stairs_lead"]) + twin_html(code), "grey", "digital-twin")
+           + band(sec_head(7, p["price_h2"]) + prices_html(code) + calc_html(code), "dark", ids["price"])
+           + band(sec_head(8, t["where_h2"]) + cols_html(t["where"]))
            + two
-           + band(sec_head(8, NORM[code][0]) + norm, "", ids["norm"]))
-    faq = band(sec_head(9, faq_h2) + faq_html(code), "" if faq_last else "grey", ids.get("faq", ""))
+           + band(sec_head(11, NORM[code][0]) + norm, "", ids["norm"]))
+    faq = band(sec_head(12, faq_h2) + faq_html(code), "" if faq_last else "grey", ids.get("faq", ""))
     cta = cta_html(code, btns, ids.get("cta", ""))
     return out + (cta + faq if faq_last else faq + cta)
 
@@ -403,40 +588,49 @@ def ld_tags(lds: list[dict]) -> str:
 
 # ---------- IT: nav e footer v13 ----------
 
-def it_page() -> str:
-    code, t = "it", T["it"]
-    own = f"{SITE}/{page_path('it')}"
-    tpl = (ROOT / "tecnologia/humanoid-studio.html").read_text(encoding="utf-8")
+def it_chrome(title: str, desc: str, own: str, image: str, lds: list[dict], css: str, fonts: str = FONTS,
+              alts: str | None = None) -> tuple[str, str, str]:
+    """Head, nav (fino all'apertura dell'header scuro) e footer v13 delle pagine IT, presi da IT_TEMPLATE."""
+    tpl = (ROOT / IT_TEMPLATE).read_text(encoding="utf-8")
     prefix = tpl[: tpl.index("<title>")]
     links = tpl[tpl.index('<link href="../favicon.ico"'): tpl.index('<script type="application/ld+json">')]
-    links, n_font = re.subn(r'<link href="https://fonts\.googleapis\.com/css2\?family=Geist[^>]*>', FONTS, links, count=1)
+    links, n_font = re.subn(r'<link href="https://fonts\.googleapis\.com/css2\?family=Geist[^>]*>', fonts, links, count=1)
     assert n_font == 1, "link ai font Geist non trovato nel modello"
     org = tpl[tpl.index('<script type="application/ld+json">'): tpl.index("</script>", tpl.index('<script type="application/ld+json">')) + 9]
     assert '"Organization"' in org, "il primo JSON-LD del modello non e' Organization"
     nav = tpl[tpl.index("<body>"): tpl.index('<div class="hero-inner">')]
     nav, n_media = re.subn(r'\n?[ \t]*<div class="page-media"[^>]*></div>', "", nav, count=1)
     nav, n_hdr = re.subn(r'<header class="hero page-hero force-dark">', '<header class="hero page-hero force-dark fc-hero fc-ithero">', nav, count=1)
-    assert n_media == 1 and n_hdr == 1, "header del modello cambiato: controllare it_page()"
+    assert n_media == 1 and n_hdr == 1, "header del modello cambiato: controllare it_chrome()"
     footer = tpl[tpl.index('<footer class="site-foot'):]
-    meta = f"""<title>{esc(t['title'])}</title>
-<meta name="description" content="{esc(t['desc'])}"/>
+    assert footer.count("</body>") == 1, "footer del modello senza </body>"
+    footer = footer.replace("</body>", SCRIPTS.format(p="../") + "</body>", 1)
+    meta = f"""<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}"/>
 <meta name="robots" content="index, follow, max-image-preview:large"/>
 <link rel="canonical" href="{own}"/>
-{alternates()}
+{alternates() if alts is None else alts}
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="{esc(t['title'])}"/>
-<meta property="og:description" content="{esc(t['desc'])}"/>
+<meta property="og:title" content="{esc(title)}"/>
+<meta property="og:description" content="{esc(desc)}"/>
 <meta property="og:url" content="{own}"/>
-<meta property="og:image" content="{SITE}/{POSTER}"/>
+<meta property="og:image" content="{SITE}/{image}"/>
 <meta property="og:locale" content="it_IT"/>
 <meta property="og:site_name" content="Abra Robotics"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="{esc(t['title'])}"/>
-<meta name="twitter:description" content="{esc(t['desc'])}"/>
-<meta name="twitter:image" content="{SITE}/{POSTER}"/>
+<meta name="twitter:title" content="{esc(title)}"/>
+<meta name="twitter:description" content="{esc(desc)}"/>
+<meta name="twitter:image" content="{SITE}/{image}"/>
 """
+    head = prefix + meta + links + org + "\n" + ld_tags(lds) + "\n" + css + "\n</head>\n"
+    return head, nav, footer
+
+
+def it_page() -> str:
+    code, t = "it", T["it"]
+    own = f"{SITE}/{page_path('it')}"
     crumbs = [("Home", f"{SITE}/"), ("Tecnologia", f"{SITE}/tecnologia.html")]
-    head = prefix + meta + links + org + "\n" + ld_tags(json_ld(code, crumbs)) + "\n" + FLEET_CSS + "\n</head>\n"
+    head, nav, footer = it_chrome(t["title"], t["desc"], own, POSTER, json_ld(code, crumbs), FLEET_CSS)
     btns = buttons([(t["btn1"], CAL, True), (t["btn2"], "../index.html?percorso=poc#contatti", False)])
     crumb_html = (f'<a href="../index.html">Home</a><span>/</span><a href="../tecnologia.html">{esc(t["crumb"])}</a>'
                   f'<span>/</span><b>Fleet Control</b>')
@@ -453,27 +647,49 @@ EN_D = {"code": "en", "html_lang": "en", "og_locale": "en_GB", "name": "English"
         "ui": {"languages": "Languages", "faq": "Frequently asked questions", "btn_assess": "Contact the team", "btn_call": "Book a call", "home": "Home"}}
 
 
-def lang_page(code: str) -> str:
-    d = EN_D if code == "en" else lang_data(code)
-    u, t = d["ui"], T[code]
-    own = f"{SITE}/{page_path(code)}"
-    crumbs = [("Home", f"{SITE}/en/index-en.html")] if code == "en" else [(u["home"], f"{SITE}/{code}/")]
-    head = lang_head(d, t["title"], t["desc"], own, alternates(), POSTER, json_ld(code, crumbs))
+def lang_d(code: str) -> dict:
+    return EN_D if code == "en" else lang_data(code)
+
+
+def lang_chrome(code: str, title: str, desc: str, own: str, image: str, lds: list[dict], css: str, alts: str,
+                fonts: str = FONTS, gen: str = "genera_fleet.py") -> tuple[str, str, str]:
+    """Head, nav e footer (con gli script) delle pagine EN e delle altre lingue, da genera_lingue.py."""
+    d = lang_d(code)
+    head = lang_head(d, title, desc, own, alts, image, lds)
     head, n_pre = re.subn(r'<link rel="preload" href="/fonts/satoshi-\d+\.woff2"[^>]*>\n', "", head)
     assert n_pre == 2, "preload Satoshi cambiati in genera_lingue.head()"
     css_link = '<link href="../style.css" rel="stylesheet"/>'
     assert css_link in head, "link a style.css cambiato in genera_lingue.head()"
-    head = head.replace(css_link, PRECONNECT + "\n" + FONTS + "\n" + css_link, 1).replace("</head>", FLEET_CSS + "\n</head>", 1)
+    head = head.replace(css_link, PRECONNECT + "\n" + fonts + "\n" + css_link, 1).replace("</head>", css + "\n</head>", 1)
     _, _, body, footer = chrome(d)
+    end = '\n<script defer src="../script.js"></script>\n' + SCRIPTS.format(p="../") + "</body>\n</html>\n"
+    return f"<!-- generato da scripts/{gen} -->\n" + head, body, footer + end
+
+
+def hs_path(code: str) -> str:
+    """Pagina Humanoid Studio nella lingua (in inglese dove non c'e' ancora)."""
+    from software_testi import HS
+    c = code if code in HS else "en"
+    return {"it": "tecnologia/humanoid-studio.html", "en": "en/humanoid-studio-en.html"}.get(c, f"{c}/humanoid-studio.html")
+
+
+def lang_page(code: str) -> str:
+    d = lang_d(code)
+    u, t = d["ui"], T[code]
+    own = f"{SITE}/{page_path(code)}"
+    crumbs = [("Home", f"{SITE}/en/index-en.html")] if code == "en" else [(u["home"], f"{SITE}/{code}/")]
+    head, body, footer = lang_chrome(code, t["title"], t["desc"], own, POSTER, json_ld(code, crumbs), FLEET_CSS, alternates())
     assess = "assessment-en.html" if code == "en" else "../en/assessment-en.html"
     home = "index-en.html" if code == "en" else "./"
     btns = buttons([(u["btn_assess"], assess, False), (u["btn_call"], CAL, True)])
     crumb_html = f'<a href="{home}">{esc(u["home"])}</a><span>/</span><b>Fleet Control</b>'
     ids = {"what": "features", "price": "pricing", "norm": "safety", "faq": "faq", "cta": "quote"}
+    own_p = page_path(code)
+    links = ([("en/software-en.html", "Software suite"), ("en/quadrupedi-en.html", "Quadruped robots")] if code == "en" else []) + [(hs_path(code), "Humanoid Studio")]
+    related = '<div class="fc-links">' + "".join(f'<a href="{rel(own_p, h)}">{esc(n)}</a>' for h, n in links) + "</div>"
     main = ('<main class="fc">\n<section class="fc-hero fc-langhero">\n' + hero_in(code, crumb_html, u["languages"], btns) + "</section>\n"
-            + sections(code, btns, u["faq"], ids) + "</main>\n")
-    return ("<!-- generato da scripts/genera_fleet.py -->\n" + head + body + main + footer
-            + '\n<script defer src="../script.js"></script>\n</body>\n</html>\n')
+            + sections(code, btns, u["faq"], ids, related) + "</main>\n")
+    return head + body + main + footer
 
 
 def main() -> None:
