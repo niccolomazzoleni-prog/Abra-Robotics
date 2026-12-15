@@ -13,8 +13,8 @@
   var p = location.pathname.toLowerCase();
   var lang = (p.match(/^\/(en|de|fr|es|nl|da|fi|cs|pl|sv|no)\//) || [])[1];
   var t = null;
-  if (/\/blog\/(cobot-cosa-sono|cobot-saldatura-prezzo|palletizzazione-cobot-costi|amr-robot-vs-agv)(-en)?\.html$/.test(p)) {
-    t = (lang ? "/" + lang : "") + "/blog/umanoidi-vs-robotica-tradizionale.html";
+  if (/\/blog\/(cobot-cosa-sono|cobot-saldatura-prezzo|palletizzazione-cobot-costi|amr-robot-vs-agv|umanoidi-vs-robotica-tradizionale)(-en)?\.html$/.test(p)) {
+    t = !lang ? "/blog.html" : lang === "en" ? "/en/index-en.html" : "/" + lang + "/";
   } else if (/(engineai|limx-oli|limx-tron|robotera|ubtech|xsquare)/.test(p)) {
     t = lang === "en" ? "/en/umanoidi-en.html" : "/umanoidi.html";
   } else if (/(astrall|galileo-x|genisom|mirrorme|sevnce)/.test(p)) {
