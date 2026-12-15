@@ -9,8 +9,30 @@ var clic=function(s){var e=$(s);if(e)e.click()};
 var S=function(){return window.__semplice||{scrivi:function(t,f){f&&f()},rispondi:function(){}}};
 var CALL='https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF';
 var WA='https://wa.me/393288216708?text='+encodeURIComponent('Ciao Abra Robotics, ho provato la demo One-prompt coding sul vostro sito e vorrei provarla sul mio processo. (rif. DEMO-UR30)');
+var WA_ALTRO='https://wa.me/393288216708?text='+encodeURIComponent('Ciao Abra Robotics, ho provato la demo One-prompt coding sul vostro sito e vorrei simulare questo processo: ');
 // le due frasi d'esempio sono quelle dei due scenari della dashboard (scenari.js)
 var FRASE={pallet:'Pallettizzare scatole 600x400x300 mm da 18 kg su pallet EUR con un UR30, 4 strati',cnc:'Carico e scarico tornio CNC, pezzi tondi d50 lunghi 120 mm in acciaio, 40 pezzi/ora'};
+// domande contestuali: la frase non si scrive a mano, la compongono le risposte (sempre leggibile dall'interprete).
+// I valori di partenza ridanno esattamente le due frasi d'esempio, cioè i collaudi registrati.
+var DOM={
+pallet:[
+{id:'collo',etichetta:'Cosa pallettizzi',opzioni:[['scatole','Scatole'],['cartoni','Cartoni'],['sacchi','Sacchi'],['casse','Casse']]},
+{id:'misure',etichetta:'Misure (mm)',opzioni:[['300x200x150','300×200×150'],['400x300x250','400×300×250'],['600x400x150','600×400×150'],['600x400x300','600×400×300']]},
+{id:'kg',etichetta:'Peso',opzioni:[['5','5 kg'],['10','10 kg'],['18','18 kg'],['25','25 kg']]},
+{id:'pallet',etichetta:'Pallet',opzioni:[['eur','EUR 1200×800'],['ind','Industriale 1200×1000'],['mezzo','Mezzo pallet 800×600']]},
+{id:'strati',etichetta:'Strati',opzioni:[['2','2 strati'],['3','3 strati'],['4','4 strati'],['5','5 strati']]},
+{id:'robot',etichetta:'Robot',opzioni:[['UR20','UR20 · 20 kg'],['UR30','UR30 · 30 kg']]}],
+cnc:[
+{id:'mat',etichetta:'Materiale',opzioni:[['acciaio','Acciaio'],['alluminio','Alluminio'],['ottone','Ottone']]},
+{id:'d',etichetta:'Diametro',opzioni:[['20','Ø 20 mm'],['30','Ø 30 mm'],['50','Ø 50 mm'],['80','Ø 80 mm']]},
+{id:'L',etichetta:'Lunghezza',opzioni:[['60','60 mm'],['120','120 mm'],['200','200 mm'],['300','300 mm']]},
+{id:'rate',etichetta:'Cadenza',opzioni:[['20','20 pezzi/ora'],['40','40 pezzi/ora'],['60','60 pezzi/ora'],['120','120 pezzi/ora']]}]};
+var SCELTE={pallet:{collo:'scatole',misure:'600x400x300',kg:'18',pallet:'eur',strati:'4',robot:'UR30'},cnc:{mat:'acciaio',d:'50',L:'120',rate:'40'}};
+var PALTXT={eur:'pallet EUR',ind:'pallet industriale 1200x1000',mezzo:'mezzo pallet 800x600'};
+var componi=function(id){var s=SCELTE[id];return id==='pallet'?'Pallettizzare '+s.collo+' '+s.misure+' mm da '+s.kg+' kg su '+PALTXT[s.pallet]+' con un '+s.robot+', '+s.strati+' strati':'Carico e scarico tornio CNC, pezzi tondi d'+s.d+' lunghi '+s.L+' mm in '+s.mat+', '+s.rate+' pezzi/ora'};
+var tDom=0;
+// prova il processo con le risposte attuali: le frasi d'esempio ripartono dal collaudo registrato
+var prova=function(id){var f=componi(id);clearTimeout(tDom);S().scrivi(f,function(){if(f===FRASE[id])lancia(id);else invia(f)})};
 var corrente='pallet',fermo=false,visto=false,finale=null,tSup=0,testoCorr=null,perso=false,motivoFermo='';
 var G=function(){return window.__gemello&&window.__gemello.stato||{}};
 var stimato=function(){return !!G().stima};
@@ -22,7 +44,7 @@ var invia=function(t){var g=window.__gemello,r=g&&g.esegui?g.esegui(t,false):nul
 if(!r.processo||r.fuori){fermo=true;visto=false;finale=null;tSup=0;testoCorr=t;perso=true;motivoFermo=r.processo?'Oltre la portata di un cobot: lo impostiamo insieme':'';
 S().rispondi({id:'altro',chat:{nome:'Abra Robot · Cobot',testo:(r.processo&&r.motivo?r.motivo+' ':'')+'Questo compito lo impostiamo con te: prenotiamo 20 minuti?',bottone:'Prenota una call',url:CALL,cta:'call',enfasi:true,attesa:900}})}
 else{corrente=r.processo;fermo=false;visto=false;finale=null;tSup=0;testoCorr=t;perso=!r.rif;motivoFermo='';S().rispondi(null)}};
-var preset=function(id,testo){return{testo:testo,clic:function(){S().scrivi(FRASE[id],function(){lancia(id)})},on:function(){return corrente===id&&!fermo&&!perso}}};
+var preset=function(id,testo){return{testo:testo,clic:function(){prova(id)},on:function(){return corrente===id&&!fermo}}};
 var num=function(s){var m=/(\d+(?:[.,]\d+)?)/.exec(s||'');return m?parseFloat(m[1].replace(',','.')):0};
 // numeri della simulazione: tutti letti dalla dashboard (contatore, tempo ciclo, controlli, cadenza richiesta)
 var NOMI={scatole:['scatola posata','scatole posate'],cartoni:['cartone posato','cartoni posati'],sacchi:['sacco posato','sacchi posati'],casse:['cassa posata','casse posate']};
@@ -40,12 +62,17 @@ var fine=function(){return/^(ciclo)/.test(txt('#hud-fase'))};
 return{
 titolo:'One-prompt coding',
 demo:'gemello',
-frase:'Scrivi una frase: il sistema progetta la cella robot, scrive il programma e lo verifica in simulazione.',
+frase:'Scegli il processo e rispondi a poche domande: il sistema progetta la cella robot, scrive il programma e lo verifica in simulazione.',
 prompt:{
-etichetta:'La tua richiesta, a parole',
-segnaposto:'Es. pallettizzare scatole da 18 kg su pallet EUR',
-aiuto:'Scegli un esempio o scrivi la tua frase.',
+etichetta:'La richiesta composta dalle tue risposte',
+segnaposto:'',
+solaLettura:true,
+aiuto:'Scegli il processo, poi cambia i dati: cella, programma e verifica si ricalcolano.',
 invia:invia},
+domande:{
+lista:function(){var s=SCELTE[corrente];return DOM[corrente].map(function(d){return{id:d.id,etichetta:d.etichetta,opzioni:d.opzioni,valore:s[d.id]}})},
+cambia:function(id,v){SCELTE[corrente][id]=v;var c=corrente;clearTimeout(tDom);tDom=setTimeout(function(){prova(c)},250)},
+altro:{testo:'Il tuo processo è diverso? Descrivilo su WhatsApp: lo simuliamo noi.',url:WA_ALTRO}},
 extraInline:true,
 passiOn:function(){return!fermo},
 passi:[
@@ -69,16 +96,16 @@ if(visto)return;
 if(tot>0&&n>=tot&&fine()){finale=calcola(true);visto=true}
 else if(Date.now()-tSup>18000){finale=calcola(false);visto=true}},
 extra:function(){return visto?{id:'gemello-fine',chat:{nome:'Abra Robot · Cobot',testo:stimato()?'Cella pronta: i numeri sono stime di calcolo sulla tua frase. Vuoi provarla con il tuo pezzo?':'Cella pronta e programma verificato in simulazione. Vuoi provarla con il tuo pezzo?',bottone:'Rispondi su WhatsApp',url:WA,attesa:1400}}:null},
-bottoni:[preset('pallet','Pallettizza scatole'),preset('cnc','Carica un tornio'),{testo:'Ricomincia',clic:function(){var t=testoCorr;if(t)S().scrivi(t,function(){invia(t)});else S().scrivi(FRASE[corrente],function(){lancia(corrente)})}}],
+bottoni:[preset('pallet','Pallettizzazione'),preset('cnc','Carico e scarico tornio'),{testo:'Ricomincia',clic:function(){prova(corrente)}}],
 prossimo:function(){return corrente==='pallet'?1:0},
 invito:function(){return fermo},
 ritardo:700,
 avvio:function(rec){if(!rec)S().scrivi(FRASE.pallet,function(){lancia('pallet')})},
 stato:function(){
 var f=txt('#hud-fase'),n=txt('#hud-n'),tot=txt('#hud-tot'),pal=corrente==='pallet';
-if(fermo)return motivoFermo||'Questo compito non è tra gli esempi: lo impostiamo insieme';
+if(fermo)return motivoFermo||'Con questi dati serve una soluzione su misura: la impostiamo insieme';
 if(verOk()&&visto)return stimato()?'Cella pronta, numeri stimati dal calcolo':'Cella pronta, programma verificato in simulazione';
-if(/^ciclo/.test(f))return'Il robot lavora: '+n+' su '+tot+(pal?' scatole posate':' pezzi lavorati');
+if(/^ciclo/.test(f))return'Il robot lavora: '+n+' su '+tot+(pal?' '+(NOMI[txt('#hud-unita').split(' ')[0]]||NOMI.scatole)[1]:' pezzi lavorati');
 if(/^costruzione/.test(f))return'Sto costruendo la postazione in 3D';
 if(/^compilazione/.test(f))return'Sto trasformando la richiesta in un progetto';
 return'Sto leggendo la richiesta'}}})()</script>
