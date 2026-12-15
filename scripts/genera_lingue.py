@@ -399,6 +399,9 @@ def main() -> None:
     # sezione «Guide e articoli» prima delle FAQ (scripts/hub_guide.py)
     import hub_guide
     hub_guide.main()
+    # sezione «Software» (Humanoid Studio / Fleet Control della lingua) prima delle FAQ (scripts/hub_software.py)
+    import hub_software
+    hub_software.main()
     if bad:
         sys.exit(1)
 

@@ -5,8 +5,8 @@ Stessi fatti, registro formale; titolo, descrizione e h1 con le parole chiave de
 
 HS_LINGUE = {
 "de": dict(
-    title="Humanoid Studio: Software zur Programmierung humanoider Roboter von Unitree",
-    desc="Humanoid Studio ist die Software von Abra zur Programmierung der humanoiden Roboter Unitree G1, G1-D, H2 und R1: integrierte Bildverarbeitung und Greifen, Simulation, Training und echter Roboter.",
+    title="Humanoid Studio: humanoide Roboter von Unitree programmieren",
+    desc="Software von Abra zur Programmierung der Unitree-Humanoiden G1, G1-D, H2 und R1: Bildverarbeitung, Greifen, Simulation, Training und echter Roboter.",
     label="Software · Humanoide Roboter",
     h1="Humanoid Studio: die Software zur Programmierung humanoider Roboter von Unitree.",
     lead="Die Werkbank für Unitree-Humanoide: Aufgabe programmieren, in einer Physiksimulation testen, die Erfolgsquote messen, den Roboter trainieren und die beste Policy installieren. Dasselbe Programm läuft danach auf dem echten Roboter.",
@@ -79,8 +79,8 @@ HS_LINGUE = {
     cta_p="Beschreiben Sie uns die Arbeit und den Arbeitsplatz: Wir prüfen in der Simulation, wie der Roboter sie ausführt, vor jeder Installation.",
 ),
 "fr": dict(
-    title="Humanoid Studio : logiciel pour programmer les robots humanoïdes Unitree",
-    desc="Humanoid Studio est le logiciel d'Abra pour programmer les robots humanoïdes Unitree G1, G1-D, H2 et R1 : vision et préhension intégrées, simulation, entraînement et robot réel.",
+    title="Humanoid Studio : programmer les robots humanoïdes Unitree",
+    desc="Logiciel d'Abra pour programmer les humanoïdes Unitree G1, G1-D, H2 et R1 : vision, préhension, simulation, entraînement et robot réel.",
     label="Logiciel · Robots humanoïdes",
     h1="Humanoid Studio : le logiciel pour programmer les robots humanoïdes Unitree.",
     lead="L'atelier des humanoïdes Unitree : on programme la tâche, on la teste en simulation physique, on mesure combien de fois elle réussit, on entraîne le robot et on installe la meilleure policy. Le même programme passe ensuite au robot réel.",
@@ -153,8 +153,8 @@ HS_LINGUE = {
     cta_p="Décrivez-nous le travail et le poste : nous évaluons en simulation comment le robot l'exécute, avant toute installation.",
 ),
 "es": dict(
-    title="Humanoid Studio: software para programar robots humanoides Unitree",
-    desc="Humanoid Studio es el software de Abra para programar los robots humanoides Unitree G1, G1-D, H2 y R1: visión y agarre integrados, simulación, entrenamiento y robot real.",
+    title="Humanoid Studio: programar robots humanoides Unitree",
+    desc="Software de Abra para programar los humanoides Unitree G1, G1-D, H2 y R1: visión, agarre, simulación, entrenamiento y robot real.",
     label="Software · Robots humanoides",
     h1="Humanoid Studio: el software para programar robots humanoides Unitree.",
     lead="El banco de trabajo para los humanoides Unitree: se programa la tarea, se prueba en una simulación con física, se mide cuántas veces sale bien, se entrena al robot y se instala la mejor policy. Después, el mismo programa pasa al robot real.",
@@ -227,8 +227,8 @@ HS_LINGUE = {
     cta_p="Cuéntenos el trabajo y el puesto: evaluamos en simulación cómo lo ejecuta el robot, antes de cualquier instalación.",
 ),
 "nl": dict(
-    title="Humanoid Studio: software om humanoïde robots van Unitree te programmeren",
-    desc="Humanoid Studio is de software van Abra om de humanoïde robots Unitree G1, G1-D, H2 en R1 te programmeren: ingebouwde beeldverwerking en grijpen, simulatie, training en de echte robot.",
+    title="Humanoid Studio: humanoïde robots van Unitree programmeren",
+    desc="Software van Abra om de Unitree-humanoïden G1, G1-D, H2 en R1 te programmeren: beeldverwerking, grijpen, simulatie, training en echte robot.",
     label="Software · Humanoïde robots",
     h1="Humanoid Studio: de software om humanoïde robots van Unitree te programmeren.",
     lead="De werkbank voor Unitree-humanoïden: programmeer de taak, test haar in een fysicasimulatie, meet hoe vaak ze lukt, train de robot en installeer de beste policy. Hetzelfde programma gaat daarna naar de echte robot.",
@@ -301,8 +301,8 @@ HS_LINGUE = {
     cta_p="Vertel ons over het werk en de werkplek: we beoordelen in simulatie hoe de robot het uitvoert, vóór elke installatie.",
 ),
 "pl": dict(
-    title="Humanoid Studio: oprogramowanie do programowania robotów humanoidalnych Unitree",
-    desc="Humanoid Studio to oprogramowanie Abra do programowania robotów humanoidalnych Unitree G1, G1-D, H2 i R1: wbudowane widzenie i chwytanie, symulacja, trening i prawdziwy robot.",
+    title="Humanoid Studio: programowanie robotów humanoidalnych Unitree",
+    desc="Oprogramowanie Abra do programowania humanoidów Unitree G1, G1-D, H2 i R1: widzenie, chwytanie, symulacja, trening i prawdziwy robot.",
     label="Oprogramowanie · Roboty humanoidalne",
     h1="Humanoid Studio: oprogramowanie do programowania robotów humanoidalnych Unitree.",
     lead="Warsztat dla humanoidów Unitree: programuje się zadanie, testuje je w symulacji z fizyką, mierzy, jak często się udaje, trenuje robota i instaluje najlepszą policy. Ten sam program trafia potem do prawdziwego robota.",
@@ -375,8 +375,8 @@ HS_LINGUE = {
     cta_p="Prosimy opisać pracę i stanowisko: ocenimy w symulacji, jak robot ją wykonuje, przed jakąkolwiek instalacją.",
 ),
 "cs": dict(
-    title="Humanoid Studio: software pro programování humanoidních robotů Unitree",
-    desc="Humanoid Studio je software Abra pro programování humanoidních robotů Unitree G1, G1-D, H2 a R1: integrované vidění a úchop, simulace, trénink a skutečný robot.",
+    title="Humanoid Studio: programování humanoidních robotů Unitree",
+    desc="Software Abra pro programování humanoidů Unitree G1, G1-D, H2 a R1: vidění, úchop, simulace, trénink a skutečný robot.",
     label="Software · Humanoidní roboti",
     h1="Humanoid Studio: software pro programování humanoidních robotů Unitree.",
     lead="Pracoviště pro humanoidy Unitree: naprogramujete úlohu, otestujete ji ve fyzikální simulaci, změříte, jak často se daří, robota natrénujete a nainstalujete nejlepší policy. Stejný program pak přejde na skutečného robota.",
@@ -449,8 +449,8 @@ HS_LINGUE = {
     cta_p="Popište nám práci a pracoviště: v simulaci posoudíme, jak ji robot provede, ještě před jakoukoli instalací.",
 ),
 "sv": dict(
-    title="Humanoid Studio: programvara för att programmera humanoida robotar från Unitree",
-    desc="Humanoid Studio är Abras programvara för att programmera de humanoida robotarna Unitree G1, G1-D, H2 och R1: inbyggd bildanalys och greppning, simulering, träning och den riktiga roboten.",
+    title="Humanoid Studio: programmera humanoida robotar från Unitree",
+    desc="Abras programvara för att programmera Unitrees humanoider G1, G1-D, H2 och R1: bildanalys, grepp, simulering, träning och riktig robot.",
     label="Programvara · Humanoida robotar",
     h1="Humanoid Studio: programvaran för att programmera humanoida robotar från Unitree.",
     lead="Arbetsbänken för Unitrees humanoider: programmera uppgiften, testa den i en fysiksimulering, mät hur ofta den lyckas, träna roboten och installera den bästa policyn. Samma program går sedan till den riktiga roboten.",
@@ -523,8 +523,8 @@ HS_LINGUE = {
     cta_p="Berätta om arbetet och arbetsplatsen: vi bedömer i simulering hur roboten utför det, innan någon installation.",
 ),
 "da": dict(
-    title="Humanoid Studio: software til programmering af humanoide robotter fra Unitree",
-    desc="Humanoid Studio er Abras software til programmering af de humanoide robotter Unitree G1, G1-D, H2 og R1: indbygget billedanalyse og greb, simulering, træning og den rigtige robot.",
+    title="Humanoid Studio: programmér humanoide robotter fra Unitree",
+    desc="Abras software til programmering af Unitrees humanoider G1, G1-D, H2 og R1: billedanalyse, greb, simulering, træning og rigtig robot.",
     label="Software · Humanoide robotter",
     h1="Humanoid Studio: softwaren til programmering af humanoide robotter fra Unitree.",
     lead="Arbejdsbænken til Unitrees humanoider: programmér opgaven, test den i en fysiksimulering, mål hvor ofte den lykkes, træn robotten og installér den bedste policy. Det samme program går derefter til den rigtige robot.",
@@ -597,8 +597,8 @@ HS_LINGUE = {
     cta_p="Fortæl os om arbejdet og arbejdspladsen: vi vurderer i simulering, hvordan robotten udfører det, før nogen installation.",
 ),
 "no": dict(
-    title="Humanoid Studio: programvare for å programmere humanoide roboter fra Unitree",
-    desc="Humanoid Studio er Abras programvare for å programmere de humanoide robotene Unitree G1, G1-D, H2 og R1: innebygd bildeanalyse og grep, simulering, trening og den ekte roboten.",
+    title="Humanoid Studio: programmer humanoide roboter fra Unitree",
+    desc="Abras programvare for å programmere Unitrees humanoider G1, G1-D, H2 og R1: bildeanalyse, grep, simulering, trening og ekte robot.",
     label="Programvare · Humanoide roboter",
     h1="Humanoid Studio: programvaren for å programmere humanoide roboter fra Unitree.",
     lead="Arbeidsbenken for Unitrees humanoider: programmer oppgaven, test den i en fysikksimulering, mål hvor ofte den lykkes, tren roboten og installer den beste policyen. Det samme programmet går deretter til den ekte roboten.",
@@ -671,8 +671,8 @@ HS_LINGUE = {
     cta_p="Fortell oss om arbeidet og arbeidsplassen: vi vurderer i simulering hvordan roboten utfører det, før noen installasjon.",
 ),
 "fi": dict(
-    title="Humanoid Studio: ohjelmisto Unitree-humanoidirobottien ohjelmointiin",
-    desc="Humanoid Studio on Abran ohjelmisto Unitree G1-, G1-D-, H2- ja R1-humanoidirobottien ohjelmointiin: valmis konenäkö ja tarttuminen, simulointi, koulutus ja oikea robotti.",
+    title="Humanoid Studio: Unitree-humanoidirobottien ohjelmointi",
+    desc="Abran ohjelmisto Unitree G1-, G1-D-, H2- ja R1-humanoidien ohjelmointiin: konenäkö, tarttuminen, simulointi, koulutus ja oikea robotti.",
     label="Ohjelmisto · Humanoidirobotit",
     h1="Humanoid Studio: ohjelmisto Unitree-humanoidirobottien ohjelmointiin.",
     lead="Työpöytä Unitree-humanoideille: ohjelmoikaa tehtävä, testatkaa se fysiikkasimulaatiossa, mitatkaa kuinka usein se onnistuu, kouluttakaa robotti ja asentakaa paras policy. Sama ohjelma siirtyy sitten oikealle robotille.",
