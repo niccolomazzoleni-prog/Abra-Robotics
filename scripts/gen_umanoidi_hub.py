@@ -142,8 +142,6 @@ def scheda(fam):
 def barra(t):
     """Barra fissa per saltare tra le famiglie (resta visibile scorrendo)."""
     voci = [(f"#fam-{f['id']}", f["nome"].replace("Unitree ", ""), any(novita(k) for k, _ in prodotti(f))) for f in FAMIGLIE]
-    if 'id="fam-altri-marchi"' in t:
-        voci.append(("#fam-altri-marchi", "Altri marchi", False))
     return ('<nav class="fam-jump" aria-label="Famiglie di umanoidi"><div class="container">'
             + "".join(f'<a href="{h}">{n}{"<span>Nuovo</span>" if nv else ""}</a>' for h, n, nv in voci)
             + '<a class="fam-jump-all" href="listino-unitree.html">Listino completo</a></div></nav>')
@@ -371,10 +369,6 @@ def main():
     t = t.replace("<h2>Tutta la gamma G1 a confronto</h2>", "<h2>G1: i modelli principali a confronto</h2>")
     altre_fam = "\n".join(sezione(f) for f in FAMIGLIE[1:])
     fine_matrix = t.index("</section>", t.index('class="matrix"')) + len("</section>")
-    # il blocco partner (genera_pagine_partner.py) sta dentro ALTRE-FAMIGLIE: va conservato
-    partner = re.search(r"<!-- PARTNER:inizio -->.*?<!-- PARTNER:fine -->", t, re.S)
-    if partner:
-        altre_fam += partner.group(0)
     if "<!-- HUB:ALTRE-FAMIGLIE -->" in t:
         t = sostituisci(t, "ALTRE-FAMIGLIE", altre_fam)
     else:
