@@ -75,7 +75,7 @@ STYLE = """<style id="home-cat-style">
 
 
 def blocco():
-    tot = len([1 for v in LISTINO.values() if not v.get("prezzo_da")]) + co[1] + am[1]
+    tot = len([1 for v in LISTINO.values() if not v.get("prezzo_da")])
     listino = ('<a class="cat-card cat-card--listino" href="listino-unitree.html"><span>'
                '<span class="cat-card-name">Listino prezzi completo</span>'
                f'<p>Tutti i prezzi End-User in un\'unica pagina, IVA esclusa.</p>'
