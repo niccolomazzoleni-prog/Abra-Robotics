@@ -1,0 +1,869 @@
+<!-- generato da scripts/genera_hs.py -->
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<script>/* abra-consent-default: Consent Mode v2, negato finche' l'utente non sceglie (consent.js) */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var c=null;try{c=JSON.parse(localStorage.getItem('abra_consent')||'null');if(c&&(c.v!==1||Date.now()-c.ts>15552e6))c=null;}catch(e){}window.abraConsent=c;var g=function(v){return v?'granted':'denied';};gtag('consent','default',{ad_storage:g(c&&c.marketing),ad_user_data:g(c&&c.marketing),ad_personalization:g(c&&c.marketing),analytics_storage:g(c&&c.analytics),functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);})();</script>
+<script defer src="../consent.js"></script>
+<script defer src="../visite.js"></script>
+<meta content="G6A_4xRUkEdTQnXeAm_M37_ovtX1XVe5bjkGzvsCHzk" name="google-site-verification"/>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MNLWZSN7');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-T4ZC7CM8RX"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T4ZC7CM8RX');
+  </script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Humanoid Studio: software pro programování humanoidních robotů Unitree</title>
+<link rel="alternate" hreflang="it" href="https://abrarobotics.com/tecnologia/humanoid-studio.html"/>
+<link rel="alternate" hreflang="en" href="https://abrarobotics.com/en/humanoid-studio-en.html"/>
+<link rel="alternate" hreflang="de" href="https://abrarobotics.com/de/humanoid-studio.html"/>
+<link rel="alternate" hreflang="fr" href="https://abrarobotics.com/fr/humanoid-studio.html"/>
+<link rel="alternate" hreflang="es" href="https://abrarobotics.com/es/humanoid-studio.html"/>
+<link rel="alternate" hreflang="nl" href="https://abrarobotics.com/nl/humanoid-studio.html"/>
+<link rel="alternate" hreflang="pl" href="https://abrarobotics.com/pl/humanoid-studio.html"/>
+<link rel="alternate" hreflang="cs" href="https://abrarobotics.com/cs/humanoid-studio.html"/>
+<link rel="alternate" hreflang="sv" href="https://abrarobotics.com/sv/humanoid-studio.html"/>
+<link rel="alternate" hreflang="da" href="https://abrarobotics.com/da/humanoid-studio.html"/>
+<link rel="alternate" hreflang="nb" href="https://abrarobotics.com/no/humanoid-studio.html"/>
+<link rel="alternate" hreflang="fi" href="https://abrarobotics.com/fi/humanoid-studio.html"/>
+<link rel="alternate" hreflang="x-default" href="https://abrarobotics.com/tecnologia/humanoid-studio.html"/>
+<meta content="Humanoid Studio je software Abra pro programování humanoidních robotů Unitree G1, G1-D, H2 a R1: integrované vidění a úchop, simulace, trénink a skutečný robot." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://abrarobotics.com/cs/humanoid-studio.html" rel="canonical"/>
+<link href="../favicon.ico" rel="icon" sizes="any"/>
+<link href="../images/favicon-32x32.png" rel="icon" type="image/png" sizes="32x32"/>
+<link href="../images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="../fonts/geist.css" rel="stylesheet"/>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link href="../style.css" rel="stylesheet"/>
+<style>
+    /* ── Componente robot-card (estratto da manifattura-logistica) ── */
+/* Robot/Product card grid */
+    .robot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .robot-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .robot-grid.cols-1 {
+      grid-template-columns: minmax(0, 760px);
+      justify-content: center;
+    }
+
+    .robot-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease;
+    }
+    .robot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.08);
+      border-color: rgba(0,0,0,0.15);
+    }
+    .robot-card.dark {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.10);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .robot-card.dark:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.18);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.25);
+    }
+
+    /* Media */
+    .robot-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .robot-card.dark .robot-media {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      border-bottom-color: rgba(255,255,255,0.08);
+    }
+    .robot-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 24px;
+      filter: drop-shadow(0 14px 18px rgba(0,0,0,0.18));
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+    .robot-card:hover .robot-media img {
+      transform: scale(1.04);
+      filter: drop-shadow(0 18px 22px rgba(0,0,0,0.22));
+    }
+    .robot-media-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(0,0,0,0.06);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-600);
+      z-index: 2;
+    }
+    .robot-card.dark .robot-media-tag {
+      background: rgba(0,0,0,0.55);
+      color: rgba(255,255,255,0.88);
+      border-color: rgba(255,255,255,0.15);
+    }
+    .robot-media-placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      padding: 24px;
+    }
+    .robot-media.no-img .robot-media-placeholder { display: flex; }
+    .robot-media-placeholder strong {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--gray-600);
+    }
+    .robot-media-placeholder span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      color: var(--gray-400);
+    }
+    .robot-media.no-img img { display: none; }
+
+    /* Body */
+    .robot-body {
+      padding: 28px 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+    .robot-card h3 {
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+      margin: 0 0 2px;
+    }
+    .robot-card.dark h3 { color: var(--white); }
+    .robot-subtitle {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      margin: 0;
+      font-weight: 500;
+    }
+    .robot-card.dark .robot-subtitle { color: rgba(255,255,255,0.45); }
+
+    /* Key specs grid (2x2) */
+    .key-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .robot-card.dark .key-specs { border-color: rgba(255,255,255,0.10); }
+    .key-spec {
+      padding: 14px 16px;
+      border-right: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      background: var(--white);
+    }
+    .robot-card.dark .key-spec {
+      background: rgba(255,255,255,0.02);
+      border-color: rgba(255,255,255,0.08);
+    }
+    .key-spec:nth-child(2n) { border-right: none; }
+    .key-spec:nth-last-child(-n+2) { border-bottom: none; }
+    .key-spec-label {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      margin-bottom: 4px;
+    }
+    .robot-card.dark .key-spec-label { color: rgba(255,255,255,0.4); }
+    .key-spec-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .robot-card.dark .key-spec-value { color: var(--white); }
+    .key-spec-value small {
+      font-weight: 500;
+      color: var(--gray-600);
+      font-size: 0.78em;
+    }
+    .robot-card.dark .key-spec-value small { color: rgba(255,255,255,0.45); }
+
+    /* Detail rows */
+    .spec-rows {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0;
+    }
+    .spec-rows li {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .robot-card.dark .spec-rows li { border-color: rgba(255,255,255,0.06); }
+    .spec-rows li:last-child { border-bottom: none; }
+    .spec-rows li span:first-child {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gray-600);
+      padding-top: 2px;
+    }
+    .robot-card.dark .spec-rows li span:first-child { color: rgba(255,255,255,0.4); }
+    .spec-rows li span:last-child {
+      color: var(--gray-800);
+      font-weight: 500;
+    }
+    .robot-card.dark .spec-rows li span:last-child { color: rgba(255,255,255,0.85); }
+
+    /* Use case highlight */
+    .use-case-box {
+      background: var(--gray-50);
+      border-left: 3px solid var(--black);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .robot-card.dark .use-case-box {
+      background: rgba(255,255,255,0.03);
+      border-left-color: var(--orange);
+    }
+    .use-case-label {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      margin-bottom: 6px;
+    }
+    .robot-card.dark .use-case-label { color: rgba(255,255,255,0.4); }
+    .use-case-text {
+      font-size: 0.92rem;
+      color: var(--gray-800);
+      line-height: 1.55;
+      font-weight: 500;
+      margin: 0;
+    }
+    .robot-card.dark .use-case-text { color: rgba(255,255,255,0.85); }
+
+    /* Avviso importante (R1) */
+    .avviso-box {
+      padding: 14px 18px;
+      background: rgba(179,126,255,0.12);
+      border: 1px solid rgba(179,126,255,0.3);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.55;
+    }
+    .avviso-box strong { color: var(--white); display: block; margin-bottom: 4px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .card-price {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .robot-card.dark .card-price { color: var(--white); }
+    .price-note {
+      font-size: 0.78rem;
+      color: var(--gray-600);
+      line-height: 1.5;
+      margin: -8px 0 0;
+      max-width: 720px;
+    }
+    .price-note a {
+      color: var(--black);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .price-note a:hover { opacity: 0.7; }
+    .amr-inclusion-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      display: grid;
+      gap: 10px;
+      max-width: 880px;
+    }
+    .amr-inclusion-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--gray-600);
+    }
+    .amr-inclusion-box strong { color: var(--black); font-weight: 700; }
+    .amr-catalog-group {
+      margin-bottom: 56px;
+      scroll-margin-top: 160px;
+    }
+    .amr-catalog-group:last-child { margin-bottom: 0; }
+    .amr-group-head {
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .amr-group-head h3 {
+      font-size: 1.15rem;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .amr-group-head p {
+      font-size: 0.92rem;
+      color: var(--gray-600);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* CTA */
+    .robot-card-cta {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .robot-card-cta:has(.card-price) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .robot-card-cta:has(.card-price) .btn { width: 100%; justify-content: center; }
+
+    /* ── Pagina collezione ── */
+    .collection-hero { padding: calc(40px + 72px + 64px) 0 56px; background: var(--white); }
+    .collection-hero .label { margin-bottom: 16px; }
+    .collection-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
+    .collection-hero p.lead { font-size: 1.15rem; color: var(--gray-600); line-height: 1.7; max-width: 760px; }
+    .collection-hero .hero-meta { display:flex; gap:28px; flex-wrap:wrap; margin-top:28px; }
+    .collection-hero .hero-meta div { display:flex; flex-direction:column; }
+    .collection-hero .hero-meta strong { font-size:1.6rem; font-weight:900; letter-spacing:-0.03em; }
+    .collection-hero .hero-meta span { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray-400); font-weight:600; }
+
+    /* Full comparison matrix */
+    .matrix-wrap { border:1px solid var(--gray-200); border-radius: var(--radius); overflow:auto; -webkit-overflow-scrolling:touch; }
+    .matrix { width:100%; border-collapse:collapse; min-width: 900px; }
+    .matrix thead td { background: var(--black); color:#fff; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; padding:14px 16px; text-align:center; }
+    .matrix thead td:first-child { text-align:left; }
+    .matrix tbody td { padding:14px 16px; font-family:var(--font); font-size:0.86rem; color:var(--gray-700); border-bottom:1px solid var(--gray-100); text-align:center; vertical-align:middle; }
+    .matrix tbody tr:hover td { background: rgba(0,0,0,0.025); }
+    .matrix tbody tr:last-child td { border-bottom:none; }
+
+    @media (max-width: 900px) { .robot-grid { grid-template-columns: 1fr; } }
+    .coll-filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px; }
+    .coll-filters button { font-family:var(--font); font-size:0.82rem; font-weight:700; padding:9px 18px; border-radius:999px; border:1px solid var(--gray-200); background:var(--white); color:var(--gray-600); cursor:pointer; transition:all .2s; }
+    .coll-filters button:hover { border-color:var(--gray-400); color:var(--black); }
+    .coll-filters button.active { background:var(--black); color:var(--white); border-color:var(--black); }
+  </style>
+<style id="hub-modello-css">
+.hm-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.hm-table th,.hm-table td{padding:10px 12px;border-bottom:1px solid var(--gray-200);text-align:left;vertical-align:top}
+.hm-table th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-600)}
+.hm-table td.p{white-space:nowrap;font-weight:700}
+.hm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hm-specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:20px}
+.hm-specs div{border:1px solid var(--gray-200);border-radius:var(--radius);padding:14px}
+.hm-specs span{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-600);margin-bottom:4px}
+.hm-specs strong{font-size:1rem;line-height:1.35}
+.hm-choose{display:grid;gap:12px;margin-top:20px}
+.hm-choose p{margin:0;line-height:1.6}
+.hm-acc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;list-style:none;padding:0;margin:20px 0 0}
+.hm-acc a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--gray-200);border-radius:8px;color:var(--black);text-decoration:none;font-size:.92rem}
+.hm-acc a span{color:var(--gray-600);white-space:nowrap}
+.hm-src a{color:var(--accent-text);overflow-wrap:anywhere}
+.hm-faq details{border-bottom:1px solid var(--gray-200);padding:14px 0}
+.hm-faq summary{font-weight:700;cursor:pointer}
+.hm-faq p{margin:10px 0 0;line-height:1.6;color:var(--gray-600)}
+.hm-fam{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hm-foto{margin:24px 0 0;max-width:560px}.hm-foto img{display:block;width:100%;height:auto;border-radius:12px;background:#f5f5f5}
+.hm-fam a{padding:6px 12px;border:1px solid var(--gray-200);border-radius:999px;color:var(--black);text-decoration:none;font-size:.9rem}
+/* telefono: le righe delle tabelle configurazioni/prezzi diventano schede (nome + prezzo, poi descrizione/link); thead resta nel DOM per la semantica */
+@media (max-width:600px){
+.hm-table:not(.g1p-table):not(.h2x-specs),.hm-table:not(.g1p-table):not(.h2x-specs) tbody{display:block}
+.hm-table:not(.g1p-table):not(.h2x-specs) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hm-table:not(.g1p-table):not(.h2x-specs) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:14px 16px;margin:0 0 12px;border:1px solid var(--gray-200);border-radius:16px;background:var(--white,#fff)}
+.hm-table:not(.g1p-table):not(.h2x-specs) tr:target{background:var(--gray-50,#fafafa);border-color:var(--black,#0a0a0a)}
+.hm-table:not(.g1p-table):not(.h2x-specs) td{display:block;padding:0;border:0;font-size:15px;line-height:1.5;white-space:normal}
+.hm-table:not(.g1p-table):not(.h2x-specs) td:first-child{grid-column:1;grid-row:1;font-size:16px;font-weight:600;white-space:normal}
+.hm-table:not(.g1p-table):not(.h2x-specs) td.p{grid-column:2;grid-row:1;text-align:right;white-space:nowrap;font-size:16px}
+.hm-table:not(.g1p-table):not(.h2x-specs) td:not(:first-child):not(.p){grid-column:1/-1;color:var(--gray-600)}
+.hm-table:not(.g1p-table):not(.h2x-specs) td a{color:var(--black,#0a0a0a)}
+.hm-table.h2x-specs tr{display:block;padding:10px 0;border-bottom:1px solid var(--gray-200)}
+.hm-table.h2x-specs td{display:block;padding:0;border:0;font-size:15px;line-height:1.5}
+.hm-table.h2x-specs td:first-child{min-width:0;font-size:14px;color:#6b6b6b;margin-bottom:2px}
+.hm-table.h2x-specs,.hm-table.h2x-specs tbody{display:block}
+}
+</style>
+<style id="lingue-css">
+.hm-langs{font-size:.85rem;margin:0 0 14px;color:var(--gray-600)}.hm-langs a{color:inherit}.hm-langs a[aria-current]{font-weight:700;color:var(--black)}
+.hm-badge{display:inline-block;padding:4px 10px;border:1px solid var(--gray-200);border-radius:999px;font-size:.85rem;margin-top:10px}
+.hm-country{border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin:12px 0}.hm-country h3{margin:0 0 6px;font-size:1.05rem}
+.hm-country ul{margin:6px 0 0 18px}.hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.hm-grid a{display:block;border:1px solid var(--gray-200);border-radius:12px;padding:14px 16px;color:var(--black);text-decoration:none}
+.hm-grid a span{display:block;color:var(--gray-600);font-size:.9rem;margin-top:4px}
+</style>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Abra Robotics"/>
+<meta property="og:title" content="Humanoid Studio: software pro programování humanoidních robotů Unitree"/>
+<meta property="og:description" content="Humanoid Studio je software Abra pro programování humanoidních robotů Unitree G1, G1-D, H2 a R1: integrované vidění a úchop, simulace, trénink a skutečný robot."/>
+<meta property="og:url" content="https://abrarobotics.com/cs/humanoid-studio.html"/>
+<meta property="og:image" content="https://abrarobotics.com/images/software/hs/hs-og.jpg"/>
+<meta property="og:locale" content="cs_CZ"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Humanoid Studio", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "Humanoid robot programming", "operatingSystem": "Linux", "description": "Humanoid Studio je software Abra pro programování humanoidních robotů Unitree G1, G1-D, H2 a R1: integrované vidění a úchop, simulace, trénink a skutečný robot.", "url": "https://abrarobotics.com/cs/humanoid-studio.html", "inLanguage": "cs", "image": "https://abrarobotics.com/images/software/hs/hs-og.jpg", "screenshot": ["https://abrarobotics.com/images/software/hs/hs-configura-g1.webp", "https://abrarobotics.com/images/software/hs/hs-programma-codice.webp", "https://abrarobotics.com/images/software/hs/hs-sensori.webp", "https://abrarobotics.com/images/software/hs/hs-muovi.webp", "https://abrarobotics.com/images/software/hs/hs-policy.webp"], "featureList": ["Integrované vidění", "Integrovaná manipulace", "Úlohy popsané slovy", "Změřené výsledky", "Otevřené vývojářům", "Vidění na místě", "Dívá se a rozpoznává", "Uchopí a vloží do krabice", "Dojde ke stanovištím a stiskne tlačítka", "Provede úlohu zadanou textem", "Mapa SLAM skladu", "Parametry robota"], "publisher": {"@type": "Organization", "name": "Abra Robotics", "url": "https://abrarobotics.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Roboti Unitree", "item": "https://abrarobotics.com/cs/"}, {"@type": "ListItem", "position": 2, "name": "Humanoid Studio", "item": "https://abrarobotics.com/cs/humanoid-studio.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Co je Humanoid Studio?", "acceptedAnswer": {"@type": "Answer", "text": "Software Abra Robotics pro programování humanoidních robotů Unitree: nastavíte robota, popíšete úlohu, otestujete a změříte ji v simulaci, natrénujete policy a stejný program pak přejde na skutečného robota."}}, {"@type": "Question", "name": "Které roboty a ruce podporuje?", "acceptedAnswer": {"@type": "Answer", "text": "Humanoidy Unitree G1, G1-D, H2 a R1, s rukama Dex3-1, Dex1-1, Inspire a BrainCo. Pro H2-X jsou už k dispozici 3D model a senzory; plné ovládání připravujeme."}}, {"@type": "Question", "name": "Je potřeba umět programovat?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Úloha se skládá z bloků nebo popisuje slovy. Pro vývojáře je k dispozici knihovna Python se stejnými kroky jako blokový program a nástroje MCP."}}, {"@type": "Question", "name": "Lze trénovat nové chování?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Studio trénuje policy posilovaným učením v simulaci, s tisíci roboty souběžně na GPU. Každá nová policy se změří a nainstaluje se, jen pokud projde zkouškou."}}, {"@type": "Question", "name": "Je simulace spolehlivá?", "acceptedAnswer": {"@type": "Answer", "text": "Simulace včas odhalí konstrukční limity robota, jako je nosnost, rovnováha a pohyb. Skutečný test nenahrazuje: proto každý projekt pokračuje validací v prostředí zákazníka."}}, {"@type": "Question", "name": "Funguje to na skutečném robotovi?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Studio komunikuje se skutečným robotem přes software, který na robotovi běží: program, trasa nebo policy přecházejí ze simulace na robota, s potvrzením každého příkazu, limity rychlosti a vzdálenosti a zastavením vždy k dispozici."}}, {"@type": "Question", "name": "Je Humanoid Studio součástí Abra Fleet Control?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Jde o dva samostatné produkty, které se kupují zvlášť a lze je používat společně."}}, {"@type": "Question", "name": "Je to bezpečnostní komponenta?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Humanoid Studio je aplikační software a nenahrazuje bezpečnostní opatření robota a zařízení, která je nutné posoudit pro každou aplikaci."}}]}</script>
+<style id="hs-css">
+html:root{--font:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--sans:var(--font);--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+body{font-family:var(--font)}
+.consent-banner,.consent-banner *{font-family:var(--font)!important}   /* consent.js imposta Satoshi */
+.fc{--ink:#141a22;--muted:#5a6472;--line:#d9dee5;--navy:#0f1b2d;--dark:#090a0d;--gold:#2f6fe4;--grey:#f3f5f7;--soft:#b9c0ca;--hair:#262a31;
+font-family:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);-webkit-font-smoothing:antialiased}
+.fc *,.fc *::before,.fc *::after{box-sizing:border-box}
+.fc .fc-wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.fc .fc-label{font-family:inherit;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.5}
+.fc p{margin:0 0 14px}
+.fc :is(p,li,td){font-weight:400}
+/* style.css forza text-transform:none !important dentro main/section: :not(#_) da' la specificita' per vincere */
+/* hero */
+.fc-hero{position:relative;background:#090a0d none;color:#fff}
+.fc-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+background:linear-gradient(0deg,#090a0d 0,rgba(9,10,13,0) 160px),linear-gradient(90deg,#090a0d calc(50% + 40px),rgba(9,10,13,.55) calc(50% + 230px),rgba(9,10,13,0) calc(50% + 420px))}
+header.fc-hero.fc-ithero{height:auto;min-height:0;max-height:none;display:block;margin:0;border-radius:0;padding:92px 0 0;overflow:hidden}
+:root[data-theme="light"] header.fc-hero.fc-ithero{height:auto;margin:0;border-radius:0}
+header.fc-hero.fc-ithero::after{display:none}
+section.fc-hero.fc-langhero{padding-top:113px}
+.fc.fc-hero-in{position:relative;z-index:2;width:100%;color:#fff;padding:28px 0 96px}
+.fc .fc-top{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:0 0 18px;border-bottom:1px solid var(--hair);font-size:13.5px;color:#8a929e}
+.fc .fc-crumbs{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.fc .fc-crumbs a{color:#8a929e;text-decoration:none}.fc .fc-crumbs a:hover{color:#fff}
+.fc .fc-crumbs span{opacity:.45}.fc .fc-crumbs b{color:#d5dae1;font-weight:500}
+.fc .fc-langs{display:flex;flex-wrap:wrap;gap:4px 16px;min-width:0}
+.fc .fc-langs a{color:#8a929e;text-decoration:none;padding:2px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.fc .fc-langs a:hover{color:#fff}.fc .fc-langs a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
+.fc .fc-kicker{color:var(--soft);margin:84px 0 22px}
+.fc-hero .fc .fc-h1,.fc .fc-h1{font-family:'Geist',sans-serif;font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-.012em;margin:0 0 24px;max-width:700px;color:#fff;text-wrap:balance}
+.fc-hero .fc .fc-lead,.fc .fc-lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:600px;margin:0 0 30px}
+.fc-hero .fc .fc-chip,.fc .fc-chip{display:inline-block;margin:0 0 34px;padding:11px 18px 11px 16px;border-left:3px solid var(--gold);background:rgba(255,255,255,.05);font-size:16px;font-weight:500;line-height:1.4;color:#fff;max-width:600px}
+.fc .fc-btns{display:flex;flex-wrap:wrap;gap:12px}
+.fc .fc-btn{display:inline-flex;align-items:center;gap:12px;font-family:'Geist',sans-serif;font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;line-height:1.2;text-decoration:none;padding:15px 24px;border:1px solid transparent;border-radius:2px;transition:background .15s,border-color .15s,color .15s}
+.fc .fc-btn::after{content:"\2192";letter-spacing:0;font-weight:500}
+.fc .fc-btn-gold{background:var(--gold);color:#fff}.fc .fc-btn-gold:hover{background:#2559c4;color:#fff}
+.fc .fc-btn-line{border-color:#4a5160;color:#fff;background:transparent}.fc .fc-btn-line:hover{border-color:#fff;color:#fff}
+/* bande */
+.fc .fc-band{padding:104px 0;background:#fff;color:var(--ink)}
+.fc .fc-grey{background:var(--grey)}
+.fc .fc-dark{background:var(--dark);color:#fff}
+.fc .fc-band.fc-first{padding-top:8px}
+.fc .fc-num{display:flex;align-items:center;gap:18px;color:var(--muted);margin:0 0 22px}
+.fc .fc-num::after{content:"";flex:1;height:1px;background:var(--line)}
+.fc .fc-dark .fc-num{color:#8a929e}.fc .fc-dark .fc-num::after{background:var(--hair)}
+.fc .fc-head{max-width:820px;margin:0 0 48px}
+.fc .fc-h2{font-family:'Geist',sans-serif;font-weight:600;font-size:clamp(30px,3.2vw,44px);line-height:1.08;letter-spacing:-.008em;margin:0;color:inherit;text-wrap:balance}
+.fc .fc-dark .fc-h2{color:#fff}
+.fc .fc-intro{font-size:19px;line-height:1.55;color:#3a4350;margin:20px 0 0}
+.fc .fc-dark .fc-intro{color:var(--soft)}
+.fc .fc-text{font-size:17.5px;color:#3a4350;max-width:640px}
+.fc .fc-small{font-size:14px;line-height:1.55;color:var(--muted);margin:14px 0 0}
+.fc .fc-dark .fc-small{color:#8a929e}
+/* video */
+.fc .fc-video{border:1px solid var(--hair);background:#000;margin:0 0 22px}
+.fc .fc-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.fc .fc-vcap{max-width:860px}.fc .fc-vcap p{font-size:16px;color:var(--soft);margin:0}
+.fc .fc-vcap .fc-small{font-size:14px;color:#8a929e;margin-top:10px}
+/* digital twin: passi e scale */
+.fc .fc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.fc .fc-steps li{position:relative;border-top:1px solid var(--line);padding:24px 0 0;margin:0}
+.fc .fc-steps li::before{content:"";position:absolute;top:-2px;left:0;width:56px;height:3px;background:var(--gold)}
+.fc .fc-steps .fc-label{display:block;color:var(--muted);margin:0 0 16px}
+.fc .fc-steps strong{display:block;font-size:20px;font-weight:600;line-height:1.25;margin:0 0 10px}
+.fc .fc-steps p{font-size:15.5px;line-height:1.6;color:#3a4350;margin:0}
+.fc .fc-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin:88px 0 0;padding:44px 0 0;border-top:2px solid var(--navy)}
+.fc .fc-h3{font-family:'Geist',sans-serif;font-weight:600;font-size:27px;line-height:1.15;margin:0 0 16px;color:inherit}
+.fc .fc-split p{font-size:16.5px;color:#3a4350}
+.fc .fc-split .fc-small{font-size:14px;color:var(--muted)}
+.fc .fc-tablewrap{overflow-x:auto}
+.fc .fc-table{width:100%;border-collapse:collapse;font-size:15.5px;margin:0}
+.fc .fc-table th{font-family:'Geist',sans-serif;font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 14px 0;border-bottom:2px solid var(--navy);white-space:nowrap;background:none}
+.fc .fc-table td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink);background:none}
+.fc .fc-table td:first-child{font-weight:600;white-space:nowrap}
+.fc .fc-table td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc .fc-table td:last-child{font-weight:500}
+.fc .fc-table td:last-child::before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);margin:0 10px 0 0;vertical-align:1px}
+/* funzioni: griglia a filo */
+.fc .fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fc .fc-cell{background:#fff;padding:34px 32px 38px;margin:0}
+.fc .fc-cell::before{content:"";display:block;width:10px;height:10px;background:var(--gold);margin:0 0 26px}
+.fc .fc-cell h3{font-family:'Geist',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.fc .fc-cell p{font-size:15.5px;line-height:1.6;color:#3a4350;margin:0}
+/* prezzi */
+.fc .fc-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.fc .fc-price{padding:40px 48px 44px 0}
+.fc .fc-price+.fc-price{padding-left:48px;border-left:1px solid var(--hair)}
+.fc .fc-price .fc-label{display:block;color:var(--gold);margin:0 0 20px}
+.fc .fc-price strong{display:block;font-size:clamp(28px,2.9vw,40px);font-weight:600;line-height:1.12;color:#fff;margin:0 0 16px}
+.fc .fc-price strong span{color:var(--gold)}
+.fc .fc-price p{font-size:16.5px;color:var(--soft);margin:0;max-width:460px}
+/* dove lavora */
+.fc .fc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.fc .fc-col{border-top:2px solid var(--navy);padding:24px 0 0}
+.fc .fc-col h3{font-family:'Geist',sans-serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.fc .fc-col p{font-size:16px;color:#3a4350;margin:0}
+/* robot compatibili + come si parte */
+.fc .fc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
+.fc .fc-two .fc-head{margin-bottom:24px}
+.fc .fc-links{display:grid;margin:28px 0 0;border-top:1px solid var(--line);max-width:640px}
+.fc .fc-links a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none}
+.fc .fc-links a::after{content:"\2192";color:var(--muted);font-weight:500}
+.fc .fc-links a:hover{color:var(--navy)}.fc .fc-links a:hover::after{color:var(--ink)}
+/* normativa */
+.fc .fc-box{border-left:3px solid var(--navy);background:var(--grey);padding:32px 36px;max-width:920px}
+.fc .fc-box p{font-size:16.5px;line-height:1.65;color:#2b333e}
+.fc .fc-box p:last-child{margin:0}
+/* domande */
+.fc .fc-faq{border-top:2px solid var(--navy);max-width:960px}
+.fc .fc-faq details{border-bottom:1px solid var(--line);margin:0;padding:0;background:none}
+.fc .fc-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:28px;padding:24px 0;font-size:19px;font-weight:600;line-height:1.35;color:var(--ink)}
+.fc .fc-faq summary::-webkit-details-marker{display:none}
+.fc .fc-faq summary::after{content:"+";flex:none;font-weight:400;font-size:28px;line-height:.9;color:var(--muted);transition:transform .2s}
+.fc .fc-faq details[open] summary::after{transform:rotate(45deg)}
+.fc .fc-faq details p{margin:0 0 26px;max-width:800px;font-size:16.5px;line-height:1.65;color:#3a4350}
+/* invito finale */
+.fc .fc-cta{background:var(--dark);color:#fff;padding:104px 0;border-top:1px solid var(--hair)}
+.fc .fc-cta-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end}
+.fc .fc-cta .fc-label{color:var(--soft);margin:0 0 20px}
+.fc .fc-cta .fc-h2{font-size:clamp(32px,3.8vw,52px);line-height:1.05}
+.fc .fc-cta p{font-size:18px;color:var(--soft);margin:0 0 28px}
+@media (max-width:1100px){
+.fc .fc-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.fc .fc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fc .fc-split{grid-template-columns:1fr;gap:40px}
+.fc-hero{background-position:calc(50% + 360px) 50%}
+}
+@media (max-width:860px){
+.fc-hero{background-image:none}
+.fc .fc-cols,.fc .fc-two,.fc .fc-cta-in{grid-template-columns:1fr;gap:44px}
+.fc .fc-prices{grid-template-columns:1fr}
+.fc .fc-price,.fc .fc-price+.fc-price{padding:32px 0;border-left:0}
+.fc .fc-price+.fc-price{border-top:1px solid var(--hair)}
+}
+@media (max-width:640px){
+.fc{font-size:16px}
+.fc .fc-wrap{padding:0 20px}
+.fc .fc-band,.fc .fc-cta{padding:68px 0}
+.fc .fc-band.fc-first{padding-top:4px}
+header.fc-hero.fc-ithero{padding-top:76px}
+section.fc-hero.fc-langhero{padding-top:101px}
+.fc.fc-hero-in{padding:16px 0 64px}
+.fc .fc-top{flex-direction:column;align-items:flex-start;font-size:13px}
+.fc .fc-langs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+.fc .fc-langs::-webkit-scrollbar{display:none}
+.fc .fc-kicker{margin:48px 0 16px}
+.fc .fc-lead,.fc-hero .fc .fc-lead{font-size:17.5px}
+.fc .fc-head{margin-bottom:36px}
+.fc .fc-intro{font-size:17.5px}
+.fc .fc-steps,.fc .fc-grid{grid-template-columns:1fr}
+.fc .fc-steps{gap:36px}
+.fc .fc-cell{padding:28px 24px 30px}
+.fc .fc-split{margin-top:64px;padding-top:36px}
+.fc .fc-table{font-size:14px}
+.fc .fc-table td:last-child::before{display:none}
+.fc .fc-box{padding:24px 22px}
+.fc .fc-faq summary{font-size:17.5px;padding:20px 0}
+.fc .fc-btns{flex-direction:column;align-items:stretch}
+.fc .fc-btn{justify-content:center}
+}
+/* schede: console, schermate, selettore dei robot */
+.fc .ps-tablist{display:flex;gap:0 4px;border-bottom:1px solid var(--line);margin:0 0 32px;overflow-x:auto;scrollbar-width:none}
+.fc .ps-tablist::-webkit-scrollbar{display:none}
+.fc .ps-tab{flex:none;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin:0 0 -1px;padding:12px 16px 14px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;color:var(--muted);cursor:pointer;text-align:left;letter-spacing:0;text-transform:none}
+.fc .ps-tab:hover{color:var(--ink)}
+.fc .ps-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.fc .ps-tab:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.fc .ps-tab small{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.fc .ps-panel{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:44px;align-items:start}
+.fc .ps-panel[hidden]{display:none}
+.fc .ps-media{margin:0;border:1px solid var(--line);background:#0b0d11;overflow:hidden;aspect-ratio:var(--ps-ar,16/10)}
+.fc .ps-media img,.fc .ps-media video{display:block;width:100%;height:100%;object-fit:contain}
+.fc .ps-cap h3{font-family:inherit;font-size:22px;font-weight:600;line-height:1.25;margin:4px 0 12px;color:inherit}
+.fc .ps-cap p{font-size:16px;line-height:1.6;color:#3a4350;margin:0 0 16px}
+.fc .ps-more{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding:0 0 2px}
+.fc .ps-more::after{content:"\2192"}
+.fc .ps-more:hover{border-color:var(--ink)}
+.fc .ps-soon{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--ink);background:var(--grey);border:1px solid var(--line);padding:2px 8px;margin:0 0 0 10px;vertical-align:3px}
+.fc .fc-dark .ps-tablist{border-color:var(--hair)}
+.fc .fc-dark .ps-tab{color:#8a929e}.fc .fc-dark .ps-tab:hover,.fc .fc-dark .ps-tab[aria-selected="true"]{color:#fff}
+.fc .fc-dark .ps-media{border-color:var(--hair)}
+.fc .fc-dark .ps-cap p{color:var(--soft)}
+.fc .ps-side{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:48px;align-items:start}
+.fc .ps-side .ps-tablist{flex-direction:column;border-bottom:0;border-left:1px solid var(--line);margin:0;overflow:visible;gap:0}
+.fc .ps-side .ps-tab{border-bottom:0;border-left:2px solid transparent;margin:0 0 0 -1px;padding:14px 18px}
+.fc .ps-side .ps-tab[aria-selected="true"]{border-left-color:var(--gold);background:var(--grey)}
+.fc .ps-side .ps-panel{grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:40px}
+.fc .ps-side .ps-media{background:#fff}
+.fc .ps-stack .ps-panel{grid-template-columns:1fr;gap:24px}
+.fc .ps-stack .ps-media{background:#eef0f3}
+.fc .ps-note{font-size:14px;line-height:1.55;color:var(--muted);margin:22px 0 0}
+.fc .fc-dark .ps-note{color:#8a929e}
+/* demo nel browser */
+.fc .ps-demo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.fc .ps-shot{position:relative;display:block;border:1px solid var(--hair);overflow:hidden;background:#000}
+.fc .ps-shot img{display:block;width:100%;height:auto;transition:transform .4s ease,opacity .2s}
+.fc .ps-shot:hover img{transform:scale(1.02);opacity:.88}
+.fc .ps-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.fc .ps-play svg{width:28px;height:28px;margin-left:4px}
+.fc .ps-demo .fc-h2{margin:0 0 18px}
+.fc .ps-demo .fc-intro{margin:0 0 28px}
+/* calcolo del canone */
+.fc .ps-calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center;margin:40px 0 0;padding:32px 0 0;border-top:1px solid var(--hair)}
+.fc .ps-calc h3{font-family:inherit;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 14px;color:#fff}
+.fc .ps-calc label{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin:0 0 10px}
+.fc .ps-calc label b{color:#fff;font-weight:600;font-size:18px}
+.fc .ps-calc input[type=range]{width:100%;margin:0;accent-color:var(--gold);cursor:pointer}
+.fc .ps-calc output{display:block;font-size:clamp(26px,2.6vw,36px);font-weight:600;line-height:1.15;color:#fff}
+.fc .ps-calc output span{color:var(--gold)}
+.fc .ps-calc .ps-y{font-size:16px;color:var(--soft);margin:8px 0 0}
+/* codice */
+.fc .ps-code{position:relative;border:1px solid var(--hair);background:#0b0d11;margin:0}
+.fc .ps-code pre{margin:0;padding:28px 26px 26px;overflow-x:auto;font:14.5px/1.7 'Geist Mono',ui-monospace,Menlo,Consolas,monospace;color:#e6e9ee;white-space:pre;background:none;border:0}
+.fc .ps-code .k{color:#8fb4ff}.fc .ps-code .s{color:#9fd8a8}.fc .ps-code .c{color:#7c8594}
+.fc .ps-copy{position:absolute;top:12px;right:12px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--hair);padding:8px 12px;cursor:pointer;border-radius:2px}
+.fc .ps-copy:hover{border-color:#8a929e}
+@media (max-width:1100px){
+.fc .ps-panel,.fc .ps-side .ps-panel{grid-template-columns:1fr;gap:24px}
+.fc .ps-side{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:32px}
+}
+@media (max-width:860px){
+.fc .ps-side{grid-template-columns:1fr;gap:20px}
+.fc .ps-side .ps-tablist{flex-direction:row;border-left:0;border-bottom:1px solid var(--line);overflow-x:auto}
+.fc .ps-side .ps-tab{border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px}
+.fc .ps-side .ps-tab[aria-selected="true"]{border-bottom-color:var(--gold);background:none}
+.fc .ps-demo,.fc .ps-calc{grid-template-columns:1fr;gap:28px}
+}
+/* Humanoid Studio: hero con la schermata dello Studio */
+.fc .hs-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.fc .hs-hero .fc-kicker{margin-top:64px}
+.fc .hs-hero .fc-h1{font-size:clamp(32px,3.2vw,46px);line-height:1.1}
+.fc .hs-shot{margin:64px 0 0;border:1px solid var(--hair);background:#0b0d11;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.fc .hs-shot img{display:block;width:100%;height:auto}
+/* mani */
+.fc .hs-hands{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 48px;margin:48px 0 0;padding:32px 0 0;border-top:1px solid var(--line)}
+.fc .hs-hands .fc-h3{margin:0}
+.fc .hs-hands p{font-size:16.5px;color:#3a4350;max-width:640px}
+.fc .hs-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0 0 18px;padding:0}
+.fc .hs-chips li{margin:0;border:1px solid var(--line);background:#fff;padding:8px 14px;font-size:15px;line-height:1.4}
+.fc .hs-chips b{font-weight:600}.fc .hs-chips span{color:var(--muted)}
+/* colonne su fondo scuro e link nelle colonne */
+.fc .fc-dark .fc-col{border-top-color:#3a4150}
+.fc .fc-dark .fc-col h3{color:#fff}.fc .fc-dark .fc-col p{color:var(--soft)}
+.fc .fc-col .ps-more{margin-top:16px}
+.fc .fc-cols-6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}
+/* codice */
+.fc .hs-code{max-width:900px}
+.fc .hs-code .ps-note{margin-top:14px}
+@media (max-width:1100px){
+.fc .hs-hero{grid-template-columns:1fr;gap:0}
+.fc .hs-shot{margin:44px 0 0;max-width:760px}
+.fc .hs-hands{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+.fc .hs-hero .fc-kicker{margin-top:40px}
+.fc .ps-code pre{font-size:13px;padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-MNLWZSN7" style="display:none;visibility:hidden" width="0"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Top Bar -->
+<div class="top-bar">
+<p>Unitree Italy distribution chain</p>
+</div>
+<!-- Navbar -->
+<nav class="navbar">
+<div class="container navbar-inner">
+<a class="logo" href="../en/index-en.html"><img alt="Abra Robotics" class="logo-img" src="../images/logo.webp"/></a>
+<div class="nav-links">
+<div class="nav-item-dropdown">
+<button class="nav-dropdown-trigger" type="button">Products <span class="nav-caret">▾</span></button>
+<div class="nav-dropdown-panel">
+<a href="../en/quadrupedi-en.html">Quadrupeds</a>
+<a href="../en/umanoidi-en.html">Humanoids</a>
+<a href="../en/accessori-en.html">Accessories</a>
+<a href="../en/catalogo-unitree-en.html">Full catalog</a>
+<a href="../en/listino-unitree-en.html">Price list</a>
+</div>
+</div>
+<a href="../en/listino-unitree-en.html">Prices</a>
+<a href="../en/assessment-en.html">Find the right robot</a>
+<a href="../en/finanziamenti-en.html">Financing</a>
+<div class="nav-item-dropdown">
+<button class="nav-dropdown-trigger" type="button">For whom <span class="nav-caret">▾</span></button>
+<div class="nav-dropdown-panel">
+<a href="../en/manifattura-logistica-en.html">Manufacturing &amp; Logistics</a>
+<a href="../en/universita-ricerca-en.html">Universities &amp; Research</a>
+</div>
+</div>
+<a href="../en/chi-siamo-en.html">About us</a>
+</div>
+<a class="btn btn-primary btn-sm" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" rel="noopener noreferrer" target="_blank">Book a call</a>
+<button aria-label="Menu" class="menu-toggle">
+<span></span>
+<span></span>
+</button>
+</div>
+</nav>
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+<div class="mobile-dropdown">
+<button class="mobile-dropdown-trigger" type="button">Products <span class="nav-caret">▾</span></button>
+<div class="mobile-dropdown-panel">
+<a href="../en/quadrupedi-en.html">Quadrupeds</a>
+<a href="../en/umanoidi-en.html">Humanoids</a>
+<a href="../en/accessori-en.html">Accessories</a>
+<a href="../en/catalogo-unitree-en.html">Full catalog</a>
+<a href="../en/listino-unitree-en.html">Price list</a>
+</div>
+</div>
+<a href="../en/listino-unitree-en.html">Prices</a>
+<a href="../en/assessment-en.html">Find the right robot</a>
+<a href="../en/finanziamenti-en.html">Financing</a>
+<div class="mobile-dropdown">
+<button class="mobile-dropdown-trigger" type="button">For whom <span class="nav-caret">▾</span></button>
+<div class="mobile-dropdown-panel">
+<a href="../en/manifattura-logistica-en.html">Manufacturing &amp; Logistics</a>
+<a href="../en/universita-ricerca-en.html">Universities &amp; Research</a>
+</div>
+</div>
+<a href="../en/chi-siamo-en.html">About us</a>
+<a class="btn btn-primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" rel="noopener noreferrer" target="_blank">Book a call</a>
+</div>
+<main class="fc">
+<section class="fc-hero fc-langhero">
+<div class="fc fc-hero-in"><div class="fc-wrap">
+<div class="fc-top"><nav class="fc-crumbs" aria-label="Breadcrumb"><a href="./">Roboti Unitree</a><span>/</span><b>Humanoid Studio</b></nav><nav class="fc-langs" aria-label="Jazyky"><a href="../tecnologia/humanoid-studio.html" hreflang="it">Italiano</a><a href="../en/humanoid-studio-en.html" hreflang="en">English</a><a href="../de/humanoid-studio.html" hreflang="de">Deutsch</a><a href="../fr/humanoid-studio.html" hreflang="fr">Français</a><a href="../es/humanoid-studio.html" hreflang="es">Español</a><a href="../nl/humanoid-studio.html" hreflang="nl">Nederlands</a><a href="../pl/humanoid-studio.html" hreflang="pl">Polski</a><a href="humanoid-studio.html" hreflang="cs" aria-current="page">Čeština</a><a href="../sv/humanoid-studio.html" hreflang="sv">Svenska</a><a href="../da/humanoid-studio.html" hreflang="da">Dansk</a><a href="../no/humanoid-studio.html" hreflang="nb">Norsk (bokmål)</a><a href="../fi/humanoid-studio.html" hreflang="fi">Suomi</a></nav></div>
+<div class="hs-hero"><div><p class="fc-label fc-kicker">Software · Humanoidní roboti</p>
+<h1 class="fc-h1">Humanoid Studio: software pro programování humanoidních robotů Unitree.</h1>
+<p class="fc-lead">Pracoviště pro humanoidy Unitree: naprogramujete úlohu, otestujete ji ve fyzikální simulaci, změříte, jak často se daří, robota natrénujete a nainstalujete nejlepší policy. Stejný program pak přejde na skutečného robota.</p>
+<p class="fc-chip">Unitree G1, G1-D, H2 a R1 · ruce Dex3-1, Dex1-1, Inspire a BrainCo</p>
+<div class="fc-btns"><a class="fc-btn fc-btn-gold" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" target="_blank" rel="noopener noreferrer">Domluvit hovor</a><a class="fc-btn fc-btn-line" href="../en/assessment-en.html">Poslat poptávku (anglicky)</a></div></div>
+<figure class="hs-shot"><img src="../images/software/hs/hs-configura-g1.webp" alt="Humanoid Studio: nastavení Unitree G1 s rukama Dex3-1" width="1600" height="1000" fetchpriority="high" decoding="async"/></figure></div>
+</div></div>
+</section>
+<section class="fc-band" id="screens"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">01</div><div class="fc-head"><h2 class="fc-h2">Studio na čtyřech obrazovkách.</h2><p class="fc-intro">Obrazovka je uspořádaná jako průmyslový učicí panel (teach pendant): vše, co uděláte tlačítky, jde udělat i v kódu. Obrazovky z italské verze.</p></div><div class="ps-tabs" data-ps-tabs style="--ps-ar:1600/1000"><div class="ps-tablist" role="tablist" aria-label="Studio na čtyřech obrazovkách."><button type="button" class="ps-tab" role="tab" id="schermate-t0" aria-controls="schermate-p0" aria-selected="true">Program</button><button type="button" class="ps-tab" role="tab" id="schermate-t1" aria-controls="schermate-p1" aria-selected="false" tabindex="-1">Senzory</button><button type="button" class="ps-tab" role="tab" id="schermate-t2" aria-controls="schermate-p2" aria-selected="false" tabindex="-1">Pohyb</button><button type="button" class="ps-tab" role="tab" id="schermate-t3" aria-controls="schermate-p3" aria-selected="false" tabindex="-1">Policy</button></div><div class="ps-panels"><div class="ps-panel" role="tabpanel" id="schermate-p0" aria-labelledby="schermate-t0"><figure class="ps-media"><img src="../images/software/hs/hs-programma-codice.webp" alt="Humanoid Studio: Úloha jako sled kroků." width="1600" height="1000" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Úloha jako sled kroků.</h3><p>Program je seznam číslovaných kroků: jdi, uchop, vlož do krabice, stiskni. Každý krok změníte jedním dotykem a stejný program je k dispozici v Pythonu.</p></div></div><div class="ps-panel" role="tabpanel" id="schermate-p1" aria-labelledby="schermate-t1" hidden><figure class="ps-media"><img src="../images/software/hs/hs-sensori.webp" alt="Humanoid Studio: Co robot vidí, živě." width="1600" height="1000" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Co robot vidí, živě.</h3><p>Kamera v hlavě, hloubka a 3D LiDAR. Rozpoznávání najde známé i běžné objekty, s nastavitelným prahem spolehlivosti.</p></div></div><div class="ps-panel" role="tabpanel" id="schermate-p2" aria-labelledby="schermate-t2" hidden><figure class="ps-media"><img src="../images/software/hs/hs-muovi.webp" alt="Humanoid Studio: Každý kloub pod kontrolou." width="1600" height="1000" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Každý kloub pod kontrolou.</h3><p>Připravené pózy, psané příkazy a ovládání každého kloubu nohou, pasu, paží a rukou, s nastavitelnou rychlostí a zastavením vždy po ruce.</p></div></div><div class="ps-panel" role="tabpanel" id="schermate-p3" aria-labelledby="schermate-t3" hidden><figure class="ps-media"><img src="../images/software/hs/hs-policy.webp" alt="Humanoid Studio: Policy v provozu a kandidátky." width="1600" height="1000" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Policy v provozu a kandidátky.</h3><p>Každá natrénovaná policy má svá měření: nainstalujete novou, jedním kliknutím se vrátíte k předchozí a stáhnete soubor pro skutečného robota.</p></div></div></div></div></div></section>
+<section class="fc-band fc-grey" id="steps"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">02</div><div class="fc-head"><h2 class="fc-h2">Od programu k policy ve čtyřech krocích.</h2><p class="fc-intro">Než se dostane ke skutečnému robotovi, projde každá úloha programováním, opakovanými zkouškami, tréninkem a instalací nejlepší policy.</p></div><ol class="fc-steps"><li><span class="fc-label">01 / 04</span><strong>Programování</strong><p>Úloha se skládá z bloků nebo popisuje slovy; robot ji provede ve fyzikální simulaci a výsledek přijde s měřeními a videem.</p></li><li><span class="fc-label">02 / 04</span><strong>Zkoušky</strong><p>Stejná úloha se opakuje za měnících se podmínek, například při jiné poloze objektu nebo strčení do trupu, a počítají se úspěchy.</p></li><li><span class="fc-label">03 / 04</span><strong>Trénink</strong><p>Posilované učení běží na GPU s tisíci roboty souběžně; křivku učení sledujete živě.</p></li><li><span class="fc-label">04 / 04</span><strong>Policy</strong><p>Nová policy se měří samostatně a zůstává kandidátkou: nainstaluje se, pokud zkouškou projde, a k předchozí se lze kdykoli vrátit.</p></li></ol></div></section>
+<section class="fc-band" id="benefits"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">03</div><div class="fc-head"><h2 class="fc-h2">Co získáte.</h2></div><div class="fc-grid"><article class="fc-cell"><h3>Integrované vidění</h3><p>Rozpoznávání objektů, měření hloubky a popis scény jsou připravené: žádný projekt nezačíná od nuly.</p></article><article class="fc-cell"><h3>Integrovaná manipulace</h3><p>Úchop a odložení rukama Dex3-1, Dex1-1, Inspire a BrainCo, už nastavenými pro podporované modely.</p></article><article class="fc-cell"><h3>Úlohy popsané slovy</h3><p>Operátor popíše práci přirozeným jazykem; Studio ji rozdělí na kroky a provede v simulaci.</p></article><article class="fc-cell"><h3>Změřené výsledky</h3><p>Každá úloha vrací výsledek krok za krokem, s měřeními a videem; opakované zkoušky dávají úspěšnost úlohy.</p></article><article class="fc-cell"><h3>Otevřené vývojářům</h3><p>Knihovna Python a nástroje MCP: Studio ovládáte z vlastního softwaru, testovací pipeline nebo z Claude Code.</p></article><article class="fc-cell"><h3>Vidění na místě</h3><p>Rozpoznávání objektů a popis scény běží na počítači Studia: u těchto funkcí obrázky neopouštějí vaši firmu.</p></article></div></div></section>
+<section class="fc-band fc-grey" id="functions"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">04</div><div class="fc-head"><h2 class="fc-h2">Funkce připravené k použití.</h2><p class="fc-intro">Každá funkce má své tlačítko: spustí úlohu na simulovaném robotovi a výsledek přijde s měřeními a obrázky.</p></div><div class="fc-cols fc-cols-6"><article class="fc-col"><h3>Dívá se a rozpoznává</h3><p>G1 rozpozná objekty před sebou kamerou v hlavě a popíše scénu.</p></article><article class="fc-col"><h3>Uchopí a vloží do krabice</h3><p>Uchopí zvolený objekt, přenese ho a vloží do krabice na balicím pracovišti.</p></article><article class="fc-col"><h3>Dojde ke stanovištím a stiskne tlačítka</h3><p>Robot dojde ke zvolenému stanovišti a stiskne požadované tlačítko.</p></article><article class="fc-col"><h3>Provede úlohu zadanou textem</h3><p>Práci popíšete přirozeným jazykem a Studio připraví plán kroků k provedení.</p></article><article class="fc-col"><h3>Mapa SLAM skladu</h3><p>H2 a R1 procházejí sklad po zastávkách a LiDARem v hlavě z něj vytvářejí mapu, i se strčeními do trupu během obchůzky.</p></article><article class="fc-col"><h3>Parametry robota</h3><p>Parametry robota se mění v jejich mezích a v případě potřeby se vracejí na tovární hodnoty.</p></article></div></div></section>
+<section class="fc-band fc-dark" id="demo"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">05</div><div class="ps-demo"><a class="ps-shot" href="../demo/umanoide/?vista=semplice" data-demo="Humanoid Studio: zadejte G1 úlohu" target="_blank" rel="noopener"><img src="../demo/umanoide/copertina.jpg" alt="Humanoid Studio: zadejte G1 úlohu" width="1920" height="1080" loading="lazy" decoding="async"/><span class="ps-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></a><div><h2 class="fc-h2">Vyzkoušejte Studio v prohlížeči.</h2><p class="fc-intro">G1 simulovaný ve skladu: vyberte úlohu, například postavit bednu na dopravník nebo zabalit a odeslat objednávku, a sledujte kroky, které robot provádí. Nic se neinstaluje.</p><div class="fc-btns"><a class="fc-btn fc-btn-gold" href="../demo/umanoide/?vista=semplice" data-demo="Humanoid Studio: zadejte G1 úlohu" target="_blank" rel="noopener">Otevřít demo</a></div><p class="ps-note">Rozhraní dema je v italštině.</p></div></div></div></section>
+<section class="fc-band" id="robot"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">06</div><div class="fc-head"><h2 class="fc-h2">Podporované roboty a ruce.</h2><p class="fc-intro">V nastavení vyberete model humanoida, ruce a senzory: kameru v hlavě, hloubku a 3D LiDAR. Scéna hned ukáže zvoleného robota.</p></div><div class="ps-tabs ps-side ps-stack" data-ps-tabs style="--ps-ar:1600/1000"><div class="ps-tablist" role="tablist" aria-label="Podporované roboty a ruce."><button type="button" class="ps-tab" role="tab" id="robot-t0" aria-controls="robot-p0" aria-selected="true">G1<small>humanoid 1,32 m</small></button><button type="button" class="ps-tab" role="tab" id="robot-t1" aria-controls="robot-p1" aria-selected="false" tabindex="-1">G1-D<small>trup na mobilní základně</small></button><button type="button" class="ps-tab" role="tab" id="robot-t2" aria-controls="robot-p2" aria-selected="false" tabindex="-1">H2<small>humanoid 1,82 m</small></button><button type="button" class="ps-tab" role="tab" id="robot-t3" aria-controls="robot-p3" aria-selected="false" tabindex="-1">R1<small>humanoid 1,23 m</small></button><button type="button" class="ps-tab" role="tab" id="robot-t4" aria-controls="robot-p4" aria-selected="false" tabindex="-1">H2-X<small>připravujeme</small></button></div><div class="ps-panels"><div class="ps-panel" role="tabpanel" id="robot-p0" aria-labelledby="robot-t0"><figure class="ps-media"><img src="../images/software/hs/hs-configura-g1.webp" alt="Humanoid Studio: Unitree G1 · humanoid 1,32 m" width="1600" height="1000" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Unitree G1 · humanoid 1,32 m</h3><p>Referenční platforma: program, opakované zkoušky, trénink a policy, s rukama Dex3-1, Dex1-1, Inspire nebo BrainCo.</p><a class="ps-more" href="unitree-g1.html">Karta robota</a></div></div><div class="ps-panel" role="tabpanel" id="robot-p1" aria-labelledby="robot-t1" hidden><figure class="ps-media"><img src="../images/software/hs/hs-configura-g1-d.webp" alt="Humanoid Studio: Unitree G1-D · trup na mobilní základně" width="1600" height="1000" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Unitree G1-D · trup na mobilní základně</h3><p>Trup G1 na mobilní základně, pro dvouruční balicí pracoviště nastavená na váš díl.</p><a class="ps-more" href="unitree-g1-d.html">Karta robota</a></div></div><div class="ps-panel" role="tabpanel" id="robot-p2" aria-labelledby="robot-t2" hidden><figure class="ps-media"><img src="../images/software/hs/hs-configura-h2.webp" alt="Humanoid Studio: Unitree H2 · humanoid 1,82 m" width="1600" height="1000" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Unitree H2 · humanoid 1,82 m</h3><p>Humanoid v lidské velikosti: obchůzky skladu se zastávkami, mapa SLAM, vidění na palubě a trénink chůze.</p><a class="ps-more" href="unitree-h2.html">Karta robota</a></div></div><div class="ps-panel" role="tabpanel" id="robot-p3" aria-labelledby="robot-t3" hidden><figure class="ps-media"><img src="../images/software/hs/hs-configura-r1.webp" alt="Humanoid Studio: Unitree R1 · humanoid 1,23 m" width="1600" height="1000" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Unitree R1 · humanoid 1,23 m</h3><p>Nejkompaktnější model: obchůzky se zastávkami a strčeními, mapa SLAM a policy chůze k instalaci na skutečného robota.</p><a class="ps-more" href="unitree-r1.html">Karta robota</a></div></div><div class="ps-panel" role="tabpanel" id="robot-p4" aria-labelledby="robot-t4" hidden><figure class="ps-media"><img src="../images/software/hs/hs-configura-h2-x.webp" alt="Humanoid Studio: Unitree H2-X" width="1600" height="940" loading="lazy" decoding="async"/></figure><div class="ps-cap"><h3>Unitree H2-X<span class="ps-soon">Připravujeme</span></h3><p>3D model a senzory jsou už k dispozici pro nastavení robota a zkoušky v simulaci; plné ovládání připravujeme.</p><a class="ps-more" href="unitree-h2-x.html">Karta robota</a></div></div></div></div><div class="hs-hands"><h3 class="fc-h3">Ruce.</h3><div><ul class="hs-chips"><li><b>Dex3-1</b> <span>· 3 prsty · 7 kloubů</span></li><li><b>Dex1-1</b> <span>· chapadlo</span></li><li><b>Inspire</b> <span>· 5 prstů</span></li><li><b>BrainCo</b> <span>· 5 prstů</span></li></ul><p>Tříprstá Dex3-1, chapadlo Dex1-1, pětiprsté Inspire a BrainCo: vyberete je v nastavení a Studio přizpůsobí úchopy a pohyby.</p><a class="ps-more" href="../en/accessori-en.html">Ruce a příslušenství</a></div></div></div></section>
+<section class="fc-band fc-dark" id="real-robot"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">07</div><div class="fc-head"><h2 class="fc-h2">Na skutečném robotovi, s bezpečností na svém místě.</h2><p class="fc-intro">Stejný program, trasa nebo policy jde do simulátoru nebo na skutečného robota, přes software, který na robotovi už běží.</p></div><div class="fc-cols"><article class="fc-col"><h3>Každý příkaz pod kontrolou</h3><p>Pohyb se povoluje výslovně; každý příkaz žádá potvrzení a dodržuje limity rychlosti a vzdálenosti, nastavitelné od 10 do 100 %.</p></article><article class="fc-col"><h3>Zastavení vždy k dispozici</h3><p>Tlačítko zastavení dosáhne na robota kdykoli, i během provádění příkazu, a pohyb přeruší.</p></article><article class="fc-col"><h3>Vše se zaznamenává</h3><p>Při prvním přístupu operátor potvrdí zamýšlené použití jménem a rolí; každý příkaz odeslaný robotovi zůstává v bezpečnostním záznamu.</p></article></div></div></section>
+<section class="fc-band fc-grey" id="developers"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">08</div><div class="fc-head"><h2 class="fc-h2">Pro vývojáře: stejný program v Pythonu.</h2><p class="fc-intro">Každý program vytvořený ve Studiu má svůj protějšek v Pythonu. Skript ovládá Studio pomocí adresy a přístupového tokenu: z vašeho softwaru, v testovací pipeline nebo z Claude Code s nástroji MCP. Chybějící funkci doplníte přes konektor MCP.</p></div><div class="hs-code"><figure class="ps-code"><button type="button" class="ps-copy" data-ps-copy="hs-sdk" data-ok="Zkopírováno">Kopírovat</button><pre><code id="hs-sdk"><span class="k">from</span> humanoid_studio <span class="k">import</span> HumanoidStudio, vai, prendi, metti_in_scatola
+
+hs = HumanoidStudio()          <span class="c"># indirizzo e token: HS_URL, HS_TOKEN</span>
+esito = hs.attendi(hs.passi([
+    vai(<span class="s">&quot;scaffale_oli&quot;</span>),
+    prendi(<span class="s">&quot;tanica di olio idraulico&quot;</span>),
+    vai(<span class="s">&quot;imballaggio&quot;</span>),
+    metti_in_scatola(),
+]))
+<span class="k">print</span>(esito.ok, esito.messaggio)</code></pre></figure><p class="ps-note">Příklad: G1 dojde k regálu, uchopí kanystr a vloží ho do krabice na balicím pracovišti (vai = jdi, prendi = uchop, metti_in_scatola = vlož do krabice).</p></div></div></section>
+<section class="fc-band" id="applications"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">09</div><div class="fc-head"><h2 class="fc-h2">Kde se používá.</h2></div><div class="fc-cols"><article class="fc-col"><h3>Logistika a sklad</h3><p>Odběr z přepravek a beden, kompletace objednávek, balení a nakládání na dopravník.</p></article><article class="fc-col"><h3>Výroba</h3><p>Vkládání dílů do přípravků, obsluha strojů a pracoviště navržená pro lidi.</p></article><article class="fc-col"><h3>Výzkum a vzdělávání</h3><p>Univerzitní laboratoře a výzkumná centra, která vyvíjejí a testují aplikace na humanoidech.</p></article></div></div></section>
+<section class="fc-band fc-grey"><div class="fc-wrap fc-two"><div><div class="fc-num fc-label" aria-hidden="true">11</div><div class="fc-head"><h2 class="fc-h2">Jak začít.</h2></div><p class="fc-text">Začínáme od vaší úlohy: pracoviště zrekonstruujeme v simulaci se skutečným robotem, rukama a objekty a ukážeme vám výsledek. Poté stejný program přejde na robota ve vašem prostředí, s validací a zaškolením vašeho týmu.</p></div><div><div class="fc-num fc-label" aria-hidden="true">12</div><div class="fc-head"><h2 class="fc-h2">S Abra Fleet Control.</h2></div><p class="fc-text">Abra Fleet Control řídí flotily čtyřnohých robotů Unitree: mapa, mise a navigace. Je to samostatný produkt a kupuje se zvlášť; oba lze ve stejném závodě používat společně.</p><div class="fc-links"><a href="fleet-control.html">Abra Fleet Control</a><a href="unitree-g1.html">Unitree G1</a><a href="unitree-h2.html">Unitree H2</a><a href="unitree-r1.html">Unitree R1</a></div></div></div></section>
+<section class="fc-band" id="faq"><div class="fc-wrap"><div class="fc-num fc-label" aria-hidden="true">13</div><div class="fc-head"><h2 class="fc-h2">Časté dotazy</h2></div><div class="fc-faq"><details><summary>Co je Humanoid Studio?</summary><p>Software Abra Robotics pro programování humanoidních robotů Unitree: nastavíte robota, popíšete úlohu, otestujete a změříte ji v simulaci, natrénujete policy a stejný program pak přejde na skutečného robota.</p></details><details><summary>Které roboty a ruce podporuje?</summary><p>Humanoidy Unitree G1, G1-D, H2 a R1, s rukama Dex3-1, Dex1-1, Inspire a BrainCo. Pro H2-X jsou už k dispozici 3D model a senzory; plné ovládání připravujeme.</p></details><details><summary>Je potřeba umět programovat?</summary><p>Ne. Úloha se skládá z bloků nebo popisuje slovy. Pro vývojáře je k dispozici knihovna Python se stejnými kroky jako blokový program a nástroje MCP.</p></details><details><summary>Lze trénovat nové chování?</summary><p>Ano. Studio trénuje policy posilovaným učením v simulaci, s tisíci roboty souběžně na GPU. Každá nová policy se změří a nainstaluje se, jen pokud projde zkouškou.</p></details><details><summary>Je simulace spolehlivá?</summary><p>Simulace včas odhalí konstrukční limity robota, jako je nosnost, rovnováha a pohyb. Skutečný test nenahrazuje: proto každý projekt pokračuje validací v prostředí zákazníka.</p></details><details><summary>Funguje to na skutečném robotovi?</summary><p>Ano. Studio komunikuje se skutečným robotem přes software, který na robotovi běží: program, trasa nebo policy přecházejí ze simulace na robota, s potvrzením každého příkazu, limity rychlosti a vzdálenosti a zastavením vždy k dispozici.</p></details><details><summary>Je Humanoid Studio součástí Abra Fleet Control?</summary><p>Ne. Jde o dva samostatné produkty, které se kupují zvlášť a lze je používat společně.</p></details><details><summary>Je to bezpečnostní komponenta?</summary><p>Ne. Humanoid Studio je aplikační software a nenahrazuje bezpečnostní opatření robota a zařízení, která je nutné posoudit pro každou aplikaci.</p></details></div></div></section>
+<section class="fc-cta" id="contact"><div class="fc-wrap fc-cta-in"><div><p class="fc-label">Humanoid Studio</p><h2 class="fc-h2">Vaše úloha na vašem humanoidovi.</h2></div><div><p>Popište nám práci a pracoviště: v simulaci posoudíme, jak ji robot provede, ještě před jakoukoli instalací.</p><div class="fc-btns"><a class="fc-btn fc-btn-gold" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" target="_blank" rel="noopener noreferrer">Domluvit hovor</a><a class="fc-btn fc-btn-line" href="../en/assessment-en.html">Poslat poptávku (anglicky)</a></div></div></div></section>
+</main>
+<footer class="footer">
+<div class="container footer-grid">
+<div class="footer-brand">
+<a class="logo" href="../en/index-en.html"><img alt="Abra Robotics" class="logo-img" src="../images/logo.webp"/></a>
+<p class="footer-desc">Applied robotics for companies, universities and research institutions. Hardware, custom software, training and dedicated technical support.</p>
+</div>
+<div class="footer-nav">
+<span class="footer-heading">Navigation</span>
+<a href="../en/manifattura-logistica-en.html">Manufacturing &amp; Logistics</a>
+<a href="../en/universita-ricerca-en.html">Universities &amp; Research</a>
+<a href="../en/assessment-en.html">Find the right robot</a>
+<a href="../en/finanziamenti-en.html">Financing</a>
+</div>
+<div class="footer-nav">
+<span class="footer-heading">Products</span>
+<a href="../en/manifattura-logistica-en.html#quadrupedi">Quadrupeds</a>
+<a href="../en/umanoidi-en.html">Humanoids</a>
+</div>
+<div class="footer-contact">
+<span class="footer-heading">Contact</span>
+<a href="mailto:info@abrarobotics.com">info@abrarobotics.com</a>
+<a href="https://www.linkedin.com/company/abra-robotics/" rel="noopener" target="_blank">LinkedIn</a>
+<p>Italy</p>
+<a class="btn btn-primary btn-sm" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ22FrpPdyPVRihi4eXPQlljTcG2toa8XF2d8W-QX-L9cKMaXqozq_YsHym56LEdTs9WsnqlTHeF" rel="noopener noreferrer" target="_blank">Book a call</a>
+</div>
+</div>
+<div class="container footer-bottom">
+<p class="footer-copy">© 2026 Abra Robotics. All rights reserved. Abra Robotics di Niccolò Mazzoleni, VAT IT04800170278, Viale Trieste 105, 30026 Portogruaro (VE), Italy. Caligo di Giovanni Pitton, VAT IT04982670277.</p>
+<nav aria-label="Legal" class="footer-legal"><a href="/en/privacy-policy-en.html">Privacy Policy</a> <a href="/en/cookie-policy-en.html">Cookie Policy</a> <a href="/en/condizioni-di-vendita-en.html">Terms of sale</a> <a href="/en/note-legali-en.html">Legal notice</a></nav>
+</div>
+</footer>
+<script defer src="../script.js"></script>
+<script defer src="../prodotti-software.js"></script>
+<script defer src="../demo-modal.js"></script>
+</body>
+</html>

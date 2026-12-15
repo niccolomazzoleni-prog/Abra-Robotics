@@ -500,3 +500,12 @@ HS = {
     related=[("software-en.html", "Software suite"), ("umanoidi-en.html", "Humanoid robots"), ("fleet-control-en.html", "Abra Fleet Control")],
 ),
 }
+
+# Altre lingue (de fr es nl pl cs sv da no fi): testi in software_testi_hs.py. Collegamenti interni verso le pagine
+# della stessa lingua; pulsanti, «Domande frequenti» e «Lingue» da data/lingue/<codice>.json (in genera_hs.py).
+from software_testi_hs import HS_LINGUE  # noqa: E402
+
+for _c, _d in HS_LINGUE.items():
+    HS[_c] = dict(_d, where_links=[None, None, None],
+                  related=[("fleet-control.html", "Abra Fleet Control"), ("unitree-g1.html", "Unitree G1"),
+                           ("unitree-h2.html", "Unitree H2"), ("unitree-r1.html", "Unitree R1")])
