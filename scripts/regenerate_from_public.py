@@ -95,6 +95,8 @@ def main() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "schema_spedizione.py")], check=False)
     # Product senza prezzo (su richiesta): via dai dati strutturati, Google li segna come errore
     subprocess.run([sys.executable, str(ROOT / "scripts" / "schema_senza_prezzo.py")], check=False)
+    # scheda Software (Humanoid Studio / Abra Fleet Control) nelle pagine dei robot: va rimessa dopo la rigenerazione
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "software_schede.py")], check=False)
     print(f"Rigenerate {created} schede · catalogo-unitree.html aggiornato")
 
 
