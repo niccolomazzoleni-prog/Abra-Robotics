@@ -366,6 +366,8 @@ def main() -> None:
         out = ROOT / page_path(code)
         out.write_text(product_page(code) if code in ("it", "en") else lang_page(code), encoding="utf-8")
         print("scritta", page_path(code))
+    import h2x_vetrina  # foto, schede e Humanoid Studio: restano anche rigenerando
+    h2x_vetrina.main()
 
 
 if __name__ == "__main__":
