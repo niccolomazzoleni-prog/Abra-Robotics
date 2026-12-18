@@ -706,3 +706,6 @@ VID_NOTE = {"it": "Il video è in inglese.", "en": "", "de": "Das Video ist auf 
             "no": "Videoen er på engelsk.", "fi": "Video on englanniksi."}
 for _c, _n in VID_NOTE.items():
     T[_c]["vid_note"] = _n
+
+# Abra Swarm (droni) tra i link correlati della pagina IT (le altre lingue: genera_fleet.lang_page), 18/12/2026
+T["it"]["related"] = list(T["it"]["related"]) + [("../tecnologia/abra-swarm.html", "Abra Swarm")]

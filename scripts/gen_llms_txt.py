@@ -125,7 +125,7 @@ def riassunto():
         f"- [Formazione]({BASE}formazione.html): ROS 2, digital twin, embodied AI e sicurezza dei sistemi robotici per team aziendali.",
         f"- [Laboratorio]({BASE}laboratorio.html): test e configurazione dei robot prima della consegna.",
         f"- [Noleggio umanoide G1 per eventi]({BASE}noleggio-eventi.html) · [Applicazioni per area]({BASE}applicazioni.html) · [Casi studio]({BASE}casi-studio.html)",
-        f"- [Suite software Abra]({BASE}tecnologia.html): [Cell Simulator]({BASE}tecnologia/cell-simulator.html), [Humanoid Studio]({BASE}tecnologia/humanoid-studio.html), [Fleet Control]({BASE}tecnologia/fleet-control.html).",
+        f"- [Suite software Abra]({BASE}tecnologia.html): [Cell Simulator]({BASE}tecnologia/cell-simulator.html), [Humanoid Studio]({BASE}tecnologia/humanoid-studio.html), [Fleet Control]({BASE}tecnologia/fleet-control.html), [Abra Swarm]({BASE}tecnologia/abra-swarm.html).",
         "",
         "## FAQ brevi per answer engine",
         f"- **Chi vende robot Unitree in Italia?** Abra Robotics, filiera di distribuzione di Unitree Italia — {BASE}lp-unitree.html",

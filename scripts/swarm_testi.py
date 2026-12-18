@@ -3,26 +3,26 @@
 
 Solo fatti del progetto (simulazione SIL con il modello di volo PX4 gz_x500, collegamento MAVLink predisposto):
 il volo sui droni reali e' «in arrivo» e richiede l'autorizzazione dell'operatore (regolamento UE, categoria specifica).
-Le immagini sono render della simulazione (missione dimostrativa su uno specchio d'acqua, solo mangime).
+Le immagini sono render della simulazione (nessuna persona, nessun animale).
 Altre lingue: swarm_testi_lingue.py (stesse chiavi).
 """
 
 SW = {
     "it": {
         "title": "Abra Swarm: software per sciami di droni PX4 | Abra Robotics",
-        "desc": "Abra Swarm è il software di Abra Robotics per coordinare sciami di droni: copertura dell'area, riconoscimento prudente, rilascio di precisione e ricarica automatica, sviluppati in simulazione con il modello di volo PX4.",
+        "desc": "Abra Swarm è il software di Abra Robotics per sciami di droni PX4: copertura dell'area, evitamento delle collisioni, riconoscimento prudente e ricarica automatica.",
         "label": "Software · Droni",
         "crumb": "Tecnologia",
         "h1": "Abra Swarm: il software per coordinare sciami di droni.",
-        "lead": "Più droni lavorano come una squadra: si dividono l'area, riconoscono i bersagli, eseguono la missione e rientrano da soli alla stazione di ricarica. Ogni missione si sviluppa e si misura prima in simulazione, con la fisica del drone.",
+        "lead": "Più droni lavorano come una squadra: si dividono l'area, evitano gli ostacoli e gli altri droni, riconoscono gli oggetti di interesse e rientrano da soli alla stazione di ricarica. Ogni missione si sviluppa e si misura prima in simulazione, con la fisica del drone.",
         "chip": "Droni PX4 · protocollo MAVLink · modello di volo Holybro X500",
-        "shot_alt": "Abra Swarm: drone in missione su uno specchio d'acqua, render dalla simulazione",
+        "shot_alt": "Abra Swarm: drone Holybro X500 V2 in volo, render dalla simulazione",
         "screens_h2": "La missione in quattro immagini.",
-        "screens_intro": "Render della simulazione. Missione dimostrativa: su uno specchio d'acqua lo sciame riconosce solo gli animali selezionati e rilascia il mangime con precisione.",
+        "screens_intro": "Render della simulazione: i droni volano con il modello fisico e ricevono i comandi della missione.",
         "screens": [
             ("Sciame", "Lo sciame si divide il lavoro", "I droni decollano dalla stazione e ognuno riceve la sua zona e il suo compito; le assegnazioni si aggiornano mentre la missione procede."),
-            ("Riconoscimento", "Riconosce, oppure si astiene", "La camera stabilizzata segue il bersaglio. Il riconoscimento prevede anche l'esito «non so»: se il margine è basso, il drone non agisce."),
-            ("Precisione", "Rilascio calcolato in volo", "Il punto di rilascio tiene conto di velocità, resistenza dell'aria, vento e flusso delle eliche."),
+            ("Evitamento", "Distanze di sicurezza sempre rispettate", "Ogni drone mantiene una distanza minima dagli altri e corregge la traiettoria verso ostacoli in movimento."),
+            ("Stazione", "Stazione di ricarica con piazzole", "La base ospita i droni tra una missione e l'altra: decollo, atterraggio e ricarica avvengono senza operatore."),
             ("Ricarica", "Rientro e ricarica automatici", "A batteria bassa il drone rientra, atterra sulla piazzola e riparte carico, mentre gli altri droni proseguono la missione."),
         ],
         "steps_h2": "Come lavora lo sciame.",
@@ -50,7 +50,7 @@ SW = {
             ("Carico pronto", "Il carico deve essere quello corretto e il dispositivo di rilascio pronto."),
             ("Tempi minimi", "Tra due azioni sullo stesso bersaglio passa sempre un intervallo minimo."),
             ("Geometria", "Quota, velocità ed errore di anticipo entro i limiti della finestra di rilascio."),
-            ("Ambiente", "Vento, persone, riva e uccelli in volo: se una condizione esce dai limiti, nessuna azione."),
+            ("Ambiente", "Vento, persone e ostacoli: se una condizione esce dai limiti, nessuna azione."),
         ],
         "real_h2": "Dalla simulazione al volo.",
         "real_intro": "Il software della missione resta lo stesso: cambia solo il collegamento con il drone.",
@@ -59,6 +59,14 @@ SW = {
             ("Firmware PX4", "La missione è predisposta per comandare il firmware PX4 tramite MAVLink, anche con più droni in simulazione."),
             ("Drone a terra", "Collegamento al drone reale con i motori disarmati, per verificare comunicazione e missione."),
             ("Volo autorizzato · In arrivo", "Missione sul drone reale, con l'autorizzazione dell'operatore secondo il regolamento europeo sui droni."),
+        ],
+        "drones_h2": "Droni supportati.",
+        "drones_intro": "Abra Swarm comanda droni con autopilota PX4 tramite il protocollo MAVLink.",
+        "drones": [
+            ("Holybro X500 V2", "PX4 · Pixhawk", "Modello di volo completo", "Massa, inerzie, motori, eliche e batteria del drone reale nella simulazione: le missioni si misurano prima del volo."),
+            ("Holybro S500 V2", "PX4 · Pixhawk", "Compatibile via MAVLink", "Quadricottero PX4 della stessa famiglia, comandato con la stessa interfaccia."),
+            ("Holybro X650", "PX4 · Pixhawk", "Compatibile via MAVLink", "Piattaforma PX4 più grande, per carichi e autonomia maggiori."),
+            ("Altri droni PX4", "MAVLink", "Su richiesta", "Multirotori con autopilota PX4: verifichiamo il modello sul vostro progetto."),
         ],
         "lines_h2": "Tre linee software, una per tipo di robot.",
         "lines": [
@@ -70,7 +78,7 @@ SW = {
         "faq_h2": "Domande frequenti",
         "faq": [
             ("Che cos'è Abra Swarm?", "È il software di Abra Robotics per coordinare sciami di droni: divide l'area tra i droni, riconosce i bersagli, esegue la missione con controlli di sicurezza e gestisce la ricarica. Ogni missione si sviluppa prima in simulazione."),
-            ("Con quali droni funziona?", "Con droni basati su PX4 e sul protocollo MAVLink. Il modello di volo di riferimento è l'Holybro X500 V2."),
+            ("Con quali droni funziona?", "Con droni dotati di autopilota PX4 e protocollo MAVLink: Holybro X500 V2, con il modello di volo completo, Holybro S500 V2 e Holybro X650. Per altri droni PX4 verifichiamo il modello sul vostro progetto."),
             ("È già in uso su droni reali?", "Oggi le missioni si sviluppano e si misurano in simulazione, con il modello di volo PX4. Il volo sui droni reali è in arrivo e richiede l'autorizzazione dell'operatore secondo il regolamento europeo sui droni."),
             ("Che differenza c'è con Abra Fleet Control e Humanoid Studio?", "Sono tre prodotti distinti: Abra Fleet Control per i robot quadrupedi, Humanoid Studio per gli umanoidi, Abra Swarm per i droni. Si acquistano separatamente e possono lavorare insieme."),
             ("Quanto costa Abra Swarm?", "Abra Swarm si configura sul progetto: il prezzo dipende dal numero di droni e dalla missione. Scriveteci per un preventivo."),
@@ -80,19 +88,19 @@ SW = {
     },
     "en": {
         "title": "Abra Swarm: software for PX4 drone swarms | Abra Robotics",
-        "desc": "Abra Swarm is Abra Robotics' software for coordinating drone swarms: area coverage, cautious recognition, precision release and automatic charging, developed in simulation with the PX4 flight model.",
+        "desc": "Abra Swarm is Abra Robotics' software for PX4 drone swarms: area coverage, collision avoidance, cautious recognition and automatic charging.",
         "label": "Software · Drones",
         "crumb": "Technology",
         "h1": "Abra Swarm: the software for coordinating drone swarms.",
-        "lead": "Several drones work as one team: they split the area, recognise targets, carry out the mission and return to the charging station on their own. Every mission is developed and measured in simulation first, with the drone's physics.",
+        "lead": "Several drones work as one team: they split the area, avoid obstacles and each other, recognise objects of interest and return to the charging station on their own. Every mission is developed and measured in simulation first, with the drone's physics.",
         "chip": "PX4 drones · MAVLink protocol · Holybro X500 flight model",
-        "shot_alt": "Abra Swarm: drone on a mission over a pond, render from the simulation",
+        "shot_alt": "Abra Swarm: Holybro X500 V2 drone in flight, render from the simulation",
         "screens_h2": "The mission in four images.",
-        "screens_intro": "Renders from the simulation. Demonstration mission: over a pond, the swarm recognises only the selected animals and releases feed with precision.",
+        "screens_intro": "Renders from the simulation: the drones fly with the physical model and receive the mission commands.",
         "screens": [
             ("Swarm", "The swarm shares the work", "The drones take off from the station and each one gets its own zone and task; assignments update as the mission goes on."),
-            ("Recognition", "It recognises, or it abstains", "The stabilised camera tracks the target. Recognition can also answer «unsure»: when the margin is low, the drone does not act."),
-            ("Precision", "Release computed in flight", "The release point accounts for speed, air drag, wind and rotor downwash."),
+            ("Avoidance", "Safety distances always kept", "Each drone keeps a minimum distance from the others and corrects its path around moving obstacles."),
+            ("Station", "Charging station with pads", "The base hosts the drones between missions: take-off, landing and charging happen without an operator."),
             ("Charging", "Automatic return and charging", "On low battery the drone returns, lands on its pad and takes off again charged, while the other drones carry on."),
         ],
         "steps_h2": "How the swarm works.",
@@ -120,7 +128,7 @@ SW = {
             ("Payload ready", "The payload must be the right one and the release device ready."),
             ("Minimum intervals", "A minimum interval always passes between two actions on the same target."),
             ("Geometry", "Altitude, speed and lead error within the limits of the release window."),
-            ("Environment", "Wind, people, shoreline and birds in flight: if any condition is out of limits, no action."),
+            ("Environment", "Wind, people and obstacles: if any condition is out of limits, no action."),
         ],
         "real_h2": "From simulation to flight.",
         "real_intro": "The mission software stays the same: only the link to the drone changes.",
@@ -129,6 +137,14 @@ SW = {
             ("PX4 firmware", "The mission is designed to command the PX4 firmware over MAVLink, also with several drones in simulation."),
             ("Drone on the ground", "Link to the real drone with the motors disarmed, to check communication and the mission."),
             ("Authorised flight · Coming soon", "Mission on the real drone, with the operator's authorisation under the EU drone regulation."),
+        ],
+        "drones_h2": "Supported drones.",
+        "drones_intro": "Abra Swarm commands drones running the PX4 autopilot over the MAVLink protocol.",
+        "drones": [
+            ("Holybro X500 V2", "PX4 · Pixhawk", "Complete flight model", "Mass, inertia, motors, propellers and battery of the real drone in the simulation: missions are measured before flight."),
+            ("Holybro S500 V2", "PX4 · Pixhawk", "Compatible over MAVLink", "PX4 quadcopter of the same family, commanded through the same interface."),
+            ("Holybro X650", "PX4 · Pixhawk", "Compatible over MAVLink", "Larger PX4 platform, for heavier payloads and longer endurance."),
+            ("Other PX4 drones", "MAVLink", "On request", "Multirotors running the PX4 autopilot: we check the model on your project."),
         ],
         "lines_h2": "Three software lines, one per robot type.",
         "lines": [
@@ -140,7 +156,7 @@ SW = {
         "faq_h2": "Frequently asked questions",
         "faq": [
             ("What is Abra Swarm?", "It is Abra Robotics' software for coordinating drone swarms: it splits the area between the drones, recognises targets, runs the mission with safety checks and manages charging. Every mission is developed in simulation first."),
-            ("Which drones does it work with?", "With drones based on PX4 and the MAVLink protocol. The reference flight model is the Holybro X500 V2."),
+            ("Which drones does it work with?", "With drones running the PX4 autopilot and the MAVLink protocol: Holybro X500 V2, with the complete flight model, Holybro S500 V2 and Holybro X650. For other PX4 drones we check the model on your project."),
             ("Is it already used on real drones?", "Today missions are developed and measured in simulation, with the PX4 flight model. Flight on real drones is coming soon and requires the operator's authorisation under the EU drone regulation."),
             ("How does it differ from Abra Fleet Control and Humanoid Studio?", "They are three separate products: Abra Fleet Control for quadruped robots, Humanoid Studio for humanoids, Abra Swarm for drones. They are bought separately and can work together."),
             ("How much does Abra Swarm cost?", "Abra Swarm is configured per project: the price depends on the number of drones and on the mission. Write to us for a quote."),

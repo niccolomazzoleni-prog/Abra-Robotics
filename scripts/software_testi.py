@@ -509,3 +509,9 @@ for _c, _d in HS_LINGUE.items():
     HS[_c] = dict(_d, where_links=[None, None, None],
                   related=[("fleet-control.html", "Abra Fleet Control"), ("unitree-g1.html", "Unitree G1"),
                            ("unitree-h2.html", "Unitree H2"), ("unitree-r1.html", "Unitree R1")])
+
+
+# Abra Swarm (droni) tra i link correlati di Humanoid Studio (pagina: scripts/genera_swarm.py), 18/12/2026
+for _c, _h in HS.items():
+    if all(_n != "Abra Swarm" for _, _n in _h["related"]):
+        _h["related"] = list(_h["related"]) + [({"en": "abra-swarm-en.html"}.get(_c, "abra-swarm.html"), "Abra Swarm")]
