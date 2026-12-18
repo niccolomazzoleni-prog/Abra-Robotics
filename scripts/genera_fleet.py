@@ -687,7 +687,7 @@ def lang_page(code: str) -> str:
     crumb_html = f'<a href="{home}">{esc(u["home"])}</a><span>/</span><b>Fleet Control</b>'
     ids = {"what": "features", "price": "pricing", "norm": "safety", "faq": "faq", "cta": "quote"}
     own_p = page_path(code)
-    links = ([("en/software-en.html", "Software suite"), ("en/quadrupedi-en.html", "Quadruped robots")] if code == "en" else []) + [(hs_path(code), "Humanoid Studio")]
+    links = ([("en/software-en.html", "Software suite"), ("en/quadrupedi-en.html", "Quadruped robots")] if code == "en" else []) + [(hs_path(code), "Humanoid Studio")] + [({"en": "en/abra-swarm-en.html"}.get(code, f"{code}/abra-swarm.html"), "Abra Swarm")]
     related = '<div class="fc-links">' + "".join(f'<a href="{rel(own_p, h)}">{esc(n)}</a>' for h, n in links) + "</div>"
     main = ('<main class="fc">\n<section class="fc-hero fc-langhero">\n' + hero_in(code, crumb_html, u["languages"], btns) + "</section>\n"
             + sections(code, btns, u["faq"], ids, related) + "</main>\n")
