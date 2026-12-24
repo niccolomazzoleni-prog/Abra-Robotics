@@ -1,9 +1,12 @@
 (()=>{
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('da')||'diretto';
 // Su abrarobotics.com la pagina e' statica: luci e conteggi stanno sul servizio.
-const API=/(^|\.)abrarobotics\.com$/.test(location.hostname)?'https://brain.gpitton.com/auguri-2026/':'';
+const EN=document.documentElement.lang==='en',R=EN?'../':'',L=(i,e)=>EN?e:i;
+const ERR={'Troppe luci in pochi minuti. Riprova tra poco.':'Too many lights in a few minutes. Try again shortly.','Nella dedica non si possono mettere link.':'Messages cannot contain links.','Riprova.':'Please try again.','Qualcosa non ha funzionato. Riprova.':'Something went wrong. Please try again.'};
+const testo=l=>EN&&l.en||l.dedica;
+const API=/(^|\.)abrarobotics\.com$/.test(location.hostname)?'https://brain.gpitton.com/auguri-2026/':R;
 const ev=e=>fetch(API+'api/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e,da:q}),keepalive:true}).catch(()=>{});
-const una={};const ev1=e=>{if(!una[e]){una[e]=1;ev(e)}};ev1('visita');
+const una={};const ev1=e=>{if(!una[e]){una[e]=1;ev(e)}};ev1('visita');if(EN)ev1('visita_en');{const a=$('lingua');if(q!=='diretto')a.href+='?da='+encodeURIComponent(q)}
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const v=$('v');$('via').onclick=()=>{$('via').hidden=true;v.controls=true;v.play().catch(()=>{});v.focus()};
 v.onplay=()=>ev1('video_avviato');v.ontimeupdate=()=>{if(v.currentTime>v.duration/2)ev1('video_meta')};v.onended=()=>ev1('video_finito');
@@ -13,7 +16,7 @@ const macchia=document.createElement('canvas');macchia.width=macchia.height=128;
 const img=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
 let G,F,P={},SP,AC,DR,W,H,D,B={},luci=[],scelta=null,volo=null,fin=null,num=[],fuochi=[],neve=[],vis=false,auto=true,ult=0,cam=-3,pan=0,panV=0,sporca=true;
 const maschera=document.createElement('canvas'),lume=document.createElement('canvas');
-async function formato(){const n=innerWidth<=820?'alto':'largo';if(F===n)return;F=n;P[n]??=Promise.all([img(n+'_spento.jpg'),img(n+'_acceso.jpg')]);const r=await P[n];if(F!==n)return;[SP,AC]=r;maschera.width=lume.width=SP.width/2;maschera.height=lume.height=SP.height/2;sporca=true;misura()}
+async function formato(){const n=innerWidth<=820?'alto':'largo';if(F===n)return;F=n;P[n]??=Promise.all([img(R+n+'_spento.jpg'),img(R+n+'_acceso.jpg')]);const r=await P[n];if(F!==n)return;[SP,AC]=r;maschera.width=lume.width=SP.width/2;maschera.height=lume.height=SP.height/2;sporca=true;misura()}
 function misura(){const r=c.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);c.width=W*D;c.height=H*D;if(!SP)return;
  // il fondale copre tutta la sezione; in largo resta ancorato a destra, dove c'e' l'albero
  const k=Math.max(W/SP.width,H/SP.height)*1.025,w=SP.width*k,h=SP.height*k;B={w,h,x:F==='largo'?(W-w)*.7:(W-w)/2,y:(H-h)*.42};
@@ -48,27 +51,27 @@ function giro(){if(!vis)return;requestAnimationFrame(giro);if(!SP||!DR)return;co
  if(!volo&&fin==null){if(auto&&t-cam>5.5){cam=t;const l=luci.filter(l=>l.dedica&&l!==scelta);if(l.length)mostra(l[Math.floor(Math.random()*l.length)])}
   if(scelta&&scelta.x!=null){const e=$('d'),w=e.offsetWidth,h=e.offsetHeight;let X=scelta.x+24,Y=scelta.y-h-14;if(X+w>W-12)X=scelta.x-w-24;e.style.transform=`translate(${Math.max(12,Math.min(W-w-12,X))}px,${Math.max(12,Math.min(H-h-12,Y))}px)`}}
 }
-function mostra(l){scelta=l;const e=$('d');if(l)e.textContent=l.dedica||(l.mia?'La tua luce':'Una luce senza dedica');e.classList.toggle('si',!!l)}
+function mostra(l){scelta=l;const e=$('d');if(l)e.textContent=testo(l)||(l.mia?L('La tua luce','Your light'):L('Una luce senza dedica','A light without a message'));e.classList.toggle('si',!!l)}
 let au;function suono(){if(!au)return;[[0,79],[.12,83],[.24,86],[.42,91]].forEach(([d,m])=>[1,2.76].forEach((r,i)=>{const o=au.createOscillator(),g=au.createGain(),t=au.currentTime+d;o.frequency.value=440*2**((m-69)/12)*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(i?.03:.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g).connect(au.destination);o.start(t);o.stop(t+1.9)}))}
-function contatore(){const n=luci.length;$('n').textContent=n;$('nt').textContent=n<100?`${n===1?'luce accesa':'luci accese'}. A 100 si accende la stella.`:'luci accese'}
+function contatore(){const n=luci.length;$('n').textContent=n;$('nt').textContent=n<100?L(`${n===1?'luce accesa':'luci accese'}. A 100 si accende la stella.`,`${n===1?'light':'lights'} on the tree. At 100 the star comes on.`):L('luci accese','lights on the tree')}
 function finale(){fuochi=[];cifre();fin=ora();mostra(null);sez.classList.add('show')}
-function dopo(i,d){$('f').hidden=true;$('poi').hidden=false;$('tit').textContent='La tua luce è accesa';$('sotto').textContent=`È la numero ${i+1} sull'albero. Consegna riuscita.${d?" La tua dedica comparirà agli altri appena l'avremo letta.":''}`}
+function dopo(i,d){$('f').hidden=true;$('poi').hidden=false;$('tit').textContent=L('La tua luce è accesa','Your light is on');$('sotto').textContent=L(`È la numero ${i+1} sull'albero. Consegna riuscita.${d?" La tua dedica comparirà agli altri appena l'avremo letta.":''}`,`It is number ${i+1} on the tree. Delivery successful.${d?' Others will see your message once we have read it.':''}`)}
 function consegnata(l){contatore();dopo(l.i,l.dedica);l.mia=1;mostra(l)}
 const mio=()=>{try{const n=JSON.parse(localStorage.getItem('auguri2026'));return Number.isInteger(n)?n:null}catch{return null}};
 async function carica(){const r=await fetch(API+'api/luci');if(!r.ok)throw 0;const d=await r.json(),m=mio();luci=d.luci.map(l=>({...l,mia:l.i===m}));sporca=true;contatore();if(m!=null&&luci[m])dopo(m)}
 const vai=()=>{if(F==='alto')sez.scrollIntoView({behavior:calmo?'auto':'smooth'})};
-$('f').onsubmit=async e=>{e.preventDefault();const b=$('fai'),f=new FormData($('f'));$('err').textContent='';b.disabled=true;b.textContent='Il drone sta partendo';try{au=au||new(window.AudioContext||window.webkitAudioContext)();au.resume()}catch{}
+$('f').onsubmit=async e=>{e.preventDefault();const b=$('fai'),f=new FormData($('f'));$('err').textContent='';b.disabled=true;b.textContent=L('Il drone sta partendo','The drone is taking off');try{au=au||new(window.AudioContext||window.webkitAudioContext)();au.resume()}catch{}
  try{const r=await fetch(API+'api/luci',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dedica:f.get('dedica'),sito:f.get('sito'),c:+f.get('c'),da:q})}),d=await r.json();if(!r.ok)throw new Error(d.errore);
   try{localStorage.setItem('auguri2026',d.i)}catch{}while(luci.length<d.i)luci.push({i:luci.length,c:0});const l={i:d.i,c:d.c,dedica:f.get('dedica').trim(),arrivo:1e9};luci.push(l);mostra(null);volo={t:ora(),l};document.activeElement?.blur();vai()}
- catch(z){$('err').textContent=z.message&&!/fetch|JSON|network/i.test(z.message)?z.message:'La luce non è partita. Controlla la connessione e riprova.';b.disabled=false;b.textContent='Accendi la luce'}};
+ catch(z){$('err').textContent=z.message&&!/fetch|JSON|network/i.test(z.message)?(EN&&ERR[z.message]||z.message):L('La luce non è partita. Controlla la connessione e riprova.','Your light did not take off. Check your connection and try again.');b.disabled=false;b.textContent=L('Accendi la luce','Send my light')}};
 $('mia').onclick=()=>{const l=luci[mio()];if(!l)return;auto=false;mostra(l);vai();setTimeout(()=>auto=true,7000)};
 $('riv').onclick=()=>{finale();vai()};
-$('passa').onclick=async()=>{const u=location.origin+location.pathname+'?da=condivisa';ev1('condiviso');if(navigator.share)navigator.share({title:'Accendi una luce',url:u}).catch(()=>{});else try{await navigator.clipboard.writeText(u);$('passa').textContent='Link copiato'}catch{$('passa').textContent=u}};
+$('passa').onclick=async()=>{const u=location.origin+location.pathname+'?da=condivisa';ev1('condiviso');if(navigator.share)navigator.share({title:L('Accendi una luce','Add a light'),url:u}).catch(()=>{});else try{await navigator.clipboard.writeText(u);$('passa').textContent=L('Link copiato','Link copied')}catch{$('passa').textContent=u}};
 $('sito').onclick=()=>ev1('sito');
 c.onpointermove=e=>{if(e.pointerType==='mouse'&&!calmo)panV=-(e.clientX/W-.5)*Math.min(26,B.w*.022)};
 c.onclick=e=>{if(volo||fin!=null)return;const r=c.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;let b=null,m=34;for(const l of luci){const d=Math.hypot(l.x-X,l.y-Y);if(d<m){m=d;b=l}}cam=ora()+3;mostra(b);if(b?.dedica)ev1('dedica_letta')};
 new IntersectionObserver(e=>{const o=vis;vis=e[0].isIntersecting;if(vis){ev1('albero_visto');if(!o)requestAnimationFrame(giro)}}).observe(sez);
 addEventListener('resize',()=>{misura();if(G)formato()});
-(async()=>{try{[G,DR]=await Promise.all([fetch('posizioni.json').then(r=>r.json()),img('drone.png')]);await formato();await carica();document.fonts.load('150px Michroma').then(cifre).catch(()=>{})}catch{$('n').textContent='';$('nt').textContent="L'albero non si carica. Ricarica la pagina."}})();
+(async()=>{try{[G,DR]=await Promise.all([fetch(R+'posizioni.json').then(r=>r.json()),img(R+'drone.png')]);await formato();await carica();document.fonts.load('150px Michroma').then(cifre).catch(()=>{})}catch{$('n').textContent='';$('nt').textContent=L("L'albero non si carica. Ricarica la pagina.",'The tree did not load. Please reload the page.')}})();
 setInterval(()=>{if(vis&&!volo&&fin==null&&!document.hidden)fetch(API+'api/luci').then(r=>r.json()).then(d=>{for(const l of d.luci){const o=luci[l.i];if(!o){luci.push({...l,arrivo:ora()});sporca=true}else if(l.dedica)o.dedica=l.dedica}contatore()}).catch(()=>{})},20000);
 })();
