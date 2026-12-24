@@ -9,7 +9,11 @@ const ev=e=>fetch(API+'api/evento',{method:'POST',headers:{'Content-Type':'appli
 const una={};const ev1=e=>{if(!una[e]){una[e]=1;ev(e)}};ev1('visita');if(EN)ev1('visita_en');{const a=$('lingua');if(q!=='diretto')a.href+='?da='+encodeURIComponent(q)}
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const v=$('v');$('via').onclick=()=>{$('via').hidden=true;v.controls=true;v.play().catch(()=>{});v.focus()};
-v.onplay=()=>ev1('video_avviato');v.ontimeupdate=()=>{if(v.currentTime>v.duration/2)ev1('video_meta')};v.onended=()=>ev1('video_finito');
+v.onplay=()=>ev1('video_avviato');
+// se la rete rallenta si vede un avviso; se resta fermo si ricarica dallo stesso punto (al massimo 4 volte)
+{let fermo=0,ultimo=-1,giri=0;setInterval(()=>{const attivo=!v.paused&&!v.ended||v.error;if(!attivo||(v.currentTime!==ultimo&&!v.error)){fermo=0;ultimo=v.currentTime;$('attesa').hidden=true;return}fermo++;if($('via').hidden&&fermo>1)$('attesa').hidden=false;
+ if((fermo>=8||v.error)&&giri<4){giri++;fermo=0;const t=v.currentTime;v.load();v.addEventListener('loadedmetadata',()=>{v.currentTime=t;v.play().catch(()=>{$('attesa').hidden=true})},{once:true})}},1000)}
+v.ontimeupdate=()=>{if(v.currentTime>v.duration/2)ev1('video_meta')};v.onended=()=>ev1('video_finito');
 const c=$('c'),x=c.getContext('2d'),sez=$('albero'),fr=n=>n-Math.floor(n),GA=2.399963,COL=['255,150,70','255,226,170','255,62,44'];
 const alone=COL.map(k=>{const s=document.createElement('canvas');s.width=s.height=128;const g=s.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.07,'rgba(255,250,240,1)');r.addColorStop(.13,`rgba(${k},.95)`);r.addColorStop(.32,`rgba(${k},.26)`);r.addColorStop(1,`rgba(${k},0)`);g.fillStyle=r;g.fillRect(0,0,128,128);return s});
 const macchia=document.createElement('canvas');macchia.width=macchia.height=128;{const g=macchia.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(.4,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
