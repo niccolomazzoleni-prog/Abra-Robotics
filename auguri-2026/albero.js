@@ -13,7 +13,7 @@ v.onplay=()=>ev1('video_avviato');
 // se la rete rallenta si vede un avviso; se resta fermo si ricarica dallo stesso punto (al massimo 4 volte)
 {let fermo=0,ultimo=-1,giri=0;setInterval(()=>{const attivo=!v.paused&&!v.ended||v.error;if(!attivo||(v.currentTime!==ultimo&&!v.error)){fermo=0;ultimo=v.currentTime;$('attesa').hidden=true;return}fermo++;if($('via').hidden&&fermo>1)$('attesa').hidden=false;
  if((fermo>=8||v.error)&&giri<4){giri++;fermo=0;const t=v.currentTime;v.load();v.addEventListener('loadedmetadata',()=>{v.currentTime=t;v.play().catch(()=>{$('attesa').hidden=true})},{once:true})}},1000)}
-v.ontimeupdate=()=>{if(v.currentTime>v.duration/2)ev1('video_meta')};v.onended=()=>ev1('video_finito');
+v.ontimeupdate=()=>{if(v.currentTime>v.duration/2)ev1('video_meta')};v.onended=()=>{ev1('video_finito');if(mio()==null){v.controls=false;$('poi2').hidden=false}};v.addEventListener('playing',()=>{$('poi2').hidden=true;v.controls=true});
 const c=$('c'),x=c.getContext('2d'),sez=$('albero'),fr=n=>n-Math.floor(n),GA=2.399963,COL=['255,150,70','255,226,170','255,62,44'];
 const alone=COL.map(k=>{const s=document.createElement('canvas');s.width=s.height=128;const g=s.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.07,'rgba(255,250,240,1)');r.addColorStop(.13,`rgba(${k},.95)`);r.addColorStop(.32,`rgba(${k},.26)`);r.addColorStop(1,`rgba(${k},0)`);g.fillStyle=r;g.fillRect(0,0,128,128);return s});
 const macchia=document.createElement('canvas');macchia.width=macchia.height=128;{const g=macchia.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(.4,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
@@ -49,7 +49,8 @@ const aiuto=s=>$('aiuto').textContent=s;
 const suggerisci=()=>aiuto(provato||guida||volo||!luci.length?'':L('Tocca le luci: suonano e si leggono','Touch the lights: they play and they talk'));
 const COME=dita?L('Trascina il drone sopra i rami e lascia','Drag the drone over the branches and let go'):L('Porta il drone sopra i rami e clicca per sganciare','Move the drone over the branches and click to drop');
 const fili=k=>150*k*300/640*.62;
-function parti(l){guida={l,x:-90,y:H*.3,vx:0,tx:W*(F==='alto'?.24:.45),ty:H*.24,ang:0,va:0,carico:true};mostra(null);sez.classList.add('guida');$('f').hidden=true;$('gu').hidden=false;$('tit').textContent=L("Portala sull'albero",'Take it to the tree');$('sotto').textContent=L('Puoi sganciarla dove vuoi. Se manchi i rami, si riprova.','Drop it anywhere you like. If you miss the branches, you get another go.');aiuto(COME);c.tabIndex=0;c.focus({preventScroll:true});ev1('drone_guidato');vai()}
+function parti(l){guida={l,x:-90,y:H*.3,vx:0,tx:W*(F==='alto'?.24:.45),ty:H*.24,ang:0,va:0,carico:true,mosso:ora()+1};mostra(null);sez.classList.add('guida');$('f').hidden=true;$('gu').hidden=false;$('tit').textContent=L("Portala sull'albero",'Take it to the tree');$('sotto').textContent=L('Guida tu il drone e sganciala dove vuoi. Se non tocchi niente, ci pensa lui.','Fly the drone and drop it wherever you like. If you do nothing, it flies itself.');aiuto(COME);c.tabIndex=0;c.focus({preventScroll:true});ev1('drone_guidato');vai()}
+function autopilota(){const g=guida;if(!g||g.posa)return;g.solo=true;const p=schermo(aPosto((Math.random()-.5)*.9,.3+Math.random()*.4));g.tx=p[0];g.ty=p[1]-fili((F==='alto'?.8:Math.max(.75,W/1500))*1.12)-H*.07;aiuto(L('Ci pensa il drone','The drone takes it from here'))}
 function finita(){guida=null;sez.classList.remove('guida');$('gu').hidden=true;c.tabIndex=-1;aiuto('')}
 function scoppio(X,Y,n,k){for(let i=0;i<n;i++){const a=i*GA,z=(.3+Math.sqrt(fr(i*.7548+.13)))*H*.0062;fuochi.push({X,Y,a:Math.cos(a)*z,b:Math.sin(a)*z-1.5,n:1,k:k??i%3})}}
 function sbuffo(X,Y,n){for(let i=0;i<n;i++)fiocchi.push({x:X+(Math.random()-.5)*70,y:Y+(Math.random()-.5)*34,a:(Math.random()-.5)*50,b:Math.random()*30-20,r:1+Math.random()*2.6,n:1});if(fiocchi.length>500)fiocchi.splice(0,fiocchi.length-500)}
@@ -57,13 +58,15 @@ async function atterra(X,Y){const g=guida,[u,v]=daSchermo(X,Y);g.cade=null;g.pos
  try{const i=await invia(g.l,g.posa);const l={i:i.i,c:i.c,dedica:g.l.dedica,p:g.posa,arrivo:ora()};while(luci.length<i.i)luci.push({i:luci.length,c:0});luci.push(l);sporca=true;via={t:ora(),x:g.x,y:g.y};finita();sbuffo(X,Y,30);suono();consegnata(l)}
  catch(z){finita();errore(z)}}
 function pilota(t,dt,kk){const g=guida,k=kk*1.12,f=fili(k),px=g.x;
+ if(!g.solo&&!g.giu&&g.carico&&!g.lascia&&t-g.mosso>5)autopilota();
+ if(g.solo&&g.carico&&!g.lascia&&Math.hypot(g.tx-g.x,g.ty-g.y)<14)g.lascia=t;
  g.x+=(g.tx-g.x)*(1-Math.exp(-dt*6));g.y+=(g.ty-g.y)*(1-Math.exp(-dt*6));const vx=(g.x-px)/Math.max(dt,.001);
  g.va+=(-g.ang*38-(vx-g.vx)*.0022/Math.max(dt,.008)*.35-g.va*2.6)*dt;g.ang=Math.max(-1,Math.min(1,g.ang+g.va*dt));g.vx=vx;
  if(g.lascia&&g.carico&&(t-g.lascia>.6||Math.hypot(g.tx-g.x,g.ty-g.y)<14)){g.carico=false;g.lascia=0;const X=g.x-Math.sin(g.ang)*f,Y=g.y+Math.cos(g.ang)*f;g.cade={x:X,y:Y,y0:Y,vx:Math.max(-260,Math.min(260,vx*.5)),vy:0};aiuto('')}
  drone(g.x,g.y,k,t,g.carico,g.l.c,g.ang);
  const o=g.cade;if(o){o.vy+=H*1.15*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;luce(o.x,o.y,40*k,g.l.c);
   if(o.y-o.y0>H*.045&&dentro(o.x,o.y,.97))atterra(o.x,o.y);
-  else if(o.y>B.y+B.h*(base()+.07)||o.x<-60||o.x>W+60){const X=Math.max(20,Math.min(W-20,o.x));g.cade=null;scoppio(X,o.y,90);sbuffo(X,o.y,40);botto();ev('consegna_fallita');g.torna=t+1.1;aiuto(L('Consegna da rivedere. Riprova.','That delivery needs work. Try again.'))}}
+  else if(o.y>B.y+B.h*(base()+.07)||o.x<-60||o.x>W+60){const X=Math.max(20,Math.min(W-20,o.x));g.cade=null;scoppio(X,o.y,90);sbuffo(X,o.y,40);botto();ev('consegna_fallita');g.torna=t+1.1;g.mosso=t+1.6;aiuto(L('Consegna da rivedere. Riprova.','That delivery needs work. Try again.'))}}
  if(g.torna&&t>g.torna){g.torna=0;g.carico=true;setTimeout(()=>{if(guida===g&&g.carico)aiuto(COME)},1600)}
  if(g.posa){const p=schermo(aPosto(...g.posa));luce(p[0],p[1],(30+6*Math.sin(t*9))*k,g.l.c)}}
 function luce(X,Y,r,col){x.save();x.globalCompositeOperation='lighter';x.globalAlpha=1;x.drawImage(alone[col],X-r,Y-r,2*r,2*r);x.restore()}
@@ -98,9 +101,9 @@ function botto(){if(!au)return;const q=au.currentTime,n=au.sampleRate*.7|0,b=au.
 let au;function suono(){if(!au)return;[[0,79],[.12,83],[.24,86],[.42,91]].forEach(([d,m])=>[1,2.76].forEach((r,i)=>{const o=au.createOscillator(),g=au.createGain(),t=au.currentTime+d;o.frequency.value=440*2**((m-69)/12)*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(i?.03:.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g).connect(au.destination);o.start(t);o.stop(t+1.9)}))}
 function contatore(){const n=luci.length;$('n').textContent=n;$('nt').textContent=n<100?L(`${n===1?'luce accesa':'luci accese'}. A 100 si accende la stella.`,`${n===1?'light':'lights'} on the tree. At 100 the star comes on.`):L('luci accese','lights on the tree')}
 function finale(){fuochi=[];cifre();fin=ora();mostra(null);sez.classList.add('show')}
-function dopo(i,d){$('f').hidden=true;$('poi').hidden=false;$('tit').textContent=L('La tua luce è accesa','Your light is on');$('sotto').textContent=L(`È la numero ${i+1} sull'albero. Consegna riuscita.${d?" La tua dedica è salvata: tu la vedi già, gli altri dopo un controllo.":''}`,`It is number ${i+1} on the tree. Delivery successful.${d?' Your message is saved: you can see it now, others will after a quick check.':''}`)}
+function dopo(i,d){$('f').hidden=true;$('poi').hidden=false;$('tit').textContent=d||ricordo()?.dedica?L('La tua dedica è sull\'albero','Your message is on the tree'):L('La tua luce è accesa','Your light is on');$('sotto').textContent=L(`È la numero ${i+1} sull'albero. Consegna riuscita.${d?" La tua dedica è salvata: tu la vedi già, gli altri dopo un controllo.":''}`,`It is number ${i+1} on the tree. Delivery successful.${d?' Your message is saved: you can see it now, others will after a quick check.':''}`)}
 async function invia(l,p){const r=await fetch(API+'api/luci',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dedica:l.dedica,sito:l.sito,c:l.c,p,da:q})}),d=await r.json();if(!r.ok)throw new Error(d.errore);try{localStorage.setItem('auguri2026v',JSON.stringify({i:d.i,dedica:l.dedica}))}catch{}return d}
-function errore(z){$('f').hidden=false;$('gu').hidden=true;$('tit').textContent=L('Accendi una luce','Add a light');$('err').textContent=z.message&&!/fetch|JSON|network/i.test(z.message)?(EN&&ERR[z.message]||z.message):L('La luce non è partita. Controlla la connessione e riprova.','Your light did not take off. Check your connection and try again.');$('err').scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'})}
+function errore(z){$('f').hidden=false;$('gu').hidden=true;$('tit').textContent=L('Lascia una dedica','Leave a message');$('err').textContent=z.message&&!/fetch|JSON|network/i.test(z.message)?(EN&&ERR[z.message]||z.message):L('La luce non è partita. Controlla la connessione e riprova.','Your light did not take off. Check your connection and try again.');$('err').scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'})}
 async function daSolo(l){try{const d=await invia(l);while(luci.length<d.i)luci.push({i:luci.length,c:0});const n={i:d.i,c:d.c,dedica:l.dedica,arrivo:1e9};luci.push(n);mostra(null);volo={t:ora(),l:n};vai()}catch(z){errore(z)}}
 function consegnata(l){contatore();dopo(l.i,l.dedica);l.mia=1;mostra(l)}
 // la propria luce resta su questo telefono; la vecchia numerazione (20) e' diventata la prima luce vera
@@ -111,18 +114,18 @@ const vai=()=>{if(F==='alto')sez.scrollIntoView({behavior:calmo?'auto':'smooth'}
 $('f').onsubmit=e=>{e.preventDefault();if(guida||volo||!SP||!DR)return;const f=new FormData($('f')),l={dedica:String(f.get('dedica')).trim(),sito:f.get('sito'),c:+f.get('c')};$('err').textContent='';
  if(/https?:|www\.|[\w-]+\.(com|it|net|ru|io)\b/i.test(l.dedica)){const m='Nella dedica non si possono mettere link.';$('err').textContent=EN?ERR[m]:m;return}
  fin=null;sez.classList.remove('show');audio();document.activeElement?.blur();if(calmo)daSolo(l);else parti(l)};
-$('solo').onclick=()=>{if(!guida||guida.posa)return;const l=guida.l;finita();daSolo(l)};
+$('solo').onclick=()=>{if(guida?.carico&&!guida.solo){autopilota();vai()}};
 $('mia').onclick=()=>{const l=luci[mio()];if(!l)return;auto=false;mostra(l);vai();setTimeout(()=>auto=true,7000)};
 $('riv').onclick=()=>{finale();vai()};
 $('passa').onclick=async()=>{const u=location.origin+location.pathname+'?da=condivisa';ev1('condiviso');if(navigator.share)navigator.share({title:L('Accendi una luce','Add a light'),url:u}).catch(()=>{});else try{await navigator.clipboard.writeText(u);$('passa').textContent=L('Link copiato','Link copied')}catch{$('passa').textContent=u}};
 $('sito').onclick=()=>ev1('sito');
 const punto=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const vicina=(X,Y,m)=>{let b=null;for(const l of luci){const d=Math.hypot(l.x-X,l.y-Y);if(d<m){m=d;b=l}}return b};
-const mira=e=>{const[X,Y]=punto(e);guida.tx=Math.max(20,Math.min(W-20,X));guida.ty=Math.max(24,Math.min(H*.9,Y-(e.pointerType==='mouse'?0:80)))};
+const mira=e=>{if(guida.solo)return;guida.mosso=ora();const[X,Y]=punto(e);guida.tx=Math.max(20,Math.min(W-20,X));guida.ty=Math.max(24,Math.min(H*.9,Y-(e.pointerType==='mouse'?0:80)))};
 c.onpointerdown=e=>{if(guida){c.setPointerCapture(e.pointerId);mira(e);guida.giu=true}};
 c.onpointermove=e=>{if(guida){if(e.pointerType==='mouse'||guida.giu)mira(e);return}if(volo||via||fin!=null)return;if(e.pointerType==='mouse'&&!calmo)panV=-(e.clientX/W-.5)*Math.min(26,B.w*.022);const l=vicina(...punto(e),e.pointerType==='mouse'?20:30);if(l&&l!==c.sotto){nota(l);if(l.dedica){cam=ora()+3;mostra(l)}}c.sotto=l};
-c.onpointerup=e=>{if(guida?.giu){guida.giu=false;mira(e);if(guida.carico)guida.lascia=ora()}};c.onpointercancel=()=>{if(guida)guida.giu=false};
-c.onkeydown=e=>{if(!guida)return;const p=Math.max(22,W*.03),k={ArrowLeft:[-p,0],ArrowRight:[p,0],ArrowUp:[0,-p],ArrowDown:[0,p]}[e.key];if(k){guida.tx=Math.max(20,Math.min(W-20,guida.tx+k[0]));guida.ty=Math.max(24,Math.min(H*.9,guida.ty+k[1]));e.preventDefault()}else if((e.key===' '||e.key==='Enter')&&guida.carico){guida.lascia=ora();e.preventDefault()}};
+c.onpointerup=e=>{if(guida?.giu){guida.giu=false;mira(e);if(guida.carico&&!guida.solo)guida.lascia=ora()}};c.onpointercancel=()=>{if(guida)guida.giu=false};
+c.onkeydown=e=>{if(!guida||guida.solo)return;guida.mosso=ora();const p=Math.max(22,W*.03),k={ArrowLeft:[-p,0],ArrowRight:[p,0],ArrowUp:[0,-p],ArrowDown:[0,p]}[e.key];if(k){guida.tx=Math.max(20,Math.min(W-20,guida.tx+k[0]));guida.ty=Math.max(24,Math.min(H*.9,guida.ty+k[1]));e.preventDefault()}else if((e.key===' '||e.key==='Enter')&&guida.carico){guida.lascia=ora();e.preventDefault()}};
 c.onclick=e=>{if(guida||volo||via||fin!=null)return;audio();const[X,Y]=punto(e),b=vicina(X,Y,34),s=schermo(G[F].stella);cam=ora()+3;
  if(Math.hypot(X-s[0],Y-s[1])<40&&luci.length<100){const n=100-luci.length;mostra({x:s[0],y:s[1],dedica:L(n===1?'Manca una luce alla stella.':`Mancano ${n} luci alla stella.`,n===1?'One more light for the star.':`${n} more lights for the star.`)})}
  else if(b){nota(b);sbuffo(b.x,b.y,8);mostra(b);if(b.dedica)ev1('dedica_letta')}else{mostra(null);if(dentro(X,Y,1.1)){scossa=ora();sbuffo(X,Y,calmo?10:46);[...luci].sort((p,q)=>Math.hypot(p.x-X,p.y-Y)-Math.hypot(q.x-X,q.y-Y)).slice(0,4).forEach((l,i)=>setTimeout(()=>nota(l),i*90))}}
