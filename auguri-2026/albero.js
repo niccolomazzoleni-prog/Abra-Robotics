@@ -4,6 +4,9 @@ const $=i=>document.getElementById(i),q=new URLSearchParams(location.search).get
 const EN=document.documentElement.lang==='en',R=EN?'../':'',L=(i,e)=>EN?e:i;
 const ERR={'Troppe luci in pochi minuti. Riprova tra poco.':'Too many lights in a few minutes. Try again shortly.','Nella dedica non si possono mettere link.':'Messages cannot contain links.','Riprova.':'Please try again.','Qualcosa non ha funzionato. Riprova.':'Something went wrong. Please try again.'};
 const testo=l=>EN&&l.en||l.dedica;
+// luci senza dedica: un «Buon Natale» in una lingua diversa, a rotazione
+const NATALE=['Buon Natale','Merry Christmas','Joyeux Noël','Frohe Weihnachten','Feliz Navidad','God jul','Feliz Natal','Vrolijk kerstfeest','メリークリスマス','Wesołych Świąt','Glædelig jul','Καλά Χριστούγεννα','Hyvää joulua','圣诞快乐','Crăciun fericit','Boldog karácsonyt','메리 크리스마스','Veselé Vánoce'];
+const augurio=l=>NATALE[(l.i||0)%NATALE.length];
 const API=/(^|\.)abrarobotics\.com$/.test(location.hostname)?'https://brain.gpitton.com/auguri-2026/':R;
 const ev=e=>fetch(API+'api/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e,da:q}),keepalive:true}).catch(()=>{});
 const una={};const ev1=e=>{if(!una[e]){una[e]=1;ev(e)}};ev1('visita');if(EN)ev1('visita_en');{const a=$('lingua');if(q!=='diretto')a.href+='?da='+encodeURIComponent(q)}
@@ -89,10 +92,10 @@ function giro(){if(!vis)return;requestAnimationFrame(giro);if(!SP||!DR)return;co
  if(fuochi.length){x.globalCompositeOperation='lighter';for(const f of fuochi){const X=f.X,Y=f.Y;f.X+=f.a;f.Y+=f.b;f.a*=.965;f.b=f.b*.965+.035;f.n-=.0125;x.globalAlpha=Math.max(0,f.n);x.strokeStyle=`rgb(${COL[f.k]})`;x.lineWidth=1.8;x.beginPath();x.moveTo(X-f.a*3,Y-f.b*3);x.lineTo(f.X,f.Y);x.stroke()}fuochi=fuochi.filter(f=>f.n>0);x.globalCompositeOperation='source-over'}
  x.fillStyle='#F4F2EE';if(fiocchi.length){for(const f of fiocchi){f.b+=150*dt;f.a*=1-1.2*dt;f.x+=f.a*dt;f.y+=f.b*dt;f.n-=dt*.75;x.globalAlpha=Math.max(0,f.n)*.9;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}fiocchi=fiocchi.filter(f=>f.n>0)}
  for(const f of neve){if(!calmo){f.y+=f.v;f.x+=Math.sin(t*.7+f.z*20)*.35+.12;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}if(f.x>W+4)f.x=-4}x.globalAlpha=.22+.4*f.z;x.beginPath();x.arc(f.x+pan*f.z*2,f.y,f.r,0,7);x.fill()}x.globalAlpha=1;
- if(!volo&&!guida&&!via&&fin==null){if(auto&&t-cam>5.5){cam=t;const l=luci.filter(l=>l.dedica&&l!==scelta);if(l.length)mostra(l[Math.floor(Math.random()*l.length)])}
+ if(!volo&&!guida&&!via&&fin==null){if(auto&&t-cam>5.5){cam=t;const l=luci.filter(l=>l!==scelta);if(l.length)mostra(l[Math.floor(Math.random()*l.length)])}
   if(scelta&&scelta.x!=null){const e=$('d'),w=e.offsetWidth,h=e.offsetHeight;let X=scelta.x+24,Y=scelta.y-h-14;if(X+w>W-12)X=scelta.x-w-24;e.style.transform=`translate(${Math.max(12,Math.min(W-w-12,X))}px,${Math.max(12,Math.min(H-h-12,Y))}px)`}}
 }
-function mostra(l){scelta=l;const e=$('d');if(l)e.textContent=testo(l)||(l.mia?L('La tua luce','Your light'):L('Una luce senza dedica','A light without a message'));e.classList.toggle('si',!!l)}
+function mostra(l){scelta=l;const e=$('d');if(l)e.textContent=testo(l)||(l.mia?L('La tua luce: ','Your light: '):'')+augurio(l);e.classList.toggle('si',!!l)}
 const audio=()=>{try{au=au||new(window.AudioContext||window.webkitAudioContext)();au.resume()}catch{}};
 // ogni luce e' una nota: piu' in alto sta, piu' e' acuta
 const SCALA=[60,62,64,67,69,72,74,76,79,81,84,86,88];
@@ -123,7 +126,7 @@ const punto=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clie
 const vicina=(X,Y,m)=>{let b=null;for(const l of luci){const d=Math.hypot(l.x-X,l.y-Y);if(d<m){m=d;b=l}}return b};
 const mira=e=>{if(guida.solo)return;guida.mosso=ora();const[X,Y]=punto(e);guida.tx=Math.max(20,Math.min(W-20,X));guida.ty=Math.max(24,Math.min(H*.9,Y-(e.pointerType==='mouse'?0:80)))};
 c.onpointerdown=e=>{if(guida){c.setPointerCapture(e.pointerId);mira(e);guida.giu=true}};
-c.onpointermove=e=>{if(guida){if(e.pointerType==='mouse'||guida.giu)mira(e);return}if(volo||via||fin!=null)return;if(e.pointerType==='mouse'&&!calmo)panV=-(e.clientX/W-.5)*Math.min(26,B.w*.022);const l=vicina(...punto(e),e.pointerType==='mouse'?20:30);if(l&&l!==c.sotto){nota(l);if(l.dedica){cam=ora()+3;mostra(l)}}c.sotto=l};
+c.onpointermove=e=>{if(guida){if(e.pointerType==='mouse'||guida.giu)mira(e);return}if(volo||via||fin!=null)return;if(e.pointerType==='mouse'&&!calmo)panV=-(e.clientX/W-.5)*Math.min(26,B.w*.022);const l=vicina(...punto(e),e.pointerType==='mouse'?20:30);if(l&&l!==c.sotto){nota(l);cam=ora()+3;mostra(l)}c.sotto=l};
 c.onpointerup=e=>{if(guida?.giu){guida.giu=false;mira(e);if(guida.carico&&!guida.solo)guida.lascia=ora()}};c.onpointercancel=()=>{if(guida)guida.giu=false};
 c.onkeydown=e=>{if(!guida||guida.solo)return;guida.mosso=ora();const p=Math.max(22,W*.03),k={ArrowLeft:[-p,0],ArrowRight:[p,0],ArrowUp:[0,-p],ArrowDown:[0,p]}[e.key];if(k){guida.tx=Math.max(20,Math.min(W-20,guida.tx+k[0]));guida.ty=Math.max(24,Math.min(H*.9,guida.ty+k[1]));e.preventDefault()}else if((e.key===' '||e.key==='Enter')&&guida.carico){guida.lascia=ora();e.preventDefault()}};
 c.onclick=e=>{if(guida||volo||via||fin!=null)return;audio();const[X,Y]=punto(e),b=vicina(X,Y,34),s=schermo(G[F].stella);cam=ora()+3;
@@ -133,5 +136,5 @@ c.onclick=e=>{if(guida||volo||via||fin!=null)return;audio();const[X,Y]=punto(e),
 new IntersectionObserver(e=>{const o=vis;vis=e[0].isIntersecting;if(vis){ev1('albero_visto');if(!o)requestAnimationFrame(giro)}}).observe(sez);
 addEventListener('resize',()=>{misura();if(G)formato()});
 (async()=>{try{[G,DR]=await Promise.all([fetch(R+'posizioni.json').then(r=>r.json()),img(R+'drone.png')]);await formato();await carica();suggerisci();document.fonts.load('150px Michroma').then(cifre).catch(()=>{})}catch{$('n').textContent='';$('nt').textContent=L("L'albero non si carica. Ricarica la pagina.",'The tree did not load. Please reload the page.')}})();
-setInterval(()=>{if(vis&&!volo&&!guida&&!via&&fin==null&&!document.hidden)fetch(API+'api/luci').then(r=>r.json()).then(d=>{for(const l of d.luci){const o=luci[l.i];if(!o){const n={...l,arrivo:ora()};luci.push(n);sporca=true;cam=ora()+2;mostra(n);if(!l.dedica)$('d').textContent=L('Qualcuno ha appena acceso questa luce','Someone just added this light')}else if(l.dedica)o.dedica=l.dedica}contatore()}).catch(()=>{})},20000);
+setInterval(()=>{if(vis&&!volo&&!guida&&!via&&fin==null&&!document.hidden)fetch(API+'api/luci').then(r=>r.json()).then(d=>{for(const l of d.luci){const o=luci[l.i];if(!o){const n={...l,arrivo:ora()};luci.push(n);sporca=true;cam=ora()+2;mostra(n);if(!l.dedica)$('d').textContent=L('Una luce nuova: ','A new light: ')+augurio(l)}else if(l.dedica)o.dedica=l.dedica}contatore()}).catch(()=>{})},20000);
 })();
