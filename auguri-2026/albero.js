@@ -16,7 +16,9 @@ v.onplay=()=>ev1('video_avviato');
 // se la rete rallenta si vede un avviso; se resta fermo si ricarica dallo stesso punto (al massimo 4 volte)
 {let fermo=0,ultimo=-1,giri=0;setInterval(()=>{const attivo=!v.paused&&!v.ended||v.error;if(!attivo||(v.currentTime!==ultimo&&!v.error)){fermo=0;ultimo=v.currentTime;$('attesa').hidden=true;return}fermo++;if($('via').hidden&&fermo>1)$('attesa').hidden=false;
  if((fermo>=8||v.error)&&giri<4){giri++;fermo=0;const t=v.currentTime;v.load();v.addEventListener('loadedmetadata',()=>{v.currentTime=t;v.play().catch(()=>{$('attesa').hidden=true})},{once:true})}},1000)}
-v.ontimeupdate=()=>{if(v.currentTime>v.duration/2)ev1('video_meta')};v.onended=()=>{ev1('video_finito');if(mio()==null){v.controls=false;$('poi2').hidden=false}};v.addEventListener('playing',()=>{$('poi2').hidden=true;v.controls=true});
+v.ontimeupdate=()=>{if(v.currentTime>v.duration/2)ev1('video_meta')};v.onended=()=>{ev1('video_finito');if(mio()==null){v.controls=false;$('poi2').hidden=false;try{document.fullscreenElement?document.exitFullscreen():v.webkitDisplayingFullscreen&&v.webkitExitFullscreen()}catch{}
+ // finito il video si va da soli al modulo, se la persona e' ancora li' e non sta gia' scorrendo
+ const y=scrollY;setTimeout(()=>{const r=v.getBoundingClientRect();if(mio()==null&&v.ended&&Math.abs(scrollY-y)<60&&r.bottom>0&&r.top<innerHeight)alModulo()},1400)}};v.addEventListener('playing',()=>{$('poi2').hidden=true;v.controls=true});
 const c=$('c'),x=c.getContext('2d'),sez=$('albero'),fr=n=>n-Math.floor(n),GA=2.399963,COL=['255,150,70','255,226,170','255,62,44'];
 const alone=COL.map(k=>{const s=document.createElement('canvas');s.width=s.height=128;const g=s.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.07,'rgba(255,250,240,1)');r.addColorStop(.13,`rgba(${k},.95)`);r.addColorStop(.32,`rgba(${k},.26)`);r.addColorStop(1,`rgba(${k},0)`);g.fillStyle=r;g.fillRect(0,0,128,128);return s});
 const macchia=document.createElement('canvas');macchia.width=macchia.height=128;{const g=macchia.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(.4,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
@@ -117,6 +119,13 @@ const vai=()=>{if(F==='alto')sez.scrollIntoView({behavior:calmo?'auto':'smooth'}
 $('f').onsubmit=e=>{e.preventDefault();if(guida||volo||!SP||!DR)return;const f=new FormData($('f')),l={dedica:String(f.get('dedica')).trim(),sito:f.get('sito'),c:+f.get('c')};$('err').textContent='';
  if(/https?:|www\.|[\w-]+\.(com|it|net|ru|io)\b/i.test(l.dedica)){const m='Nella dedica non si possono mettere link.';$('err').textContent=EN?ERR[m]:m;return}
  fin=null;sez.classList.remove('show');audio();document.activeElement?.blur();if(calmo)daSolo(l);else parti(l)};
+// al modulo, non all'albero: sul telefono sta piu' in basso
+const alModulo=scrivi=>{(F==='alto'?$('tit'):sez).scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});if(scrivi&&!$('f').hidden)$('f').dedica.focus({preventScroll:true})};
+for(const b of [$('barra'),$('poi2'),document.querySelector('.giu')])b.onclick=e=>{e.preventDefault();alModulo(true)};
+const frasi=[...$('pronte').children],segna=()=>frasi.forEach(b=>b.setAttribute('aria-pressed',b.textContent===$('f').dedica.value));
+frasi.forEach(b=>b.onclick=()=>{$('f').dedica.value=$('f').dedica.value===b.textContent?'':b.textContent;segna()});$('f').dedica.oninput=segna;
+const inVista=e=>{const r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight-40&&r.bottom>40};
+setInterval(()=>$('barra').classList.toggle('giuso',!!(mio()!=null||$('f').hidden||guida||volo||via||fin!=null||(!v.paused&&!v.ended)||inVista($('f').dedica)||inVista($('fai'))||inVista(document.querySelector('.giu')))),300);
 $('solo').onclick=()=>{if(guida?.carico&&!guida.solo){autopilota();vai()}};
 $('mia').onclick=()=>{const l=luci[mio()];if(!l)return;auto=false;mostra(l);vai();setTimeout(()=>auto=true,7000)};
 $('riv').onclick=()=>{finale();vai()};
