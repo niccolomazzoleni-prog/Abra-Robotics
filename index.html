@@ -2012,17 +2012,20 @@ body.has-wa-bar { padding-bottom: 60px; }
           <label>Email aziendale<input name="email" placeholder="nome@azienda.it" required type="email" autocomplete="email"/></label>
           <label>Azienda<input name="azienda" placeholder="Acme S.p.A." required type="text" autocomplete="organization"/></label>
         </div>
-        <label>Ambito di interesse
-          <select name="percorso" id="percorso">
-            <option value="">Seleziona</option>
-            <option value="assessment">Assessment</option>
-            <option value="affiancamento">Affiancamento</option>
-            <option value="poc">Sviluppo e validazione</option>
-            <option value="academy">Formazione</option>
-            <option value="robot">Preventivo per un robot</option>
-            <option value="non-so">Non lo so ancora</option>
-          </select>
-        </label>
+        <div class="form-row">
+          <label>Telefono<input name="telefono" placeholder="+39 ..." required type="tel" autocomplete="tel"/></label>
+          <label>Ambito di interesse
+            <select name="percorso" id="percorso">
+              <option value="">Seleziona</option>
+              <option value="assessment">Assessment</option>
+              <option value="affiancamento">Affiancamento</option>
+              <option value="poc">Sviluppo e validazione</option>
+              <option value="academy">Formazione</option>
+              <option value="robot">Preventivo per un robot</option>
+              <option value="non-so">Non lo so ancora</option>
+            </select>
+          </label>
+        </div>
         <label>Descrizione del progetto<textarea name="messaggio" id="messaggio" placeholder="Per esempio: asservimento di due presse a iniezione con carico inserti." required rows="4"></textarea></label>
         <label class="check"><input type="checkbox" name="privacy" required/> <span>Ho letto l'<a href="privacy-policy.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per ricevere una risposta alla mia richiesta.</span></label>
         <div class="form-footer">

@@ -1975,17 +1975,20 @@ body.has-wa-bar { padding-bottom: 60px; }
           <label>Work email<input name="email" placeholder="name@company.com" required type="email" autocomplete="email"/></label>
           <label>Company<input name="azienda" placeholder="Acme Ltd." required type="text" autocomplete="organization"/></label>
         </div>
-        <label>Area of interest
-          <select name="percorso" id="percorso">
-            <option value="">Select</option>
-            <option value="assessment">Assessment</option>
-            <option value="affiancamento">Co-development</option>
-            <option value="poc">Development and validation</option>
-            <option value="academy">Training</option>
-            <option value="robot">Quote for a robot</option>
-            <option value="non-so">Not sure yet</option>
-          </select>
-        </label>
+        <div class="form-row">
+          <label>Phone<input name="telefono" placeholder="+39 ..." required type="tel" autocomplete="tel"/></label>
+          <label>Area of interest
+            <select name="percorso" id="percorso">
+              <option value="">Select</option>
+              <option value="assessment">Assessment</option>
+              <option value="affiancamento">Co-development</option>
+              <option value="poc">Development and validation</option>
+              <option value="academy">Training</option>
+              <option value="robot">Quote for a robot</option>
+              <option value="non-so">Not sure yet</option>
+            </select>
+          </label>
+        </div>
         <label>Project description<textarea name="messaggio" id="messaggio" placeholder="For example: tending two injection molding presses, including insert loading." required rows="4"></textarea></label>
         <label class="check"><input type="checkbox" name="privacy" required/> <span>I have read the <a href="privacy-policy-en.html" target="_blank" rel="noopener">privacy policy</a> and consent to the processing of my data in order to receive a reply to my request.</span></label>
         <div class="form-footer">
