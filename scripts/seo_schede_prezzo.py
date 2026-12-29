@@ -48,15 +48,11 @@ FAMILIES = {
 }
 FAMILY_LABEL_EN = {"z1": "Unitree Z1 & D1"}
 
-# Politica resi (politica-resi.html): reso entro 14 giorni dal ricevimento, per posta,
-# spese di spedizione del reso a carico del cliente, nessuna commissione.
 RETURN_POLICY = {
+    # Vendita solo ad aziende ed enti: nessun diritto di recesso (vedi politica-resi.html)
     "@type": "MerchantReturnPolicy",
     "applicableCountry": "IT",
-    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-    "merchantReturnDays": 14,
-    "returnMethod": "https://schema.org/ReturnByMail",
-    "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
 }
 
 TAIL_IT = "Configurazione, consegna e supporto in Italia con Abra Robotics."
